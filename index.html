@@ -287,7 +287,7 @@ footer p+p{margin-top:8px}
           <li>Évaluer avec des cardiologues sur des enregistrements de patients.</li>
         </ol>
 
-        <h3>Faire tourner les modèles directement sur le capteur</h3>
+        <h3>Faire tenir un modèle de détection d'arythmie sur le microcontrôleur d'un capteur porté</h3>
         <p>Envoyer tout le signal vers un téléphone ou un serveur consomme de l'énergie et expose les données. Calculer sur le capteur évite ces deux problèmes, mais la mémoire et la puissance de calcul y sont très limitées.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -318,7 +318,7 @@ footer p+p{margin-top:8px}
         <p class="disc">Intelligence artificielle</p>
         <p>Une grande partie de l'information médicale est écrite en texte libre&nbsp;: comptes rendus, courriers, notes des soignants. Les modèles de langage peuvent aider à la retrouver et à la résumer. Mais ils font des erreurs, et la plupart sont entraînés sur des textes en anglais.</p>
 
-        <h3>Extraire des informations fiables des comptes rendus médicaux en français</h3>
+        <h3>Extraire les traitements et leurs posologies des comptes rendus hospitaliers en français</h3>
         <p>Les données médicales en français sont rares et protégées. Les outils doivent donc apprendre avec peu d'exemples annotés.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -327,7 +327,7 @@ footer p+p{margin-top:8px}
           <li>Évaluer sur des tâches précises&nbsp;: médicaments, diagnostics, dates.</li>
         </ol>
 
-        <h3>Mesurer et réduire les erreurs des grands modèles de langage en santé</h3>
+        <h3>Mesurer et réduire les réponses fausses d'un modèle de langage sur des questions cliniques</h3>
         <p>Un grand modèle de langage peut donner une réponse fausse avec assurance. En santé, ce risque est grave.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -336,7 +336,7 @@ footer p+p{margin-top:8px}
           <li>Étudier quand le modèle doit refuser de répondre.</li>
         </ol>
 
-        <h3>Pseudonymiser automatiquement les textes médicaux</h3>
+        <h3>Pseudonymiser des comptes rendus en français sans effacer l'information utile au soin</h3>
         <p>Pour partager des textes avec des chercheurs, il faut retirer ce qui permet de reconnaître le patient. Le faire à la main prend beaucoup de temps.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -366,7 +366,7 @@ footer p+p{margin-top:8px}
         <p class="disc">Intelligence artificielle</p>
         <p>Scanner, IRM, radiographie, photos de la peau&nbsp;: l'IA peut aider à lire ces images. Le défi est qu'elle reste fiable sur des machines, des hôpitaux et des patients différents de ceux qui ont servi à l'entraîner.</p>
 
-        <h3>Garder de bonnes performances d'un hôpital à l'autre</h3>
+        <h3>Garder la qualité d'une segmentation quand on change d'hôpital et de machine</h3>
         <p>Un modèle entraîné dans un hôpital perd souvent en qualité ailleurs, à cause d'autres machines et d'autres réglages.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -375,7 +375,7 @@ footer p+p{margin-top:8px}
           <li>Tester sur des données venant de plusieurs centres.</li>
         </ol>
 
-        <h3>Apprendre à segmenter avec peu d'images annotées</h3>
+        <h3>Segmenter un organe à partir de quelques dizaines d'images annotées seulement</h3>
         <p>Délimiter à la main un organe ou une tumeur prend beaucoup de temps aux médecins. Les images annotées sont donc rares.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -384,7 +384,7 @@ footer p+p{margin-top:8px}
           <li>Comparer à une méthode de référence comme nnU-Net.</li>
         </ol>
 
-        <h3>Une aide au diagnostic en dermatologie fiable pour tous les phototypes</h3>
+        <h3>Réduire l'écart de performance d'un modèle de dermatologie entre phototypes clairs et foncés</h3>
         <p>Daneshjou et al. ont montré que des modèles de dermatologie sont moins fiables sur les phototypes foncés et sur les maladies rares.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -414,7 +414,7 @@ footer p+p{margin-top:8px}
         <p class="disc">Intelligence artificielle et cybersécurité</p>
         <p>Les données de santé sont sensibles et restent dans chaque hôpital. L'apprentissage fédéré entraîne un modèle commun sans faire sortir les données. Mais le modèle lui-même peut laisser fuir des informations sur les patients.</p>
 
-        <h3>Entraîner un modèle entre des hôpitaux aux données très différentes</h3>
+        <h3>Faire converger un apprentissage fédéré quand chaque hôpital a une population différente</h3>
         <p>Chaque hôpital a ses patients, ses machines et ses habitudes. Ces différences gênent l'apprentissage fédéré.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -423,7 +423,7 @@ footer p+p{margin-top:8px}
           <li>Tester avec un outil libre comme <a href="https://github.com/flwrlabs/flower" target="_blank" rel="noopener noreferrer">Flower</a>.</li>
         </ol>
 
-        <h3>Empêcher qu'on retrouve des données de patients à partir d'un modèle</h3>
+        <h3>Mesurer ce qu'une attaque par inférence d'appartenance retrouve d'un modèle entraîné sur des dossiers</h3>
         <p>Certaines attaques permettent de savoir si une personne faisait partie des données d'entraînement. En santé, cela peut révéler une maladie.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -432,7 +432,7 @@ footer p+p{margin-top:8px}
           <li>Mesurer ce que la protection coûte en précision.</li>
         </ol>
 
-        <h3>Créer des données de santé synthétiques utiles et sûres</h3>
+        <h3>Vérifier que des dossiers de santé synthétiques restent utiles sans recopier de vrais patients</h3>
         <p>Des données artificielles pourraient remplacer les données d'origine pour certaines recherches. Il faut vérifier qu'elles restent utiles et qu'elles ne recopient pas des patients.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -460,7 +460,7 @@ footer p+p{margin-top:8px}
         <p class="disc">Intelligence artificielle</p>
         <p>Un modèle peut désavantager certains patients sans que personne ne s'en rende compte. Obermeyer et al. ont montré qu'un algorithme utilisé aux États-Unis sous-estimait les besoins de soins d'une partie des patients, parce qu'il prenait les dépenses de santé passées comme mesure du besoin de soins. Les soignants ont aussi besoin de comprendre les décisions d'un modèle pour les vérifier.</p>
 
-        <h3>Repérer et corriger les biais d'un modèle clinique</h3>
+        <h3>Corriger le biais d'un score de risque clinique sans dégrader les autres patients</h3>
         <p>Un biais peut venir des données, des étiquettes ou du modèle. Il faut savoir le mesurer avant de le corriger.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -469,7 +469,7 @@ footer p+p{margin-top:8px}
           <li>Le corriger, en vérifiant que la qualité ne baisse pas pour les autres patients.</li>
         </ol>
 
-        <h3>Des explications utiles pour le médecin</h3>
+        <h3>Savoir si une explication après coup vaut un modèle lisible dès le départ, pour une décision clinique</h3>
         <p>Les méthodes d'explication actuelles sont critiquées, car elles peuvent rassurer à tort. Une autre voie consiste à construire des modèles lisibles dès le départ.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -478,7 +478,7 @@ footer p+p{margin-top:8px}
           <li>Mesurer si elles aident à repérer les erreurs du modèle.</li>
         </ol>
 
-        <h3>Évaluer l'effet d'un outil d'IA une fois à l'hôpital</h3>
+        <h3>Mesurer ce qu'un outil d'IA change réellement sur la décision du soignant, en service</h3>
         <p>Un bon score en laboratoire ne garantit pas un bénéfice pour les patients. Des règles comme CONSORT-AI encadrent la façon de rendre compte des essais cliniques d'outils d'IA.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -502,7 +502,7 @@ footer p+p{margin-top:8px}
         <p class="disc">Cybersécurité</p>
         <p>Les hôpitaux sont des cibles des rançongiciels. En 2017, l'attaque WannaCry a touché le système de santé anglais. Les dispositifs médicaux connectés et les outils d'IA peuvent aussi être attaqués.</p>
 
-        <h3>Détecter les intrusions sur le réseau d'un hôpital</h3>
+        <h3>Détecter une intrusion sur un réseau hospitalier sans noyer l'équipe sous les fausses alertes</h3>
         <p>Un hôpital mélange postes de travail, appareils médicaux et protocoles propres à la santé comme HL7 ou DICOM. Un outil de détection doit comprendre ces échanges sans gêner les soins.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -511,7 +511,7 @@ footer p+p{margin-top:8px}
           <li>Tester sur un réseau hospitalier simulé.</li>
         </ol>
 
-        <h3>Sécuriser les dispositifs médicaux connectés et implantables</h3>
+        <h3>Authentifier un dispositif médical implantable sans vider sa pile ni bloquer l'urgence</h3>
         <p>Dès 2008, Halperin et al. ont montré qu'on pouvait attaquer un défibrillateur implantable par radio. Ces appareils ont peu d'énergie et de calcul pour se protéger.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -520,7 +520,7 @@ footer p+p{margin-top:8px}
           <li>Vérifier qu'elle ne gêne pas les soins en urgence.</li>
         </ol>
 
-        <h3>Continuer à soigner pendant une cyberattaque</h3>
+        <h3>Organiser la continuité des soins pendant une attaque par rançongiciel, et la mettre à l'épreuve</h3>
         <p>Quand les systèmes informatiques tombent, l'hôpital doit continuer à fonctionner. Il faut prévoir comment, avant l'attaque.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -529,7 +529,7 @@ footer p+p{margin-top:8px}
           <li>Les tester lors d'exercices de crise.</li>
         </ol>
 
-        <h3>Protéger les outils d'IA médicale contre les attaques</h3>
+        <h3>Mesurer ce qu'une donnée empoisonnée fait à un modèle d'aide au diagnostic</h3>
         <p>De petites modifications d'une image, invisibles à l'œil, peuvent changer la réponse d'un modèle. Finlayson et al. proposent de tester cette résistance avant d'autoriser un outil.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -568,7 +568,7 @@ footer p+p{margin-top:8px}
           <li>Évaluer avec des signeurs sourds.</li>
         </ol>
 
-        <h3>Générer de la langue des signes avec un avatar 3D</h3>
+        <h3>Générer un avatar signant en LSF dont des signeurs sourds jugent le mouvement compréhensible</h3>
         <p>Un avatar pourrait traduire un message écrit en langue des signes. Le mouvement doit être fluide et compréhensible, expressions du visage comprises.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -577,7 +577,7 @@ footer p+p{margin-top:8px}
           <li>Mesurer la compréhension par des personnes sourdes.</li>
         </ol>
 
-        <h3>Construire ces outils avec les personnes concernées</h3>
+        <h3>Construire un corpus et une évaluation de LSF avec des signeurs sourds, du début à la fin</h3>
         <p>Bragg et al. insistent sur un point&nbsp;: ces travaux doivent associer les personnes sourdes dès le départ.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
@@ -624,7 +624,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Méthodes d'apprentissage</p>
     <p>Annoter coûte cher, surtout quand il faut un expert. Plusieurs familles de méthodes cherchent à s'en passer&nbsp;: apprendre d'abord sur des données non annotées, puis s'adapter vite à une nouvelle tâche avec quelques exemples.</p>
 
-    <h3>Apprendre une représentation sans étiquettes, puis l'adapter</h3>
+    <h3>Mesurer ce que l'apprentissage auto-supervisé apporte quand il reste moins de cent exemples annotés</h3>
     <p>L'apprentissage auto-supervisé invente sa propre tâche à partir des données brutes. Le modèle apprend une représentation réutilisable pour d'autres tâches.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -633,7 +633,7 @@ footer p+p{margin-top:8px}
       <li>Comprendre ce que la représentation a vraiment appris.</li>
     </ol>
 
-    <h3>S'adapter à une nouvelle tâche avec quelques exemples</h3>
+    <h3>Savoir si le méta-apprentissage sert encore quand la nouvelle tâche ressemble peu aux anciennes</h3>
     <p>Le méta-apprentissage entraîne un modèle à apprendre vite. Il sert quand chaque nouvelle tâche n'a que quelques exemples.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -642,7 +642,7 @@ footer p+p{margin-top:8px}
       <li>Mesurer le coût de calcul de chaque approche.</li>
     </ol>
 
-    <h3>Choisir quelles données faire annoter</h3>
+    <h3>Choisir quoi faire annoter quand le coût d'annotation varie d'un exemple à l'autre</h3>
     <p>L'apprentissage actif fait annoter en priorité les exemples les plus utiles. Avec un budget d'annotation fixé, cela peut changer beaucoup le résultat.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -665,7 +665,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Intelligence artificielle</p>
   <p>Beaucoup de données ne sont pas des tableaux mais des réseaux&nbsp;: un parcours de soin, des interactions entre médicaments, un réseau social, une infrastructure. Les réseaux de neurones sur graphes apprennent directement sur cette structure.</p>
 
-  <h3>Prédire un lien qui manque dans un graphe</h3>
+  <h3>Prédire un effet indésirable de deux médicaments à partir d'un graphe d'interactions</h3>
   <p>Zitnik et al. ont prédit des effets indésirables de combinaisons de médicaments en traitant chaque effet comme un type de lien. Le même principe sert partout où il faut deviner une relation absente.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -674,7 +674,7 @@ footer p+p{margin-top:8px}
     <li>Vérifier les prédictions les plus sûres auprès d'une source indépendante.</li>
   </ol>
 
-  <h3>Classer des nœuds avec très peu d'étiquettes</h3>
+  <h3>Mesurer ce que la structure du graphe apporte quand on retire les étiquettes une à une</h3>
   <p>C'est le cas d'usage d'origine des réseaux de neurones sur graphes&nbsp;: quelques nœuds annotés, et la structure du réseau fait le reste.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -683,7 +683,7 @@ footer p+p{margin-top:8px}
     <li>Regarder ce qui se passe quand le graphe est bruité ou incomplet.</li>
   </ol>
 
-  <h3>Comprendre ce que le modèle a retenu de la structure</h3>
+  <h3>Vérifier si un modèle sur graphe utilise la structure ou recopie son voisinage</h3>
   <p>Un modèle sur graphe peut juste recopier le voisinage. Savoir ce qu'il utilise vraiment change la confiance qu'on lui accorde.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -712,7 +712,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Intelligence artificielle et statistique</p>
   <p>Prévoir une consommation, une affluence aux urgences, une panne. Les méthodes statistiques tiennent très bien sur ce terrain, et les réseaux de neurones ne gagnent pas toujours. La compétition M4 a comparé 61 méthodes sur 100&nbsp;000 séries.</p>
 
-  <h3>Comparer une méthode statistique et un réseau de neurones à données égales</h3>
+  <h3>Trouver à partir de combien de séries un réseau de neurones dépasse une méthode statistique</h3>
   <p>La question n'est pas de savoir qui gagne en général, mais à partir de quelle quantité de séries et de quelle régularité l'apprentissage devient utile.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -721,7 +721,7 @@ footer p+p{margin-top:8px}
     <li>Compter aussi le temps de calcul et le travail de réglage.</li>
   </ol>
 
-  <h3>Donner une fourchette, pas seulement une valeur</h3>
+  <h3>Vérifier qu'une prévision tient les intervalles de confiance qu'elle annonce</h3>
   <p>Une prévision sans incertitude ne sert pas à décider. DeepAR produit une distribution plutôt qu'un seul chiffre.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -730,7 +730,7 @@ footer p+p{margin-top:8px}
     <li>Regarder ce que l'incertitude change pour celui qui décide.</li>
   </ol>
 
-  <h3>Détecter une rupture dans une série</h3>
+  <h3>Détecter la dérive d'un capteur sans multiplier les fausses alertes</h3>
   <p>Un capteur qui dérive, un changement d'habitude, un début d'incident. La détection de rupture et la détection d'anomalie se rejoignent ici.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -758,7 +758,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Intelligence artificielle</p>
   <p>Transcrire, reconnaître, séparer des voix. Les modèles récents apprennent d'abord sur des heures de son sans transcription, puis s'affinent sur peu de données annotées. Les langues et les accents peu représentés restent moins bien servis.</p>
 
-  <h3>Transcrire une langue ou un accent peu représenté</h3>
+  <h3>Mesurer l'écart de transcription entre accents, puis le réduire avec peu de données</h3>
   <p>Common Voice réunit des enregistrements donnés par des bénévoles dans de nombreuses langues. C'est une base de départ pour les langues que les grands modèles couvrent mal.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -767,7 +767,7 @@ footer p+p{margin-top:8px}
     <li>Vérifier que le gain tient sur des locuteurs jamais entendus.</li>
   </ol>
 
-  <h3>Apprendre une représentation du son sans transcription</h3>
+  <h3>Trouver combien de minutes transcrites suffisent pour affiner un modèle de parole auto-supervisé</h3>
   <p>wav2vec 2.0 apprend sur du son brut, puis s'affine avec peu de transcriptions. C'est la même idée que pour les signaux physiologiques.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -776,7 +776,7 @@ footer p+p{margin-top:8px}
     <li>Mesurer le coût de calcul du pré-entraînement.</li>
   </ol>
 
-  <h3>Séparer des voix et nettoyer un enregistrement</h3>
+  <h3>Mesurer ce que la séparation de voix fait gagner à la transcription d'une consultation</h3>
   <p>Dans une salle de consultation ou une réunion, plusieurs personnes parlent en même temps. Séparer les voix conditionne tout le reste.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -804,7 +804,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Intelligence artificielle</p>
   <p>Reconnaître, détecter, suivre. Deux familles d'architectures se partagent le terrain&nbsp;: les réseaux à convolution et les transformeurs d'images. Les comparer honnêtement demande de fixer les données et le budget de calcul.</p>
 
-  <h3>Comparer convolution et transformeur à données égales</h3>
+  <h3>Trouver à partir de quelle taille de jeu d'entraînement un transformeur d'images dépasse une convolution</h3>
   <p>Les transformeurs d'images ont besoin de beaucoup de données pour dépasser les réseaux à convolution. Le point de bascule dépend de la tâche.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -813,7 +813,7 @@ footer p+p{margin-top:8px}
     <li>Regarder où chaque famille se trompe.</li>
   </ol>
 
-  <h3>Détecter un objet rare</h3>
+  <h3>Détecter les classes rares d'un jeu d'images, en mesurant classe par classe plutôt qu'en moyenne</h3>
   <p>Les jeux de données courants contiennent surtout des objets fréquents. Les classes rares sont celles qui comptent souvent le plus.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -822,7 +822,7 @@ footer p+p{margin-top:8px}
     <li>Décider d'un seuil d'alerte selon le coût d'un oubli.</li>
   </ol>
 
-  <h3>Tester la robustesse à un changement de caméra ou d'éclairage</h3>
+  <h3>Mesurer et réduire la perte d'un détecteur quand la caméra et l'éclairage changent</h3>
   <p>Un modèle appris sur un matériel ne tient pas toujours sur un autre. C'est le même problème que le changement d'hôpital pour l'imagerie médicale.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -850,7 +850,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Statistique et intelligence artificielle</p>
   <p>Un modèle qui prédit bien ne dit pas ce qui cause quoi. Pour décider d'une action, il faut estimer un effet, pas une corrélation. C'est un pont entre la statistique et l'apprentissage automatique.</p>
 
-  <h3>Estimer un effet à partir de données déjà collectées</h3>
+  <h3>Estimer l'effet d'un traitement sur des données d'observation, hypothèses écrites et mises à l'épreuve</h3>
   <p>Un essai randomisé n'est pas toujours possible. Il reste des méthodes pour estimer un effet sur des données d'observation, au prix d'hypothèses explicites.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -859,7 +859,7 @@ footer p+p{margin-top:8px}
     <li>Tester ce que devient l'estimation si une hypothèse tombe.</li>
   </ol>
 
-  <h3>Chercher ce qui reste stable d'un environnement à l'autre</h3>
+  <h3>Repérer les relations qui restent stables d'un centre à l'autre, et les confronter au domaine</h3>
   <p>Peters et al. proposent de repérer les relations qui ne changent pas quand l'environnement change. Ce qui reste stable est un bon candidat pour une cause.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -868,7 +868,7 @@ footer p+p{margin-top:8px}
     <li>Comparer avec ce que dit le domaine.</li>
   </ol>
 
-  <h3>Mesurer ce qu'une hypothèse fausse coûte</h3>
+  <h3>Dire à partir de quelle force de confusion non mesurée une conclusion causale s'effondre</h3>
   <p>Toute estimation causale repose sur des hypothèses invérifiables. L'analyse de sensibilité mesure jusqu'où la conclusion tient.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -896,7 +896,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Méthodes d'apprentissage</p>
     <p>Les modèles de diffusion produisent des images, et les modèles de langage du texte. Les questions ouvertes portent moins sur la qualité que sur le contrôle&nbsp;: éviter les erreurs inventées, reconnaître ce qui a été généré, maîtriser le coût.</p>
 
-    <h3>Relier une réponse générée à ses sources</h3>
+    <h3>Relier chaque phrase d'une réponse générée au passage source qui la justifie</h3>
     <p>La génération augmentée par la recherche va chercher des documents avant de répondre. Cela permet de citer ses sources, mais pas toujours de dire vrai.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -905,7 +905,7 @@ footer p+p{margin-top:8px}
       <li>Faire dire au modèle qu'il ne sait pas.</li>
     </ol>
 
-    <h3>Reconnaître un contenu produit par une machine</h3>
+    <h3>Mesurer ce qu'un filigrane de texte coûte en qualité et ce qu'il résiste à la réécriture</h3>
     <p>Le filigrane place un signal discret dans le texte produit. Reste à savoir s'il résiste à la réécriture et à la traduction.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -914,7 +914,7 @@ footer p+p{margin-top:8px}
       <li>Étudier l'effet du filigrane sur la qualité du texte.</li>
     </ol>
 
-    <h3>Générer des données d'entraînement utiles</h3>
+    <h3>Vérifier qu'un entraînement sur données générées améliore vraiment un modèle, et jusqu'où</h3>
     <p>Quand les données réelles manquent, on peut en fabriquer. Il faut vérifier que les modèles entraînés dessus marchent sur de vraies données.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -940,7 +940,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Méthodes d'apprentissage</p>
     <p>L'apprentissage par renforcement apprend une suite de décisions à partir de leurs effets. Il a d'abord brillé sur les jeux. Dès qu'on sort du simulateur, tout se complique&nbsp;: on ne peut pas tester une mauvaise décision sur de vraies personnes.</p>
 
-    <h3>Apprendre uniquement à partir de données déjà enregistrées</h3>
+    <h3>Apprendre une politique sur des décisions passées sans surestimer les actions jamais testées</h3>
     <p>Dans beaucoup de domaines, essayer est trop risqué. L'apprentissage hors ligne n'utilise que des décisions passées, avec le danger de surestimer des actions jamais testées.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -949,7 +949,7 @@ footer p+p{margin-top:8px}
       <li>Proposer une méthode d'évaluation avant tout usage réel.</li>
     </ol>
 
-    <h3>Passer du simulateur au monde réel</h3>
+    <h3>Mesurer ce qu'une politique apprise en simulation perd une fois sur le terrain</h3>
     <p>Un agent entraîné en simulation échoue souvent dans la réalité. Réduire cet écart est un sujet de recherche à part entière.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -958,7 +958,7 @@ footer p+p{margin-top:8px}
       <li>Finir l'apprentissage sur le vrai système, en toute sécurité.</li>
     </ol>
 
-    <h3>Garder l'humain dans la boucle</h3>
+    <h3>Définir à quel moment un système de décision doit rendre la main à la personne qui l'utilise</h3>
     <p>Un système qui recommande une décision doit rester sous contrôle humain, et expliquer ce qu'il propose.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -984,7 +984,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Recherche opérationnelle</p>
   <p>Placer des rendez-vous, construire un planning, organiser des tournées, affecter des lits. Ces problèmes ont leurs propres méthodes, anciennes et solides. L'apprentissage sert à les guider, rarement à les remplacer.</p>
 
-  <h3>Apprendre à guider un solveur</h3>
+  <h3>Apprendre l'ordre de branchement d'un solveur exact, à garantie de solution inchangée</h3>
   <p>Un solveur exact prend des décisions internes, comme l'ordre d'exploration. Bengio et al. décrivent comment l'apprentissage peut les orienter sans toucher à la garantie du résultat.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -993,7 +993,7 @@ footer p+p{margin-top:8px}
     <li>Vérifier que le gain tient sur des instances plus grandes.</li>
   </ol>
 
-  <h3>Construire un planning sous contraintes réelles</h3>
+  <h3>Modéliser les contraintes réelles d'un planning, puis comparer la solution au planning fait à la main</h3>
   <p>Les contraintes de terrain sont nombreuses et parfois contradictoires. Les écrire correctement compte souvent plus que la méthode de résolution.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1002,7 +1002,7 @@ footer p+p{margin-top:8px}
     <li>Comparer la solution obtenue au planning fait à la main.</li>
   </ol>
 
-  <h3>Comparer une heuristique apprise et une méthode exacte</h3>
+  <h3>Mesurer de combien une heuristique apprise s'écarte de l'optimum, et sur quelles instances</h3>
   <p>Une heuristique apprise va vite mais ne garantit rien. Savoir de combien elle s'écarte de l'optimum est la vraie question.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1029,7 +1029,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Méthodes d'apprentissage</p>
     <p>Faire tourner un modèle sur un objet connecté, un téléphone ou une carte à microcontrôleur change tout&nbsp;: il faut tenir dans peu de mémoire, répondre vite et consommer peu. Entraîner de gros modèles coûte aussi cher en énergie.</p>
 
-    <h3>Réduire un modèle sans perdre en qualité</h3>
+    <h3>Comparer élagage, quantification et distillation sur la latence mesurée d'une carte, pas en théorie</h3>
     <p>L'élagage retire les connexions inutiles. La quantification remplace les nombres à virgule par des entiers. Les deux réduisent la taille et accélèrent le calcul.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1038,7 +1038,7 @@ footer p+p{margin-top:8px}
       <li>Étudier ce que la compression fait perdre aux cas rares.</li>
     </ol>
 
-    <h3>Choisir entre calculer sur l'appareil ou sur un serveur</h3>
+    <h3>Décider à l'exécution si le calcul reste sur l'appareil, selon la batterie et le réseau</h3>
     <p>Calculer sur place protège les données et évite le réseau. Calculer sur un serveur permet de plus gros modèles. On peut aussi répartir le travail.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1047,7 +1047,7 @@ footer p+p{margin-top:8px}
       <li>Mesurer sur un cas réel.</li>
     </ol>
 
-    <h3>Mesurer et réduire le coût énergétique de l'entraînement</h3>
+    <h3>Mesurer la consommation d'un entraînement du début à la fin, puis la réduire à qualité égale</h3>
     <p>Strubell et al. ont attiré l'attention sur le coût énergétique de l'entraînement des gros modèles. Le mesurer est un premier pas.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1071,7 +1071,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Cybersécurité</p>
     <p>Un modèle est aussi une surface d'attaque. On peut le tromper avec des entrées modifiées, lui faire recracher ses données d'entraînement, ou empoisonner les données dont il apprend. À l'inverse, l'IA sert aussi à défendre, avec ses propres pièges.</p>
 
-    <h3>Robustesse face aux entrées modifiées</h3>
+    <h3>Mesurer ce qu'une entrée modifiée exprès fait perdre à un modèle, et ce que la défense coûte</h3>
     <p>Depuis Szegedy et al., on sait que de petites modifications invisibles peuvent tromper un réseau. L'entraînement adversarial est la défense la plus étudiée, mais il coûte cher.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1080,7 +1080,7 @@ footer p+p{margin-top:8px}
       <li>Étudier des attaques réalistes, pas seulement théoriques.</li>
     </ol>
 
-    <h3>Ce qu'un modèle laisse fuir</h3>
+    <h3>Mesurer ce qu'un modèle entraîné laisse retrouver de ses données d'entraînement</h3>
     <p>Carlini et al. ont extrait des passages entiers des données d'entraînement d'un modèle de langage. C'est un vrai problème dès que ces données sont sensibles.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1089,7 +1089,7 @@ footer p+p{margin-top:8px}
       <li>Définir ce qu'il faudrait vérifier avant de publier un modèle.</li>
     </ol>
 
-    <h3>Bien utiliser l'apprentissage pour la défense</h3>
+    <h3>Évaluer un détecteur de sécurité dans les conditions d'un vrai réseau, pas sur un jeu équilibré</h3>
     <p>Sommer et Paxson, puis Arp et al., ont montré que beaucoup de travaux sur l'IA pour la sécurité souffrent de défauts de méthode, et que les résultats annoncés ne tiennent pas en production.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1131,7 +1131,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Intelligence artificielle</p>
     <p>Une simple vidéo suffit aujourd'hui à estimer la posture d'une personne. Avec des capteurs portés, on peut suivre la charge d'entraînement. L'enjeu est d'en tirer des mesures fiables hors du laboratoire, et d'éviter les blessures.</p>
 
-    <h3>Mesurer un geste à partir d'une vidéo de téléphone</h3>
+    <h3>Mesurer un angle articulaire sur une vidéo de téléphone, et dire à quelle erreur près</h3>
     <p>L'analyse du mouvement en laboratoire demande des caméras et des marqueurs. Une vidéo simple serait accessible à tous, mais elle est moins précise.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1140,7 +1140,7 @@ footer p+p{margin-top:8px}
       <li>Définir à quel point la mesure est utilisable pour un suivi.</li>
     </ol>
 
-    <h3>Suivre la charge d'entraînement et prévenir la blessure</h3>
+    <h3>Relier la charge d'entraînement mesurée au risque de blessure, sans promettre plus que les données</h3>
     <p>Les capteurs mesurent la charge externe, ce que le corps produit, et la charge interne, ce qu'il subit. Relier ces mesures au risque de blessure reste difficile.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1149,7 +1149,7 @@ footer p+p{margin-top:8px}
       <li>Évaluer avec un club, sur une saison.</li>
     </ol>
 
-    <h3>Donner un retour utile pendant l'effort</h3>
+    <h3>Donner un retour en temps réel pendant l'effort sans gêner le geste</h3>
     <p>Un retour immédiat sur la posture ou le geste peut aider à progresser. Il doit être juste, compréhensible et ne pas gêner.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1172,7 +1172,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Intelligence artificielle</p>
     <p>Commander une prothèse ou un bras robotisé par les signaux du corps est un des sujets où l'ingénierie rencontre directement la personne. Les démonstrations existent depuis des années&nbsp;; l'usage quotidien reste difficile.</p>
 
-    <h3>Une commande de prothèse qui tient dans la durée</h3>
+    <h3>Garder une commande myoélectrique stable quand l'électrode bouge et que la peau change</h3>
     <p>Les signaux musculaires changent avec la fatigue, la sueur et la position du brassard. Une commande qui marche en laboratoire peut échouer le lendemain.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1181,7 +1181,7 @@ footer p+p{margin-top:8px}
       <li>Évaluer avec des personnes amputées, sur des tâches du quotidien.</li>
     </ol>
 
-    <h3>Rendre le toucher</h3>
+    <h3>Rendre une sensation de toucher par stimulation, et mesurer ce qu'elle change pour la préhension</h3>
     <p>Sans retour sensoriel, il faut regarder sa prothèse pour s'en servir. Un retour, même simple, peut changer l'usage.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1190,7 +1190,7 @@ footer p+p{margin-top:8px}
       <li>Étudier comment la personne l'apprend dans le temps.</li>
     </ol>
 
-    <h3>Décoder une intention à partir de l'activité du cerveau</h3>
+    <h3>Décoder une intention de mouvement sans réentraîner le décodeur tous les jours</h3>
     <p>Hochberg et al., puis Willett et al., ont montré qu'on peut commander un bras ou écrire du texte à partir de signaux du cortex. Le décodage doit rester stable dans le temps.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1213,7 +1213,7 @@ footer p+p{margin-top:8px}
     <p class="disc">Intelligence artificielle</p>
     <p>L'apprentissage sert aussi d'outil de découverte&nbsp;: prédire la forme d'une protéine, trouver une molécule, mieux comprendre le climat. Ici, la question n'est pas seulement la précision, mais ce que le modèle apprend vraiment du phénomène.</p>
 
-    <h3>Mêler modèle physique et apprentissage</h3>
+    <h3>Contraindre un réseau de neurones par les équations du domaine, et mesurer ce qu'on y gagne</h3>
     <p>Un modèle purement statistique peut donner des résultats impossibles physiquement. Reichstein et al. proposent de combiner les deux approches.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1222,7 +1222,7 @@ footer p+p{margin-top:8px}
       <li>Vérifier ce qui se passe hors du domaine appris.</li>
     </ol>
 
-    <h3>Chercher une molécule ou un matériau</h3>
+    <h3>Trier des molécules candidates par apprentissage, puis vérifier les meilleures en laboratoire</h3>
     <p>Stokes et al. ont trouvé un antibiotique en criblant des millions de molécules avec un réseau de neurones. La difficulté est de valider les candidats en laboratoire.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1231,7 +1231,7 @@ footer p+p{margin-top:8px}
       <li>Travailler avec un laboratoire pour la validation.</li>
     </ol>
 
-    <h3>Mesurer ce que l'IA apporte vraiment au climat</h3>
+    <h3>Comparer le gain climatique d'un usage de l'IA au coût de calcul qu'il demande</h3>
     <p>Rolnick et al. recensent les usages de l'apprentissage pour le climat. Chaque usage demande de vérifier le bénéfice net, le calcul ayant lui-même un coût.</p>
     <p class="parts-t">Les parties possibles</p>
     <ol class="parts">
@@ -1272,7 +1272,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Méthodes et données</p>
   <p>Northcutt et al. ont trouvé des étiquettes fausses dans les jeux de test les plus utilisés, environ 3&nbsp;% en moyenne. Travailler sur les données plutôt que sur le modèle change souvent plus le résultat.</p>
 
-  <h3>Chercher les étiquettes fausses dans un jeu de données</h3>
+  <h3>Détecter les étiquettes fausses d'un jeu de test, les faire vérifier, et voir si le classement change</h3>
   <p>Des méthodes repèrent automatiquement les exemples probablement mal étiquetés. Il reste à les faire vérifier par un humain.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1281,7 +1281,7 @@ footer p+p{margin-top:8px}
     <li>Mesurer ce que la correction change sur le classement des modèles.</li>
   </ol>
 
-  <h3>Mesurer l'accord entre annotateurs</h3>
+  <h3>Mesurer le désaccord entre experts, et décider quoi en faire plutôt que de le moyenner</h3>
   <p>Quand deux experts ne sont pas d'accord, il n'y a pas de vérité unique. Le mesurer vaut mieux que l'ignorer.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1290,7 +1290,7 @@ footer p+p{margin-top:8px}
     <li>Décider quoi faire des désaccords plutôt que de les moyenner.</li>
   </ol>
 
-  <h3>Documenter un jeu de données</h3>
+  <h3>Documenter après coup un jeu de données publié, et dire ce qui n'est plus documentable</h3>
   <p>Gebru et al. proposent une fiche qui décrit l'origine, le contenu, la collecte et les usages prévus d'un jeu de données. C'est un travail utile et rarement fait.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1318,7 +1318,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Méthodes et données</p>
   <p>Un résultat qu'on ne sait pas refaire ne vaut pas grand-chose. NeurIPS a mis en place dès 2019 une politique de code, un défi de reproduction et une liste de contrôle. Il reste beaucoup à faire sur la façon de mesurer.</p>
 
-  <h3>Refaire une expérience publiée</h3>
+  <h3>Reproduire une expérience publiée à partir de son article, de son code et de ses données</h3>
   <p>Reprendre un article, son code et ses données, et vérifier qu'on retrouve ses chiffres. C'est un travail de recherche à part entière.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1327,7 +1327,7 @@ footer p+p{margin-top:8px}
     <li>Publier l'écart trouvé, qu'il soit petit ou grand.</li>
   </ol>
 
-  <h3>Mesurer la part du hasard dans un résultat</h3>
+  <h3>Mesurer la part de la graine aléatoire dans l'écart annoncé entre deux méthodes</h3>
   <p>Un seul entraînement ne dit rien. La graine aléatoire, l'ordre des données et le réglage des paramètres changent parfois le classement.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1336,7 +1336,7 @@ footer p+p{margin-top:8px}
     <li>Vérifier si l'écart entre deux méthodes survit à cette variation.</li>
   </ol>
 
-  <h3>Évaluer sur plusieurs axes, pas une seule note</h3>
+  <h3>Construire une évaluation à plusieurs axes pour un usage donné, et montrer les compromis</h3>
   <p>HELM évalue des modèles de langage sur l'exactitude mais aussi la calibration, la robustesse, l'équité et le coût. Le même principe vaut ailleurs.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1363,7 +1363,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Droit et conformité</p>
   <p>Le règlement européen sur l'intelligence artificielle est entré en vigueur le 1er août 2024, avec une application échelonnée. Le RGPD s'applique déjà depuis 2018. Pour un système de santé, les deux comptent, et la CNIL a publié ses recommandations.</p>
 
-  <h3>Tirer une liste de contrôle du règlement européen</h3>
+  <h3>Traduire les obligations du règlement européen en vérifications applicables à un système précis</h3>
   <p>Le texte classe les systèmes par niveau de risque et impose des obligations à chaque niveau. Les traduire en vérifications concrètes est un travail en soi.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1372,7 +1372,7 @@ footer p+p{margin-top:8px}
     <li>L'appliquer à un système existant et voir ce qui manque.</li>
   </ol>
 
-  <h3>Appliquer le RGPD à l'entraînement d'un modèle</h3>
+  <h3>Déterminer si un modèle entraîné contient encore des données personnelles, et avec quelles preuves</h3>
   <p>La CNIL a publié des fiches pratiques sur la constitution des bases d'apprentissage, puis sur l'applicabilité du RGPD aux modèles eux-mêmes.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1381,7 +1381,7 @@ footer p+p{margin-top:8px}
     <li>Documenter les mesures prises et ce qu'elles coûtent.</li>
   </ol>
 
-  <h3>Comparer ce que demande la loi et ce que fait le code</h3>
+  <h3>Mesurer l'écart entre une obligation écrite et ce que le code met réellement en œuvre</h3>
   <p>Une obligation écrite ne devient réelle que si le code la met en œuvre. L'écart entre les deux est mesurable.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1404,7 +1404,7 @@ footer p+p{margin-top:8px}
   <p class="disc">Conception et accessibilité</p>
   <p>Une interface mal conçue exclut. Les règles existent, elles sont publiques et testables&nbsp;: les WCAG du W3C, et en France le référentiel général d'amélioration de l'accessibilité. L'IA peut aider, à condition de ne pas remplacer le travail de conception.</p>
 
-  <h3>Auditer une interface avec le référentiel</h3>
+  <h3>Auditer une interface réelle avec le référentiel français, et mesurer ce que la correction change</h3>
   <p>Le référentiel français décline les règles en critères et en tests. Un audit complet se mène de façon méthodique.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1413,7 +1413,7 @@ footer p+p{margin-top:8px}
     <li>Corriger et refaire l'audit.</li>
   </ol>
 
-  <h3>Aider à décrire une image</h3>
+  <h3>Apprendre à un modèle à dire qu'il ne sait pas répondre sur une photo floue prise par une personne aveugle</h3>
   <p>VizWiz réunit des photos prises par des personnes aveugles et leurs questions. Les images sont floues, mal cadrées, et les modèles courants y échouent souvent.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
@@ -1422,7 +1422,7 @@ footer p+p{margin-top:8px}
     <li>Tester l'aide auprès des personnes concernées.</li>
   </ol>
 
-  <h3>Détecter automatiquement une partie des défauts</h3>
+  <h3>Mesurer la part des critères d'accessibilité qu'un contrôle automatique rate vraiment</h3>
   <p>Une partie des critères se vérifie par un programme, une autre demande un œil humain. Savoir où passe la frontière est utile.</p>
   <p class="parts-t">Les parties possibles</p>
   <ol class="parts">
