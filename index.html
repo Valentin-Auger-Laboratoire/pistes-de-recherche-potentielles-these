@@ -73,6 +73,20 @@ a:hover{text-decoration-thickness:2px}
 .toc a:hover{color:var(--accent);text-decoration:underline}
 main{max-width:700px;padding:56px 0 24px;min-width:0}
 @media(max-width:940px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}main{max-width:none;padding-top:36px}}
+.msum{display:none}
+@media(max-width:940px){
+  .msum{display:block;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+  .msum>summary{cursor:pointer;padding:14px 18px;font-family:var(--sans);font-size:15px;font-weight:700;list-style:none}
+  .msum>summary::-webkit-details-marker{display:none}
+  .msum>summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
+  .msum[open]>summary::after{content:"\2013"}
+  .msum nav{padding:0 18px 14px;font-family:var(--sans);font-size:15px;line-height:1.45}
+  .msum p.mh{margin:14px 0 6px;color:var(--muted);font-weight:600}
+  .msum p.mh a{color:var(--muted);text-decoration:none}
+  .msum ul{list-style:none;padding:0}
+  .msum li{margin:0}
+  .msum a{display:block;padding:7px 0;color:var(--ink);text-decoration:none}
+}
 @media(max-width:600px){.page{padding:0 16px}body{font-size:17px}}
 
 header.intro{padding-bottom:36px}
@@ -180,6 +194,42 @@ footer p+p{margin-top:8px}
       </div>
       <p class="counts">15 domaines en trois parties, 46 pistes, 71 références et ressources.</p>
     </header>
+
+    <details class="msum">
+      <summary>Sommaire</summary>
+      <nav aria-label="Sommaire de la page">
+      <p class="mh"><a href="#sante">La santé numérique</a></p>
+      <ul>
+        <li><a href="#signaux">L'IA pour les signaux physiologiques</a></li>
+        <li><a href="#langage">Le traitement automatique du langage médical</a></li>
+        <li><a href="#images">L'analyse d'images médicales</a></li>
+        <li><a href="#federe">Apprendre sans partager les données</a></li>
+        <li><a href="#equite">Une IA juste et explicable</a></li>
+        <li><a href="#cyber">La cybersécurité des hôpitaux et des dispositifs médicaux</a></li>
+        <li><a href="#signes">Le numérique pour la langue des signes</a></li>
+      </ul>
+      <p class="mh"><a href="#methodes">Les méthodes de l'IA</a></p>
+      <ul>
+        <li><a href="#peu-donnees">Apprendre avec peu de données annotées</a></li>
+        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
+        <li><a href="#generative">Les modèles génératifs et leur contrôle</a></li>
+        <li><a href="#decision">Apprendre à décider</a></li>
+        <li><a href="#securite-ia">La sécurité des systèmes d'IA</a></li>
+      </ul>
+      <p class="mh"><a href="#terrains">D'autres terrains</a></p>
+      <ul>
+        <li><a href="#sport">Le mouvement et la performance sportive</a></li>
+        <li><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></li>
+        <li><a href="#sciences">L'IA pour les sciences et l'environnement</a></li>
+      </ul>
+      <p class="mh">Pour aller plus loin</p>
+      <ul>
+        <li><a href="#methode">Comment je m'en sers</a></li>
+        <li><a href="#these">La thèse en bref</a></li>
+      </ul>
+    </nav>
+    </details>
+
 
     <section class="group" id="sante" aria-labelledby="sante-t">
       <p class="gk">Partie 1</p>
