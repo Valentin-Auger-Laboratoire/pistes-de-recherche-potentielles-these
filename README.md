@@ -6,7 +6,7 @@ It lists research ideas I want to explore, first as personal projects outside of
 
 The page is written in French. These are personal ideas, not official PhD offers.
 
-Live page: https://projets-its-episen.github.io/pistes-de-recherche-potentielles-these/
+Live page: https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/
 
 ## Files
 
