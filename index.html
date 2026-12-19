@@ -215,7 +215,7 @@ footer p+p{margin-top:8px}
         <p>Ce sont des idées personnelles, pas des offres de thèse. Je m'en sers pour choisir des projets à mener en dehors des cours, presque comme une thèse. Chaque projet me fait avancer sur un sujet.</p>
         <p>Je les partage aussi pour montrer les sujets qui m'intéressent.</p>
       </div>
-      <p class="counts">39 domaines en sept parties, 118 pistes, 133 références et ressources.</p>
+      <p class="counts">39 domaines en sept parties, 118 pistes, 137 références et ressources.</p>
     </header>
 
     <details class="msum">
@@ -312,33 +312,36 @@ footer p+p{margin-top:8px}
 <section id="signaux" aria-labelledby="signaux-t">
         <h2 id="signaux-t">L'IA pour les signaux physiologiques</h2>
         <p class="disc">Intelligence artificielle</p>
-        <p>Les capteurs portés sur le corps enregistrent l'activité du cœur (ECG), des muscles (EMG) ou du cerveau (EEG). Ces signaux sont bruités et changent d'une personne à l'autre. Le défi est d'en tirer des informations fiables, sur des appareils petits et qui consomment peu d'énergie.</p>
+        <p>Les capteurs portés sur le corps enregistrent l'activité du cœur (ECG), des muscles (EMG) ou du cerveau (EEG). Sur ces trois pistes, le point dur n'est pas la classification&nbsp;: c'est de tenir une garantie quand on change de personne, quand le signal se dégrade, et quand le calcul doit tenir dans quelques centaines de kilo-octets.</p>
 
-        <h3>Reconnaître les gestes de la main par EMG chez une nouvelle personne, sans longue calibration</h3>
-        <p>Un modèle entraîné sur certaines personnes marche moins bien sur une nouvelle. Il faut souvent le recalibrer avant chaque utilisation. La thèse chercherait à réduire ce temps.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Décoder les gestes de la main par EMG chez une personne jamais vue, avec un corpus de taille universitaire</h3>
+        <p>La question du décodeur générique est tranchée depuis 2025&nbsp;: l'équipe CTRL-labs de Meta a publié dans <span lang="en">Nature</span> un bracelet EMG à électrodes sèches qui décode les gestes de personnes jamais vues, sans calibration, à 0,88 geste détecté par seconde, et l'écriture manuscrite à 20,9 mots par minute. Mais ce résultat repose sur des enregistrements de plusieurs milliers de participants et sur une chaîne industrielle, et personnaliser le modèle fait encore gagner 16&nbsp;% sur l'écriture. Côté laboratoire, les travaux sur des bases comme Ninapro atteignent de bons scores à l'intérieur d'un sujet et chutent dès qu'on repositionne les électrodes ou qu'on change la position du bras.</p>
+        <p>Le verrou n'est donc plus de savoir si un décodeur générique existe, mais de savoir ce qui, dans les données, l'achète&nbsp;: le nombre de personnes, le nombre d'heures par personne, le dessin des électrodes, ou l'architecture. Personne n'a séparé ces facteurs, parce que l'équipe qui a le grand corpus ne publie pas l'ablation sur sa taille, et que les laboratoires qui feraient l'ablation n'ont pas le corpus. L'hypothèse à tester&nbsp;: l'essentiel du gain vient du nombre de personnes distinctes et du fait d'enregistrer le même geste à plusieurs positions d'électrodes, pas du volume total d'heures. Le résultat qui trancherait est une courbe de l'erreur inter-sujets en fonction du nombre de sujets d'entraînement, à nombre d'heures constant, et le seuil au-delà duquel ajouter des personnes n'achète plus rien.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Comparer les méthodes actuelles sur des bases publiques comme Ninapro.</li>
-          <li>Proposer une méthode d'apprentissage par transfert qui demande peu de données à la nouvelle personne.</li>
-          <li>Tester en temps réel sur un brassard, avec des utilisateurs.</li>
+          <li>Reproduire les lignes de base inter-sujets sur Ninapro DB2 et DB5 et sur le jeu de données publié avec l'article de <span lang="en">Nature</span>, avec une séparation stricte par sujet et le décalage d'électrodes explicitement varié.</li>
+          <li>Enregistrer au laboratoire le même vocabulaire de gestes sur 40 à 60 personnes, à deux positions d'électrodes par personne, et tracer l'erreur inter-sujets en fonction du nombre de sujets à durée totale constante.</li>
+          <li>Tester si quelques minutes de signal non annoté d'une nouvelle personne récupèrent une partie de ce que la personnalisation apporte, et le mesurer en temps réel sur un brassard.</li>
         </ol>
 
-        <h3>Détecter les troubles du rythme cardiaque sur une montre, et savoir quand l'algorithme doute</h3>
-        <p>Une montre enregistre en général une seule dérivation, souvent perturbée par les mouvements. Un bon outil doit aussi dire quand il n'est pas sûr, pour ne pas inquiéter à tort.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Garantir le taux d'erreur d'un détecteur de fibrillation sur montre, patient par patient et pas en moyenne</h3>
+        <p>Hannun et ses collègues ont entraîné un modèle sur 91&nbsp;232 enregistrements à une seule dérivation provenant de 53&nbsp;549 patients, et il égale des cardiologues en moyenne. Sur le terrain la photographie change&nbsp;: dans l'Apple Heart Study, 419&nbsp;297 participants, 0,52&nbsp;% ont reçu une alerte de pouls irrégulier, et sur le patch ECG renvoyé par ces personnes la fibrillation était effectivement présente chez 34&nbsp;% d'entre elles. Deux personnes sur trois à qui l'on a dit que quelque chose n'allait pas n'avaient rien. Un modèle qui sait se taire vaut mieux qu'un modèle juste en moyenne.</p>
+        <p>La réponse habituelle est d'ajouter une mesure d'incertitude, par ensembles de modèles ou par prédiction conforme. Mais la prédiction conforme donne une garantie vraie en moyenne sur la population, pas pour un patient donné, et Barber, Candès, Ramdas et Tibshirani ont démontré qu'une garantie exacte conditionnelle à l'individu est impossible à obtenir sans hypothèses, quelle que soit la méthode. C'est le verrou&nbsp;: une montre n'a pas besoin d'une garantie de population, elle a besoin d'une garantie pour la personne qui la porte. Le résultat qui trancherait est une règle d'abstention dont le taux d'erreur tient, à une tolérance annoncée, sur chaque groupe de patients défini à l'avance, avec le prix payé en taux de couverture.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Étudier l'effet du bruit et des mouvements sur les modèles existants.</li>
-          <li>Ajouter une mesure d'incertitude à chaque prédiction.</li>
-          <li>Évaluer avec des cardiologues sur des enregistrements de patients.</li>
+          <li>Chiffrer l'écart entre la garantie de population et la garantie par patient, en mesurant le taux d'erreur réel groupe par groupe sur PTB-XL et sur des enregistrements ambulatoires à une dérivation.</li>
+          <li>Construire une règle d'abstention sur la couverture conditionnelle relâchée de Barber et al., avec l'artefact de mouvement comme variable de conditionnement, et tracer le compromis couverture contre abstention.</li>
+          <li>Faire relire par des cardiologues les cas sur lesquels le modèle s'abstient, et vérifier si l'abstention tombe là où un clinicien hésite aussi.</li>
         </ol>
 
-        <h3>Faire tenir un modèle de détection d'arythmie sur le microcontrôleur d'un capteur porté</h3>
-        <p>Envoyer tout le signal vers un téléphone ou un serveur consomme de l'énergie et expose les données. Calculer sur le capteur évite ces deux problèmes, mais la mémoire et la puissance de calcul y sont très limitées.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Faire tenir un détecteur d'arythmie sur un microcontrôleur sans perdre les épisodes courts</h3>
+        <p>Envoyer tout le signal vers un téléphone coûte de l'énergie et expose les données&nbsp;; calculer sur le capteur évite les deux, avec quelques centaines de kilo-octets de mémoire vive et souvent pas d'unité de calcul flottant. Le banc d'essai MLPerf Tiny mesure ensemble la justesse, la latence et l'énergie sur cette classe de matériel, mais ses quatre tâches sont la détection de mot-clé, le réveil visuel, la classification d'images et la détection d'anomalie&nbsp;: aucune tâche de signal physiologique, donc aucun point de comparaison partagé pour ce problème.</p>
+        <p>La compression se rapporte d'habitude comme une perte de justesse moyenne. Pour une fibrillation paroxystique, la moyenne ne dit rien&nbsp;: les épisodes sont rares, courts, et c'est précisément eux qu'il faut attraper. La quantification et l'élagage ne dégradent pas toutes les classes également, et la classe qui trinque est souvent la rare. S'y ajoute le rapport cyclique&nbsp;: un capteur qui écoute une minute sur dix économise de l'énergie et rate les épisodes plus courts que son silence. Le résultat qui trancherait est une courbe des épisodes détectés en fonction de l'énergie consommée par jour, sur des enregistrements dont la durée des épisodes est annotée, qui montre où ces deux effets se croisent.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Réduire la taille des modèles, par compression et quantification.</li>
-          <li>Chiffrer la consommation sur un microcontrôleur.</li>
-          <li>Trouver le meilleur compromis entre précision et autonomie.</li>
+          <li>Mesurer classe par classe, et non en moyenne, ce que coûtent la quantification en 8 bits et l'élagage sur un détecteur entraîné sur PTB-XL et sur des enregistrements au début d'épisode annoté.</li>
+          <li>Mesurer l'énergie par inférence sur un microcontrôleur de classe Cortex-M4 avec la méthodologie de MLPerf Tiny, et y ajouter une tâche de signal physiologique.</li>
+          <li>Étudier ensemble le rapport cyclique et la détection des épisodes courts, et proposer une règle qui réveille le modèle complet sur un déclencheur bon marché.</li>
         </ol>
 
         <h4>Données publiques</h4>
@@ -350,12 +353,16 @@ footer p+p{margin-top:8px}
 
         <h4>À lire</h4>
         <ul class="refs">
+          <li>Kaifosh, Reardon et al., 2025. <a lang="en" href="https://doi.org/10.1038/s41586-025-09255-w" target="_blank" rel="noopener noreferrer">A generic non-invasive neuromotor interface for human-computer interaction</a>. <span class="venue">Nature.</span></li>
           <li>Hannun et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41591-018-0268-3" target="_blank" rel="noopener noreferrer">Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network</a>. <span class="venue">Nature Medicine.</span></li>
+          <li>Perez et al., 2019. <a lang="en" href="https://doi.org/10.1056/NEJMoa1901183" target="_blank" rel="noopener noreferrer">Large-scale assessment of a smartwatch to identify atrial fibrillation</a>. <span class="venue">New England Journal of Medicine.</span></li>
+          <li>Barber et al., 2021. <a lang="en" href="https://doi.org/10.1093/imaiai/iaaa017" target="_blank" rel="noopener noreferrer">The limits of distribution-free conditional predictive inference</a>. <span class="venue">Information and Inference.</span></li>
+          <li>Banbury et al., 2021. <a lang="en" href="https://arxiv.org/abs/2106.07597" target="_blank" rel="noopener noreferrer">MLPerf Tiny benchmark</a>. <span class="venue">NeurIPS 2021, Datasets and Benchmarks.</span></li>
           <li>Côté-Allard et al., 2019. <a lang="en" href="https://doi.org/10.1109/TNSRE.2019.2896269" target="_blank" rel="noopener noreferrer">Deep learning for electromyographic hand gesture signal classification using transfer learning</a>. <span class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering.</span></li>
           <li>Wagner et al., 2020. <a lang="en" href="https://doi.org/10.1038/s41597-020-0495-6" target="_blank" rel="noopener noreferrer">PTB-XL, a large publicly available electrocardiography dataset</a>. <span class="venue">Scientific Data.</span></li>
           <li>Atzori et al., 2014. <a lang="en" href="https://doi.org/10.1038/sdata.2014.53" target="_blank" rel="noopener noreferrer">Electromyography data for non-invasive naturally-controlled robotic hand prostheses</a>. <span class="venue">Scientific Data.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">ECG arrhythmia detection, surface EMG gesture recognition, transfer learning, uncertainty estimation, TinyML</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">cross-user sEMG decoding, electrode shift, conformal prediction conditional coverage, selective prediction, paroxysmal atrial fibrillation detection, TinyML duty cycle</span>.</p>
 </section>
 
 <section id="langage" aria-labelledby="langage-t">
