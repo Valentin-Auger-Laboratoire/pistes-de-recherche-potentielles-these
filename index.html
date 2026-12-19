@@ -6,16 +6,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pistes de recherche potentielles pour une thèse, Valentin Auger</title>
-<meta name="description" content="Mes idées de sujets de recherche en intelligence artificielle, données de santé et cybersécurité : 15 domaines, 46 pistes avec les parties possibles de chaque travail et des articles publiés pour commencer à lire.">
+<meta name="description" content="Mes idées de sujets de recherche en intelligence artificielle, données de santé et cybersécurité : 25 domaines, 76 pistes avec les parties possibles de chaque travail et des articles publiés pour commencer à lire.">
 <meta name="author" content="Valentin Auger">
 <link rel="canonical" href="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Valentin Auger">
 <meta property="og:title" content="Pistes de recherche potentielles pour une thèse">
-<meta property="og:description" content="Mes idées de sujets de recherche : 15 domaines, 46 pistes avec leurs parties possibles, et des articles publiés pour commencer.">
+<meta property="og:description" content="Mes idées de sujets de recherche : 25 domaines, 76 pistes avec leurs parties possibles, et des articles publiés pour commencer.">
 <meta property="og:url" content="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/">
 <meta property="og:image" content="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,18 +34,6 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#121214; --soft:#1a1b1e; --ink:#eceef1; --muted:#a2a8b2; --line:#2b2d32;
-    --accent:#8fd0b0; --accent-soft:#1a2a23;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#121214; --soft:#1a1b1e; --ink:#eceef1; --muted:#a2a8b2; --line:#2b2d32;
-  --accent:#8fd0b0; --accent-soft:#1a2a23;
-  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
@@ -164,9 +151,15 @@ footer p+p{margin-top:8px}
       <p class="h"><a href="#methodes">Les méthodes de l'IA</a></p>
       <ul>
         <li><a href="#peu-donnees">Apprendre avec peu de données annotées</a></li>
-        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
+        <li><a href="#graphes">L'apprentissage sur les graphes</a></li>
+        <li><a href="#series">Les séries temporelles et la prévision</a></li>
+        <li><a href="#parole">La parole et le son</a></li>
+        <li><a href="#vision">La vision par ordinateur</a></li>
+        <li><a href="#causalite">La causalité</a></li>
         <li><a href="#generative">Les modèles génératifs et leur contrôle</a></li>
         <li><a href="#decision">Apprendre à décider</a></li>
+        <li><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></li>
+        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
         <li><a href="#securite-ia">La sécurité des systèmes d'IA</a></li>
       </ul>
       <p class="h"><a href="#terrains">D'autres terrains</a></p>
@@ -174,6 +167,13 @@ footer p+p{margin-top:8px}
         <li><a href="#sport">Le mouvement et la performance sportive</a></li>
         <li><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></li>
         <li><a href="#sciences">L'IA pour les sciences et l'environnement</a></li>
+      </ul>
+      <p class="h"><a href="#cadre">Le cadre du travail</a></p>
+      <ul>
+        <li><a href="#donnees">La qualité des données et l'annotation</a></li>
+        <li><a href="#evaluation">L'évaluation et la reproductibilité</a></li>
+        <li><a href="#droit">Le droit et la régulation de l'IA</a></li>
+        <li><a href="#accessibilite">L'accessibilité numérique</a></li>
       </ul>
       <p class="h">Pour aller plus loin</p>
       <ul>
@@ -192,7 +192,7 @@ footer p+p{margin-top:8px}
         <p>Ce sont des idées personnelles, pas des offres de thèse. Je m'en sers pour choisir des projets à mener en dehors des cours, presque comme une thèse. Chaque projet me fait avancer sur un sujet.</p>
         <p>Je les partage aussi pour montrer les sujets qui m'intéressent.</p>
       </div>
-      <p class="counts">15 domaines en trois parties, 46 pistes, 71 références et ressources.</p>
+      <p class="counts">25 domaines en quatre parties, 76 pistes, 108 références et ressources.</p>
     </header>
 
     <details class="msum">
@@ -211,9 +211,15 @@ footer p+p{margin-top:8px}
       <p class="mh"><a href="#methodes">Les méthodes de l'IA</a></p>
       <ul>
         <li><a href="#peu-donnees">Apprendre avec peu de données annotées</a></li>
-        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
+        <li><a href="#graphes">L'apprentissage sur les graphes</a></li>
+        <li><a href="#series">Les séries temporelles et la prévision</a></li>
+        <li><a href="#parole">La parole et le son</a></li>
+        <li><a href="#vision">La vision par ordinateur</a></li>
+        <li><a href="#causalite">La causalité</a></li>
         <li><a href="#generative">Les modèles génératifs et leur contrôle</a></li>
         <li><a href="#decision">Apprendre à décider</a></li>
+        <li><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></li>
+        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
         <li><a href="#securite-ia">La sécurité des systèmes d'IA</a></li>
       </ul>
       <p class="mh"><a href="#terrains">D'autres terrains</a></p>
@@ -221,6 +227,13 @@ footer p+p{margin-top:8px}
         <li><a href="#sport">Le mouvement et la performance sportive</a></li>
         <li><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></li>
         <li><a href="#sciences">L'IA pour les sciences et l'environnement</a></li>
+      </ul>
+      <p class="mh"><a href="#cadre">Le cadre du travail</a></p>
+      <ul>
+        <li><a href="#donnees">La qualité des données et l'annotation</a></li>
+        <li><a href="#evaluation">L'évaluation et la reproductibilité</a></li>
+        <li><a href="#droit">Le droit et la régulation de l'IA</a></li>
+        <li><a href="#accessibilite">L'accessibilité numérique</a></li>
       </ul>
       <p class="mh">Pour aller plus loin</p>
       <ul>
@@ -371,11 +384,11 @@ footer p+p{margin-top:8px}
           <li>Comparer à une méthode de référence comme nnU-Net.</li>
         </ol>
 
-        <h3>Une aide au diagnostic en dermatologie fiable pour toutes les couleurs de peau</h3>
-        <p>Daneshjou et al. ont montré que des modèles de dermatologie marchent moins bien sur les peaux foncées et sur les maladies rares.</p>
+        <h3>Une aide au diagnostic en dermatologie fiable pour tous les phototypes</h3>
+        <p>Daneshjou et al. ont montré que des modèles de dermatologie sont moins fiables sur les phototypes foncés et sur les maladies rares.</p>
         <p class="parts-t">Les parties possibles</p>
         <ol class="parts">
-          <li>Mesurer les écarts de performance selon la couleur de peau.</li>
+          <li>Mesurer les écarts de performance selon le phototype.</li>
           <li>Réduire ces écarts, par les données ou par la méthode.</li>
           <li>Évaluer sur des photos prises au téléphone.</li>
         </ol>
@@ -445,7 +458,7 @@ footer p+p{margin-top:8px}
 <section id="equite" aria-labelledby="equite-t">
         <h2 id="equite-t">Une IA juste et explicable</h2>
         <p class="disc">Intelligence artificielle</p>
-        <p>Un modèle peut désavantager certains patients sans que personne ne s'en rende compte. Obermeyer et al. ont montré qu'un algorithme utilisé aux États-Unis sous-estimait les besoins de soins des patients noirs. Les soignants ont aussi besoin de comprendre les décisions d'un modèle pour les vérifier.</p>
+        <p>Un modèle peut désavantager certains patients sans que personne ne s'en rende compte. Obermeyer et al. ont montré qu'un algorithme utilisé aux États-Unis sous-estimait les besoins de soins d'une partie des patients, parce qu'il prenait les dépenses de santé passées comme mesure du besoin de soins. Les soignants ont aussi besoin de comprendre les décisions d'un modèle pour les vérifier.</p>
 
         <h3>Repérer et corriger les biais d'un modèle clinique</h3>
         <p>Un biais peut venir des données, des étiquettes ou du modèle. Il faut savoir le mesurer avant de le corriger.</p>
@@ -585,15 +598,21 @@ footer p+p{margin-top:8px}
     <section class="group" id="methodes" aria-labelledby="methodes-t">
       <p class="gk">Partie 2</p>
       <h2 class="gt" id="methodes-t">Les méthodes de l'IA</h2>
-      <p class="gi">Des questions qui traversent tous les domaines&nbsp;: apprendre avec peu de données, faire tenir un modèle sur un objet, contrôler ce qu'il produit, décider, et le protéger.</p>
+      <p class="gi">Des questions qui traversent tous les domaines&nbsp;: apprendre avec peu de données, travailler sur des graphes, du texte, du son et des images, prévoir, décider, optimiser, et faire tenir un modèle sur un objet.</p>
       <div class="table">
       <table>
         <thead><tr><th scope="col">Domaine</th><th scope="col">Discipline</th><th scope="col" class="n">Pistes</th></tr></thead>
         <tbody>
           <tr><td><a href="#peu-donnees">Apprendre avec peu de données annotées</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
-          <tr><td><a href="#embarque">L'IA embarquée et frugale</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
+          <tr><td><a href="#graphes">L'apprentissage sur les graphes</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
+          <tr><td><a href="#series">Les séries temporelles et la prévision</a></td><td>Intelligence artificielle et statistique</td><td class="n">3</td></tr>
+          <tr><td><a href="#parole">La parole et le son</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
+          <tr><td><a href="#vision">La vision par ordinateur</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
+          <tr><td><a href="#causalite">La causalité</a></td><td>Statistique et intelligence artificielle</td><td class="n">3</td></tr>
           <tr><td><a href="#generative">Les modèles génératifs et leur contrôle</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
           <tr><td><a href="#decision">Apprendre à décider</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
+          <tr><td><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></td><td>Recherche opérationnelle</td><td class="n">3</td></tr>
+          <tr><td><a href="#embarque">L'IA embarquée et frugale</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
           <tr><td><a href="#securite-ia">La sécurité des systèmes d'IA</a></td><td>Cybersécurité</td><td class="n">3</td></tr>
         </tbody>
       </table>
@@ -641,46 +660,235 @@ footer p+p{margin-top:8px}
     <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">self-supervised learning, contrastive learning, meta-learning, few-shot learning, active learning</span>.</p>
 </section>
 
-<section id="embarque" aria-labelledby="embarque-t">
-    <h2 id="embarque-t">L'IA embarquée et frugale</h2>
-    <p class="disc">Méthodes d'apprentissage</p>
-    <p>Faire tourner un modèle sur un objet connecté, un téléphone ou une carte à microcontrôleur change tout&nbsp;: il faut tenir dans peu de mémoire, répondre vite et consommer peu. Entraîner de gros modèles coûte aussi cher en énergie.</p>
+<section id="graphes" aria-labelledby="graphes-t">
+  <h2 id="graphes-t">L'apprentissage sur les graphes</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Beaucoup de données ne sont pas des tableaux mais des réseaux&nbsp;: un parcours de soin, des interactions entre médicaments, un réseau social, une infrastructure. Les réseaux de neurones sur graphes apprennent directement sur cette structure.</p>
 
-    <h3>Réduire un modèle sans perdre en qualité</h3>
-    <p>L'élagage retire les connexions inutiles. La quantification remplace les nombres à virgule par des entiers. Les deux réduisent la taille et accélèrent le calcul.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Comparer élagage, quantification et distillation sur une même tâche.</li>
-      <li>Mesurer la vraie latence et la vraie consommation sur la carte, pas seulement en théorie.</li>
-      <li>Étudier ce que la compression fait perdre aux cas rares.</li>
-    </ol>
+  <h3>Prédire un lien qui manque dans un graphe</h3>
+  <p>Zitnik et al. ont prédit des effets indésirables de combinaisons de médicaments en traitant chaque effet comme un type de lien. Le même principe sert partout où il faut deviner une relation absente.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Construire le graphe à partir de bases ouvertes.</li>
+    <li>Comparer la prédiction de liens à une méthode qui ignore la structure.</li>
+    <li>Vérifier les prédictions les plus sûres auprès d'une source indépendante.</li>
+  </ol>
 
-    <h3>Choisir entre calculer sur l'appareil ou sur un serveur</h3>
-    <p>Calculer sur place protège les données et évite le réseau. Calculer sur un serveur permet de plus gros modèles. On peut aussi répartir le travail.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Décrire le compromis entre énergie, latence et qualité.</li>
-      <li>Décider automatiquement, selon la batterie et le réseau.</li>
-      <li>Mesurer sur un cas réel.</li>
-    </ol>
+  <h3>Classer des nœuds avec très peu d'étiquettes</h3>
+  <p>C'est le cas d'usage d'origine des réseaux de neurones sur graphes&nbsp;: quelques nœuds annotés, et la structure du réseau fait le reste.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mesurer le gain apporté par la structure, étiquette par étiquette retirée.</li>
+    <li>Comparer convolution et attention sur le même graphe.</li>
+    <li>Regarder ce qui se passe quand le graphe est bruité ou incomplet.</li>
+  </ol>
 
-    <h3>Mesurer et réduire le coût énergétique de l'entraînement</h3>
-    <p>Strubell et al. ont attiré l'attention sur le coût énergétique de l'entraînement des gros modèles. Le mesurer est un premier pas.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Mesurer la consommation d'un entraînement du début à la fin.</li>
-      <li>Comparer des méthodes à qualité égale, mais à coût différent.</li>
-      <li>Proposer une façon claire de rendre compte de ce coût.</li>
-    </ol>
+  <h3>Comprendre ce que le modèle a retenu de la structure</h3>
+  <p>Un modèle sur graphe peut juste recopier le voisinage. Savoir ce qu'il utilise vraiment change la confiance qu'on lui accorde.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Retirer des arêtes et mesurer ce que la prédiction perd.</li>
+    <li>Comparer plusieurs méthodes d'explication sur un même cas.</li>
+    <li>Faire relire les explications par quelqu'un du domaine.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Han et al., 2016. <a lang="en" href="https://arxiv.org/abs/1510.00149" target="_blank" rel="noopener noreferrer">Deep compression: compressing deep neural networks with pruning, trained quantization and Huffman coding</a>. <span class="venue">ICLR 2016.</span></li>
-      <li>Jacob et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00286" target="_blank" rel="noopener noreferrer">Quantization and training of neural networks for efficient integer-arithmetic-only inference</a>. <span class="venue">CVPR 2018.</span></li>
-      <li>Strubell et al., 2019. <a lang="en" href="https://doi.org/10.18653/v1/P19-1355" target="_blank" rel="noopener noreferrer">Energy and policy considerations for deep learning in NLP</a>. <span class="venue">ACL 2019.</span></li>
-      <li>Lacoste et al., 2019. <a lang="en" href="https://arxiv.org/abs/1910.09700" target="_blank" rel="noopener noreferrer">Quantifying the carbon emissions of machine learning</a>. <span class="venue">Prépublication arXiv.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">TinyML, model compression, quantization, pruning, knowledge distillation, green AI</span>.</p>
+  <h4>Où trouver des données</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://ogb.stanford.edu/" target="_blank" rel="noopener noreferrer">Open Graph Benchmark</a>, jeux de données et classements pour l'apprentissage sur graphes.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Kipf et Welling, 2017. <a lang="en" href="https://arxiv.org/abs/1609.02907" target="_blank" rel="noopener noreferrer">Semi-supervised classification with graph convolutional networks</a>. <span class="venue">ICLR 2017.</span></li>
+    <li>Veličković et al., 2018. <a lang="en" href="https://arxiv.org/abs/1710.10903" target="_blank" rel="noopener noreferrer">Graph attention networks</a>. <span class="venue">ICLR 2018.</span></li>
+    <li>Zitnik et al., 2018. <a lang="en" href="https://doi.org/10.1093/bioinformatics/bty294" target="_blank" rel="noopener noreferrer">Modeling polypharmacy side effects with graph convolutional networks</a>. <span class="venue">Bioinformatics.</span></li>
+    <li>Hu et al., 2020. <a lang="en" href="https://proceedings.neurips.cc/paper/2020/hash/fb60d411a5c5b72b2e7d3527cfc84fd0-Abstract.html" target="_blank" rel="noopener noreferrer">Open Graph Benchmark: datasets for machine learning on graphs</a>. <span class="venue">NeurIPS 2020.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">graph neural networks, link prediction, node classification, graph representation learning</span>.</p>
+</section>
+
+<section id="series" aria-labelledby="series-t">
+  <h2 id="series-t">Les séries temporelles et la prévision</h2>
+  <p class="disc">Intelligence artificielle et statistique</p>
+  <p>Prévoir une consommation, une affluence aux urgences, une panne. Les méthodes statistiques tiennent très bien sur ce terrain, et les réseaux de neurones ne gagnent pas toujours. La compétition M4 a comparé 61 méthodes sur 100&nbsp;000 séries.</p>
+
+  <h3>Comparer une méthode statistique et un réseau de neurones à données égales</h3>
+  <p>La question n'est pas de savoir qui gagne en général, mais à partir de quelle quantité de séries et de quelle régularité l'apprentissage devient utile.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Fixer un protocole d'évaluation identique pour toutes les méthodes.</li>
+    <li>Faire varier le nombre de séries et leur longueur.</li>
+    <li>Compter aussi le temps de calcul et le travail de réglage.</li>
+  </ol>
+
+  <h3>Donner une fourchette, pas seulement une valeur</h3>
+  <p>Une prévision sans incertitude ne sert pas à décider. DeepAR produit une distribution plutôt qu'un seul chiffre.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mesurer si les intervalles annoncés sont tenus.</li>
+    <li>Comparer plusieurs façons de produire l'incertitude.</li>
+    <li>Regarder ce que l'incertitude change pour celui qui décide.</li>
+  </ol>
+
+  <h3>Détecter une rupture dans une série</h3>
+  <p>Un capteur qui dérive, un changement d'habitude, un début d'incident. La détection de rupture et la détection d'anomalie se rejoignent ici.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Distinguer une vraie rupture d'un simple bruit.</li>
+    <li>Mesurer le délai entre la rupture et sa détection.</li>
+    <li>Régler le nombre de fausses alertes acceptable.</li>
+  </ol>
+
+  <h4>Où trouver des données</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://forecastingdata.org/" target="_blank" rel="noopener noreferrer">Monash Time Series Forecasting Archive</a>, séries de nombreux domaines réunies pour comparer des méthodes.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Makridakis et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.ijforecast.2019.04.014" target="_blank" rel="noopener noreferrer">The M4 competition: 100,000 time series and 61 forecasting methods</a>. <span class="venue">International Journal of Forecasting.</span></li>
+    <li>Salinas et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.ijforecast.2019.07.001" target="_blank" rel="noopener noreferrer">DeepAR: probabilistic forecasting with autoregressive recurrent networks</a>. <span class="venue">International Journal of Forecasting.</span></li>
+    <li>Godahewa et al., 2021. <a lang="en" href="https://arxiv.org/abs/2105.06643" target="_blank" rel="noopener noreferrer">Monash time series forecasting archive</a>. <span class="venue">NeurIPS 2021, Datasets and Benchmarks.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">time series forecasting, probabilistic forecasting, change point detection, anomaly detection</span>.</p>
+</section>
+
+<section id="parole" aria-labelledby="parole-t">
+  <h2 id="parole-t">La parole et le son</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Transcrire, reconnaître, séparer des voix. Les modèles récents apprennent d'abord sur des heures de son sans transcription, puis s'affinent sur peu de données annotées. Les langues et les accents peu représentés restent moins bien servis.</p>
+
+  <h3>Transcrire une langue ou un accent peu représenté</h3>
+  <p>Common Voice réunit des enregistrements donnés par des bénévoles dans de nombreuses langues. C'est une base de départ pour les langues que les grands modèles couvrent mal.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mesurer l'écart de qualité entre les langues ou les accents.</li>
+    <li>Affiner un modèle existant sur peu de données.</li>
+    <li>Vérifier que le gain tient sur des locuteurs jamais entendus.</li>
+  </ol>
+
+  <h3>Apprendre une représentation du son sans transcription</h3>
+  <p>wav2vec 2.0 apprend sur du son brut, puis s'affine avec peu de transcriptions. C'est la même idée que pour les signaux physiologiques.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Comparer l'affinage avec dix minutes, une heure et dix heures annotées.</li>
+    <li>Tester la représentation sur une autre tâche que la transcription.</li>
+    <li>Mesurer le coût de calcul du pré-entraînement.</li>
+  </ol>
+
+  <h3>Séparer des voix et nettoyer un enregistrement</h3>
+  <p>Dans une salle de consultation ou une réunion, plusieurs personnes parlent en même temps. Séparer les voix conditionne tout le reste.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Comparer des méthodes de séparation sur des mélanges réels.</li>
+    <li>Mesurer l'effet de la séparation sur la transcription qui suit.</li>
+    <li>Traiter le cas des voix qui se ressemblent.</li>
+  </ol>
+
+  <h4>Où trouver des données</h4>
+  <ul class="refs">
+    <li><a href="https://commonvoice.mozilla.org/" target="_blank" rel="noopener noreferrer">Common Voice</a>, enregistrements donnés par des bénévoles dans de nombreuses langues.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Ardila et al., 2020. <a lang="en" href="https://aclanthology.org/2020.lrec-1.520/" target="_blank" rel="noopener noreferrer">Common Voice: a massively-multilingual speech corpus</a>. <span class="venue">LREC 2020.</span></li>
+    <li>Baevski et al., 2020. <a lang="en" href="https://proceedings.neurips.cc/paper/2020/hash/92d1e1eb1cd6f9fba3227870bb6d7f07-Abstract.html" target="_blank" rel="noopener noreferrer">wav2vec 2.0: a framework for self-supervised learning of speech representations</a>. <span class="venue">NeurIPS 2020.</span></li>
+    <li>Radford et al., 2023. <a lang="en" href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener noreferrer">Robust speech recognition via large-scale weak supervision</a>. <span class="venue">ICML 2023.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">speech recognition, self-supervised speech, low-resource languages, speech separation</span>.</p>
+</section>
+
+<section id="vision" aria-labelledby="vision-t">
+  <h2 id="vision-t">La vision par ordinateur</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Reconnaître, détecter, suivre. Deux familles d'architectures se partagent le terrain&nbsp;: les réseaux à convolution et les transformeurs d'images. Les comparer honnêtement demande de fixer les données et le budget de calcul.</p>
+
+  <h3>Comparer convolution et transformeur à données égales</h3>
+  <p>Les transformeurs d'images ont besoin de beaucoup de données pour dépasser les réseaux à convolution. Le point de bascule dépend de la tâche.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Fixer le même budget de données et de calcul pour les deux familles.</li>
+    <li>Faire varier la taille du jeu d'entraînement.</li>
+    <li>Regarder où chaque famille se trompe.</li>
+  </ol>
+
+  <h3>Détecter un objet rare</h3>
+  <p>Les jeux de données courants contiennent surtout des objets fréquents. Les classes rares sont celles qui comptent souvent le plus.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mesurer la qualité classe par classe, pas en moyenne.</li>
+    <li>Tester le rééquilibrage et l'augmentation de données.</li>
+    <li>Décider d'un seuil d'alerte selon le coût d'un oubli.</li>
+  </ol>
+
+  <h3>Tester la robustesse à un changement de caméra ou d'éclairage</h3>
+  <p>Un modèle appris sur un matériel ne tient pas toujours sur un autre. C'est le même problème que le changement d'hôpital pour l'imagerie médicale.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Construire un jeu de test volontairement différent.</li>
+    <li>Mesurer la perte et chercher d'où elle vient.</li>
+    <li>Tester des méthodes d'adaptation au nouveau matériel.</li>
+  </ol>
+
+  <h4>Où trouver des données</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://cocodataset.org/" target="_blank" rel="noopener noreferrer">COCO</a>, images de scènes courantes avec objets détourés.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Lin et al., 2014. <a lang="en" href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank" rel="noopener noreferrer">Microsoft COCO: common objects in context</a>. <span class="venue">ECCV 2014.</span></li>
+    <li>He et al., 2016. <a lang="en" href="https://doi.org/10.1109/CVPR.2016.90" target="_blank" rel="noopener noreferrer">Deep residual learning for image recognition</a>. <span class="venue">CVPR 2016.</span></li>
+    <li>Dosovitskiy et al., 2021. <a lang="en" href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">An image is worth 16x16 words: transformers for image recognition at scale</a>. <span class="venue">ICLR 2021.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">computer vision, object detection, vision transformer, domain shift, long-tailed recognition</span>.</p>
+</section>
+
+<section id="causalite" aria-labelledby="causalite-t">
+  <h2 id="causalite-t">La causalité</h2>
+  <p class="disc">Statistique et intelligence artificielle</p>
+  <p>Un modèle qui prédit bien ne dit pas ce qui cause quoi. Pour décider d'une action, il faut estimer un effet, pas une corrélation. C'est un pont entre la statistique et l'apprentissage automatique.</p>
+
+  <h3>Estimer un effet à partir de données déjà collectées</h3>
+  <p>Un essai randomisé n'est pas toujours possible. Il reste des méthodes pour estimer un effet sur des données d'observation, au prix d'hypothèses explicites.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Écrire le graphe causal et les hypothèses qu'il suppose.</li>
+    <li>Estimer l'effet avec plusieurs méthodes et comparer.</li>
+    <li>Tester ce que devient l'estimation si une hypothèse tombe.</li>
+  </ol>
+
+  <h3>Chercher ce qui reste stable d'un environnement à l'autre</h3>
+  <p>Peters et al. proposent de repérer les relations qui ne changent pas quand l'environnement change. Ce qui reste stable est un bon candidat pour une cause.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Définir ce qui fait un environnement différent dans les données.</li>
+    <li>Appliquer la méthode et regarder ce qu'elle retient.</li>
+    <li>Comparer avec ce que dit le domaine.</li>
+  </ol>
+
+  <h3>Mesurer ce qu'une hypothèse fausse coûte</h3>
+  <p>Toute estimation causale repose sur des hypothèses invérifiables. L'analyse de sensibilité mesure jusqu'où la conclusion tient.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Choisir les hypothèses à mettre à l'épreuve.</li>
+    <li>Faire varier leur force et suivre la conclusion.</li>
+    <li>Dire clairement à partir de quel point la conclusion s'effondre.</li>
+  </ol>
+
+  <h4>Outils</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://github.com/microsoft/dowhy" target="_blank" rel="noopener noreferrer">DoWhy</a>, bibliothèque qui sépare la modélisation, l'identification, l'estimation et les tests de robustesse.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Peters et al., 2016. <a lang="en" href="https://doi.org/10.1111/rssb.12167" target="_blank" rel="noopener noreferrer">Causal inference using invariant prediction: identification and confidence intervals</a>. <span class="venue">Journal of the Royal Statistical Society, Series B.</span></li>
+    <li>Hernán et Robins, 2020. <a lang="en" href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/" target="_blank" rel="noopener noreferrer">Causal inference: what if</a>. <span class="venue">Chapman &amp; Hall, texte en accès libre.</span></li>
+    <li>Schölkopf et al., 2021. <a lang="en" href="https://doi.org/10.1109/JPROC.2021.3058954" target="_blank" rel="noopener noreferrer">Toward causal representation learning</a>. <span class="venue">Proceedings of the IEEE.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">causal inference, invariant causal prediction, sensitivity analysis, causal representation learning</span>.</p>
 </section>
 
 <section id="generative" aria-labelledby="generative-t">
@@ -769,6 +977,93 @@ footer p+p{margin-top:8px}
       <li>Komorowski et al., 2018. <a lang="en" href="https://doi.org/10.1038/s41591-018-0213-5" target="_blank" rel="noopener noreferrer">The Artificial Intelligence Clinician learns optimal treatment strategies for sepsis in intensive care</a>. <span class="venue">Nature Medicine.</span></li>
     </ul>
     <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">offline reinforcement learning, off-policy evaluation, sim-to-real transfer, safe reinforcement learning</span>.</p>
+</section>
+
+<section id="optimisation" aria-labelledby="optimisation-t">
+  <h2 id="optimisation-t">L'optimisation et la recherche opérationnelle</h2>
+  <p class="disc">Recherche opérationnelle</p>
+  <p>Placer des rendez-vous, construire un planning, organiser des tournées, affecter des lits. Ces problèmes ont leurs propres méthodes, anciennes et solides. L'apprentissage sert à les guider, rarement à les remplacer.</p>
+
+  <h3>Apprendre à guider un solveur</h3>
+  <p>Un solveur exact prend des décisions internes, comme l'ordre d'exploration. Bengio et al. décrivent comment l'apprentissage peut les orienter sans toucher à la garantie du résultat.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Choisir une décision interne à apprendre.</li>
+    <li>Mesurer le gain de temps à qualité de solution identique.</li>
+    <li>Vérifier que le gain tient sur des instances plus grandes.</li>
+  </ol>
+
+  <h3>Construire un planning sous contraintes réelles</h3>
+  <p>Les contraintes de terrain sont nombreuses et parfois contradictoires. Les écrire correctement compte souvent plus que la méthode de résolution.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Recueillir les contraintes auprès de ceux qui subissent le planning.</li>
+    <li>Modéliser et résoudre avec un solveur libre.</li>
+    <li>Comparer la solution obtenue au planning fait à la main.</li>
+  </ol>
+
+  <h3>Comparer une heuristique apprise et une méthode exacte</h3>
+  <p>Une heuristique apprise va vite mais ne garantit rien. Savoir de combien elle s'écarte de l'optimum est la vraie question.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Calculer l'optimum sur des instances assez petites.</li>
+    <li>Mesurer l'écart de l'heuristique apprise.</li>
+    <li>Regarder sur quelles instances elle échoue.</li>
+  </ol>
+
+  <h4>Outils</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://developers.google.com/optimization" target="_blank" rel="noopener noreferrer">OR-Tools</a>, bibliothèque libre pour les tournées, les flots, la programmation linéaire en nombres entiers et la programmation par contraintes.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Vinyals et al., 2015. <a lang="en" href="https://papers.nips.cc/paper/5866-pointer-networks" target="_blank" rel="noopener noreferrer">Pointer networks</a>. <span class="venue">NeurIPS 2015.</span></li>
+    <li>Bengio et al., 2021. <a lang="en" href="https://doi.org/10.1016/j.ejor.2020.07.063" target="_blank" rel="noopener noreferrer">Machine learning for combinatorial optimization: a methodological tour d'horizon</a>. <span class="venue">European Journal of Operational Research.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">combinatorial optimization, constraint programming, learning to branch, vehicle routing, scheduling</span>.</p>
+</section>
+
+<section id="embarque" aria-labelledby="embarque-t">
+    <h2 id="embarque-t">L'IA embarquée et frugale</h2>
+    <p class="disc">Méthodes d'apprentissage</p>
+    <p>Faire tourner un modèle sur un objet connecté, un téléphone ou une carte à microcontrôleur change tout&nbsp;: il faut tenir dans peu de mémoire, répondre vite et consommer peu. Entraîner de gros modèles coûte aussi cher en énergie.</p>
+
+    <h3>Réduire un modèle sans perdre en qualité</h3>
+    <p>L'élagage retire les connexions inutiles. La quantification remplace les nombres à virgule par des entiers. Les deux réduisent la taille et accélèrent le calcul.</p>
+    <p class="parts-t">Les parties possibles</p>
+    <ol class="parts">
+      <li>Comparer élagage, quantification et distillation sur une même tâche.</li>
+      <li>Mesurer la vraie latence et la vraie consommation sur la carte, pas seulement en théorie.</li>
+      <li>Étudier ce que la compression fait perdre aux cas rares.</li>
+    </ol>
+
+    <h3>Choisir entre calculer sur l'appareil ou sur un serveur</h3>
+    <p>Calculer sur place protège les données et évite le réseau. Calculer sur un serveur permet de plus gros modèles. On peut aussi répartir le travail.</p>
+    <p class="parts-t">Les parties possibles</p>
+    <ol class="parts">
+      <li>Décrire le compromis entre énergie, latence et qualité.</li>
+      <li>Décider automatiquement, selon la batterie et le réseau.</li>
+      <li>Mesurer sur un cas réel.</li>
+    </ol>
+
+    <h3>Mesurer et réduire le coût énergétique de l'entraînement</h3>
+    <p>Strubell et al. ont attiré l'attention sur le coût énergétique de l'entraînement des gros modèles. Le mesurer est un premier pas.</p>
+    <p class="parts-t">Les parties possibles</p>
+    <ol class="parts">
+      <li>Mesurer la consommation d'un entraînement du début à la fin.</li>
+      <li>Comparer des méthodes à qualité égale, mais à coût différent.</li>
+      <li>Proposer une façon claire de rendre compte de ce coût.</li>
+    </ol>
+
+    <h4>À lire</h4>
+    <ul class="refs">
+      <li>Han et al., 2016. <a lang="en" href="https://arxiv.org/abs/1510.00149" target="_blank" rel="noopener noreferrer">Deep compression: compressing deep neural networks with pruning, trained quantization and Huffman coding</a>. <span class="venue">ICLR 2016.</span></li>
+      <li>Jacob et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00286" target="_blank" rel="noopener noreferrer">Quantization and training of neural networks for efficient integer-arithmetic-only inference</a>. <span class="venue">CVPR 2018.</span></li>
+      <li>Strubell et al., 2019. <a lang="en" href="https://doi.org/10.18653/v1/P19-1355" target="_blank" rel="noopener noreferrer">Energy and policy considerations for deep learning in NLP</a>. <span class="venue">ACL 2019.</span></li>
+      <li>Lacoste et al., 2019. <a lang="en" href="https://arxiv.org/abs/1910.09700" target="_blank" rel="noopener noreferrer">Quantifying the carbon emissions of machine learning</a>. <span class="venue">Prépublication arXiv.</span></li>
+    </ul>
+    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">TinyML, model compression, quantization, pruning, knowledge distillation, green AI</span>.</p>
 </section>
 
 <section id="securite-ia" aria-labelledby="securite-ia-t">
@@ -953,6 +1248,200 @@ footer p+p{margin-top:8px}
       <li>Rolnick et al., 2022. <a lang="en" href="https://doi.org/10.1145/3485128" target="_blank" rel="noopener noreferrer">Tackling climate change with machine learning</a>. <span class="venue">ACM Computing Surveys.</span></li>
     </ul>
     <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">AI for science, physics-informed machine learning, molecular property prediction, climate change AI</span>.</p>
+</section>
+
+    <section class="group" id="cadre" aria-labelledby="cadre-t">
+      <p class="gk">Partie 4</p>
+      <h2 class="gt" id="cadre-t">Le cadre du travail</h2>
+      <p class="gi">Ce qui décide de la valeur d'un travail&nbsp;: les données sur lesquelles il repose, la façon de l'évaluer, le droit qui l'encadre et les personnes qui doivent pouvoir s'en servir.</p>
+      <div class="table">
+      <table>
+        <thead><tr><th scope="col">Domaine</th><th scope="col">Discipline</th><th scope="col" class="n">Pistes</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#donnees">La qualité des données et l'annotation</a></td><td>Méthodes et données</td><td class="n">3</td></tr>
+          <tr><td><a href="#evaluation">L'évaluation et la reproductibilité</a></td><td>Méthodes et données</td><td class="n">3</td></tr>
+          <tr><td><a href="#droit">Le droit et la régulation de l'IA</a></td><td>Droit et conformité</td><td class="n">3</td></tr>
+          <tr><td><a href="#accessibilite">L'accessibilité numérique</a></td><td>Conception et accessibilité</td><td class="n">3</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+<section id="donnees" aria-labelledby="donnees-t">
+  <h2 id="donnees-t">La qualité des données et l'annotation</h2>
+  <p class="disc">Méthodes et données</p>
+  <p>Northcutt et al. ont trouvé des étiquettes fausses dans les jeux de test les plus utilisés, environ 3&nbsp;% en moyenne. Travailler sur les données plutôt que sur le modèle change souvent plus le résultat.</p>
+
+  <h3>Chercher les étiquettes fausses dans un jeu de données</h3>
+  <p>Des méthodes repèrent automatiquement les exemples probablement mal étiquetés. Il reste à les faire vérifier par un humain.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Appliquer une détection automatique sur un jeu de données existant.</li>
+    <li>Faire vérifier les cas détectés et mesurer le taux de vrais problèmes.</li>
+    <li>Mesurer ce que la correction change sur le classement des modèles.</li>
+  </ol>
+
+  <h3>Mesurer l'accord entre annotateurs</h3>
+  <p>Quand deux experts ne sont pas d'accord, il n'y a pas de vérité unique. Le mesurer vaut mieux que l'ignorer.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Faire annoter les mêmes exemples par plusieurs personnes.</li>
+    <li>Calculer l'accord et repérer les cas qui divisent.</li>
+    <li>Décider quoi faire des désaccords plutôt que de les moyenner.</li>
+  </ol>
+
+  <h3>Documenter un jeu de données</h3>
+  <p>Gebru et al. proposent une fiche qui décrit l'origine, le contenu, la collecte et les usages prévus d'un jeu de données. C'est un travail utile et rarement fait.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Écrire la fiche d'un jeu de données déjà publié.</li>
+    <li>Relever ce qu'il est impossible de documenter après coup.</li>
+    <li>Proposer ce qu'il faudrait noter dès la collecte.</li>
+  </ol>
+
+  <h4>Où regarder</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://labelerrors.com/" target="_blank" rel="noopener noreferrer">Label Errors</a>, les erreurs d'étiquetage trouvées dans dix jeux de données courants.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Sambasivan et al., 2021. <a lang="en" href="https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/" target="_blank" rel="noopener noreferrer">Everyone wants to do the model work, not the data work: data cascades in high-stakes AI</a>. <span class="venue">CHI 2021.</span></li>
+    <li>Northcutt et al., 2021. <a lang="en" href="https://arxiv.org/abs/2103.14749" target="_blank" rel="noopener noreferrer">Pervasive label errors in test sets destabilize machine learning benchmarks</a>. <span class="venue">NeurIPS 2021, Datasets and Benchmarks.</span></li>
+    <li>Gebru et al., 2021. <a lang="en" href="https://doi.org/10.1145/3458723" target="_blank" rel="noopener noreferrer">Datasheets for datasets</a>. <span class="venue">Communications of the ACM.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">data-centric AI, label noise, inter-annotator agreement, datasheets for datasets</span>.</p>
+</section>
+
+<section id="evaluation" aria-labelledby="evaluation-t">
+  <h2 id="evaluation-t">L'évaluation et la reproductibilité</h2>
+  <p class="disc">Méthodes et données</p>
+  <p>Un résultat qu'on ne sait pas refaire ne vaut pas grand-chose. NeurIPS a mis en place dès 2019 une politique de code, un défi de reproduction et une liste de contrôle. Il reste beaucoup à faire sur la façon de mesurer.</p>
+
+  <h3>Refaire une expérience publiée</h3>
+  <p>Reprendre un article, son code et ses données, et vérifier qu'on retrouve ses chiffres. C'est un travail de recherche à part entière.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Choisir un article dont le code est public.</li>
+    <li>Noter tout ce qui manque pour refaire l'expérience.</li>
+    <li>Publier l'écart trouvé, qu'il soit petit ou grand.</li>
+  </ol>
+
+  <h3>Mesurer la part du hasard dans un résultat</h3>
+  <p>Un seul entraînement ne dit rien. La graine aléatoire, l'ordre des données et le réglage des paramètres changent parfois le classement.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Répéter l'entraînement avec plusieurs graines.</li>
+    <li>Donner un intervalle plutôt qu'un chiffre unique.</li>
+    <li>Vérifier si l'écart entre deux méthodes survit à cette variation.</li>
+  </ol>
+
+  <h3>Évaluer sur plusieurs axes, pas une seule note</h3>
+  <p>HELM évalue des modèles de langage sur l'exactitude mais aussi la calibration, la robustesse, l'équité et le coût. Le même principe vaut ailleurs.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Choisir les axes qui comptent pour un usage donné.</li>
+    <li>Construire le protocole et l'appliquer à plusieurs modèles.</li>
+    <li>Montrer les compromis plutôt qu'un classement unique.</li>
+  </ol>
+
+  <h4>Où regarder</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener noreferrer">HELM</a>, évaluation de modèles de langage sur plusieurs axes, avec les réponses brutes publiées.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Pineau et al., 2021. <a lang="en" href="https://jmlr.org/papers/v22/20-303.html" target="_blank" rel="noopener noreferrer">Improving reproducibility in machine learning research</a>. <span class="venue">Journal of Machine Learning Research.</span></li>
+    <li>Liang et al., 2023. <a lang="en" href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener noreferrer">Holistic evaluation of language models</a>. <span class="venue">Transactions on Machine Learning Research.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">reproducibility, replication, benchmark design, holistic evaluation, random seed variance</span>.</p>
+</section>
+
+<section id="droit" aria-labelledby="droit-t">
+  <h2 id="droit-t">Le droit et la régulation de l'IA</h2>
+  <p class="disc">Droit et conformité</p>
+  <p>Le règlement européen sur l'intelligence artificielle est entré en vigueur le 1er août 2024, avec une application échelonnée. Le RGPD s'applique déjà depuis 2018. Pour un système de santé, les deux comptent, et la CNIL a publié ses recommandations.</p>
+
+  <h3>Tirer une liste de contrôle du règlement européen</h3>
+  <p>Le texte classe les systèmes par niveau de risque et impose des obligations à chaque niveau. Les traduire en vérifications concrètes est un travail en soi.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Lire le texte officiel et relever les obligations qui visent un cas précis.</li>
+    <li>Écrire la liste de contrôle correspondante.</li>
+    <li>L'appliquer à un système existant et voir ce qui manque.</li>
+  </ol>
+
+  <h3>Appliquer le RGPD à l'entraînement d'un modèle</h3>
+  <p>La CNIL a publié des fiches pratiques sur la constitution des bases d'apprentissage, puis sur l'applicabilité du RGPD aux modèles eux-mêmes.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Déterminer la base légale et la finalité d'un traitement donné.</li>
+    <li>Vérifier si le modèle entraîné contient encore des données personnelles.</li>
+    <li>Documenter les mesures prises et ce qu'elles coûtent.</li>
+  </ol>
+
+  <h3>Comparer ce que demande la loi et ce que fait le code</h3>
+  <p>Une obligation écrite ne devient réelle que si le code la met en œuvre. L'écart entre les deux est mesurable.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Choisir quelques obligations vérifiables techniquement.</li>
+    <li>Chercher dans un système ce qui les met en œuvre.</li>
+    <li>Proposer ce qu'il faudrait ajouter.</li>
+  </ol>
+
+  <h4>Les textes et les guides</h4>
+  <ul class="refs">
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689</a>, le règlement européen sur l'intelligence artificielle, texte officiel sur EUR-Lex.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Règlement (UE) 2016/679</a>, le règlement général sur la protection des données.</li>
+    <li><a href="https://www.cnil.fr/fr/les-fiches-pratiques-ia" target="_blank" rel="noopener noreferrer">Les fiches pratiques IA de la CNIL</a>, l'application du RGPD au développement des systèmes d'IA.</li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">AI Act, GDPR compliance, high-risk AI systems, data protection by design, algorithmic accountability</span>.</p>
+</section>
+
+<section id="accessibilite" aria-labelledby="accessibilite-t">
+  <h2 id="accessibilite-t">L'accessibilité numérique</h2>
+  <p class="disc">Conception et accessibilité</p>
+  <p>Une interface mal conçue exclut. Les règles existent, elles sont publiques et testables&nbsp;: les WCAG du W3C, et en France le référentiel général d'amélioration de l'accessibilité. L'IA peut aider, à condition de ne pas remplacer le travail de conception.</p>
+
+  <h3>Auditer une interface avec le référentiel</h3>
+  <p>Le référentiel français décline les règles en critères et en tests. Un audit complet se mène de façon méthodique.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mener l'audit d'une interface réelle, critère par critère.</li>
+    <li>Classer les défauts par gêne réelle pour l'utilisateur.</li>
+    <li>Corriger et refaire l'audit.</li>
+  </ol>
+
+  <h3>Aider à décrire une image</h3>
+  <p>VizWiz réunit des photos prises par des personnes aveugles et leurs questions. Les images sont floues, mal cadrées, et les modèles courants y échouent souvent.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Mesurer l'écart entre des photos de jeu de données et des photos réelles.</li>
+    <li>Apprendre au modèle à dire qu'il ne sait pas répondre.</li>
+    <li>Tester l'aide auprès des personnes concernées.</li>
+  </ol>
+
+  <h3>Détecter automatiquement une partie des défauts</h3>
+  <p>Une partie des critères se vérifie par un programme, une autre demande un œil humain. Savoir où passe la frontière est utile.</p>
+  <p class="parts-t">Les parties possibles</p>
+  <ol class="parts">
+    <li>Comparer un contrôle automatique et un audit manuel sur les mêmes pages.</li>
+    <li>Mesurer ce que l'automatique rate.</li>
+    <li>Proposer un ordre de contrôle qui mêle les deux.</li>
+  </ol>
+
+  <h4>Les règles</h4>
+  <ul class="refs">
+    <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer">Le référentiel général d'amélioration de l'accessibilité</a>, les critères et les tests applicables en France.</li>
+    <li><a lang="en" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines 2.2</a>, recommandation du W3C.</li>
+  </ul>
+
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Gurari et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00380" target="_blank" rel="noopener noreferrer">VizWiz grand challenge: answering visual questions from blind people</a>. <span class="venue">CVPR 2018.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">web accessibility, WCAG, assistive technology, visual question answering, accessibility audit</span>.</p>
 </section>
 
     <section id="methode" aria-labelledby="methode-t">
