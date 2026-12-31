@@ -1229,172 +1229,181 @@ footer p+p{margin-top:8px}
 <section id="causalite" aria-labelledby="causalite-t">
   <h2 id="causalite-t">La causalité</h2>
   <p class="disc">Statistique et intelligence artificielle</p>
-  <p>Un modèle qui prédit bien ne dit pas ce qui cause quoi. Pour décider d'une action, il faut estimer un effet, pas une corrélation. C'est un pont entre la statistique et l'apprentissage automatique.</p>
+  <p>Savoir si une chose en cause une autre, ou si elles vont seulement ensemble. Hernán et Robins ont donné au domaine son cadre, Peters et ses collègues une méthode fondée sur l'invariance entre environnements, Schölkopf et ses collègues le pont vers l'apprentissage. Les outils existent. Ce qui manque, c'est tout ce qui se passe entre l'outil et la personne qui doit décider.</p>
 
-  <h3>Estimer l'effet d'un traitement sur des données d'observation, hypothèses écrites et mises à l'épreuve</h3>
-  <p>Un essai randomisé n'est pas toujours possible. Il reste des méthodes pour estimer un effet sur des données d'observation, au prix d'hypothèses explicites.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Mettre à l'épreuve les hypothèses d'une étude plutôt que de les croire sur parole</h3>
+  <p>Une estimation d'effet causal sur données d'observation ne vaut que par ses hypothèses&nbsp;: quelles variables confondent, lesquelles sont des médiateurs, ce qui a été mesuré et ce qui ne l'a pas été. Ces hypothèses sont presque toujours énoncées en prose dans la section méthodes, parfois résumées par un graphe. Aucun lecteur ne peut les vérifier, et aucun relecteur ne le fait.</p>
+  <p>Le verrou est qu'un graphe causal déclaré a des conséquences testables dans les données elles-mêmes, et que presque personne ne les teste, alors que c'est mécanique. L'hypothèse à éprouver est qu'une part importante des estimations publiées repose sur des hypothèses dont les implications sont réfutées par les données de l'étude même. Le résultat qui trancherait est une reprise systématique d'un corpus d'articles publiés, où l'on teste pour chacun les implications de son propre graphe, et où l'on compte combien échouent.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Écrire le graphe causal et les hypothèses qu'il suppose.</li>
-    <li>Estimer l'effet avec plusieurs méthodes et comparer.</li>
-    <li>Tester ce que devient l'estimation si une hypothèse tombe.</li>
+    <li>Rendre lisible par une machine ce que les articles déclarent, et en tirer les implications testables.</li>
+    <li>Appliquer les tests à un corpus d'études dont les données sont accessibles.</li>
+    <li>Faire du test une étape de relecture utilisable par une revue.</li>
   </ol>
 
-  <h3>Repérer les relations qui restent stables d'un centre à l'autre, et les confronter au domaine</h3>
-  <p>Peters et al. proposent de repérer les relations qui ne changent pas quand l'environnement change. Ce qui reste stable est un bon candidat pour une cause.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Rendre une conclusion causale sous la forme d'une action, pas d'un graphe</h3>
+  <p>La découverte causale produit un graphe&nbsp;: des flèches entre des variables. Un soignant, lui, n'a pas de question qui se réponde par une flèche. Sa question est&nbsp;: si je change cette chose-là, de combien, chez qui, qu'est-ce qui se passe. Entre les deux il manque la dose, le moment, la population concernée et la faisabilité, et c'est tout ce qui fait la différence entre un résultat et une décision.</p>
+  <p>Le verrou est que la sortie de la méthode et la question de l'utilisateur ne sont pas du même ordre, et que combler l'écart est laissé à l'utilisateur, qui n'a ni le temps ni la formation pour le faire. L'hypothèse à tester est qu'on peut formuler la sortie directement comme une intervention chiffrée et vérifier qu'elle change ce que les praticiens font. Le résultat qui trancherait est une comparaison où les mêmes cliniciens reçoivent une fois le graphe et une fois l'intervention chiffrée, et où l'on mesure la décision prise, pas la satisfaction déclarée.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Définir ce qui fait un environnement différent dans les données.</li>
-    <li>Appliquer la méthode et regarder ce qu'elle retient.</li>
-    <li>Comparer avec ce que dit le domaine.</li>
+    <li>Recueillir auprès de praticiens la forme sous laquelle une conclusion leur serait utile.</li>
+    <li>Construire le passage du graphe à l'intervention chiffrée, et dire ce qu'il suppose de plus.</li>
+    <li>Comparer les décisions prises dans les deux cas, sur des cas réels.</li>
   </ol>
 
-  <h3>Dire à partir de quelle force de confusion non mesurée une conclusion causale s'effondre</h3>
-  <p>Toute estimation causale repose sur des hypothèses invérifiables. L'analyse de sensibilité mesure jusqu'où la conclusion tient.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Dire à partir de quel confondant plausible la conclusion tombe, en nommant ce confondant</h3>
+  <p>Toute conclusion causale sur données d'observation peut être renversée par une variable non mesurée assez forte. Les analyses de sensibilité le reconnaissent et rendent un nombre abstrait&nbsp;: la force qu'il faudrait à ce confondant pour annuler l'effet. Ce nombre est juste, et il est inutilisable. Aucun cardiologue ne sait dire si un facteur de cette force existe dans son champ.</p>
+  <p>Le verrou n'est donc pas statistique, il est de traduction&nbsp;: le résultat est correct et n'informe personne. L'hypothèse à tester est qu'en exprimant le point de rupture par des facteurs nommés et connus du domaine, le tabagisme, la précarité, la sévérité initiale, on rend l'analyse effectivement utilisable, et que le jugement des cliniciens s'en trouve modifié dans le bon sens. Le résultat qui trancherait est une expérience où les mêmes études sont présentées des deux façons et où l'on mesure si la confiance accordée suit la solidité réelle.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir les hypothèses à mettre à l'épreuve.</li>
-    <li>Faire varier leur force et suivre la conclusion.</li>
-    <li>Dire clairement à partir de quel point la conclusion s'effondre.</li>
+    <li>Constituer, par domaine, le répertoire des confondants connus et de leur force typique.</li>
+    <li>Traduire le point de rupture dans ces termes et vérifier que la traduction est juste.</li>
+    <li>Mesurer l'effet sur le jugement de cliniciens, contre la présentation abstraite.</li>
   </ol>
 
-  <h4>Outils</h4>
+  <h4>Les outils</h4>
   <ul class="refs">
-    <li><a lang="en" href="https://github.com/microsoft/dowhy" target="_blank" rel="noopener noreferrer">DoWhy</a>, bibliothèque qui sépare la modélisation, l'identification, l'estimation et les tests de robustesse.</li>
+    <li><a lang="en" href="https://github.com/microsoft/dowhy" target="_blank" rel="noopener noreferrer">DoWhy</a>, bibliothèque qui demande d'écrire les hypothèses causales avant d'estimer, puis les met à l'épreuve.</li>
   </ul>
 
   <h4>À lire</h4>
   <ul class="refs">
-    <li>Peters et al., 2016. <a lang="en" href="https://doi.org/10.1111/rssb.12167" target="_blank" rel="noopener noreferrer">Causal inference using invariant prediction: identification and confidence intervals</a>. <span class="venue">Journal of the Royal Statistical Society, Series B.</span></li>
-    <li>Hernán et Robins, 2020. <a lang="en" href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/" target="_blank" rel="noopener noreferrer">Causal inference: what if</a>. <span class="venue">Chapman &amp; Hall, texte en accès libre.</span></li>
+    <li>Peters et al., 2016. <a lang="en" href="https://doi.org/10.1111/rssb.12167" target="_blank" rel="noopener noreferrer">Causal inference using invariant prediction: identification and confidence intervals</a>. <span class="venue">Journal of the Royal Statistical Society B.</span></li>
+    <li>Hernán et Robins, 2020. <a lang="en" href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/" target="_blank" rel="noopener noreferrer">Causal inference: what if</a>. <span class="venue">Chapman &amp; Hall, accès libre.</span></li>
     <li>Schölkopf et al., 2021. <a lang="en" href="https://doi.org/10.1109/JPROC.2021.3058954" target="_blank" rel="noopener noreferrer">Toward causal representation learning</a>. <span class="venue">Proceedings of the IEEE.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">causal inference, invariant causal prediction, sensitivity analysis, causal representation learning</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">causal inference, testable implications, d-separation tests, sensitivity analysis, unmeasured confounding, actionable causal estimands</span>.</p>
 </section>
 
 <section id="generative" aria-labelledby="generative-t">
-    <h2 id="generative-t">Les modèles génératifs et leur contrôle</h2>
-    <p class="disc">Méthodes d'apprentissage</p>
-    <p>Les modèles de diffusion produisent des images, et les modèles de langage du texte. Les questions ouvertes portent moins sur la qualité que sur le contrôle&nbsp;: éviter les erreurs inventées, reconnaître ce qui a été généré, maîtriser le coût.</p>
+  <h2 id="generative-t">Les modèles génératifs et leur contrôle</h2>
+  <p class="disc">Méthodes d'apprentissage</p>
+  <p>Produire du texte, des images, des données. Depuis Vaswani et ses collègues pour le texte et Ho puis Rombach et leurs collègues pour l'image, la production n'est plus le problème. Ji et ses collègues ont recensé l'hallucination, Lewis et ses collègues ont proposé d'ancrer la génération dans des documents, Kirchenbauer et ses collègues de marquer le texte produit. Les trois réponses sont partielles, et pour une raison commune&nbsp;: ce qu'elles mesurent n'est pas ce qui blesse.</p>
 
-    <h3>Relier chaque phrase d'une réponse générée au passage source qui la justifie</h3>
-    <p>La génération augmentée par la recherche va chercher des documents avant de répondre. Cela permet de citer ses sources, mais pas toujours de dire vrai.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Vérifier si la réponse correspond bien aux documents retrouvés.</li>
-      <li>Améliorer l'étape de recherche, souvent le vrai point faible.</li>
-      <li>Faire dire au modèle qu'il ne sait pas.</li>
-    </ol>
+  <h3>Détecter la phrase exacte, correctement sourcée, qui déforme la certitude de la source</h3>
+  <p>L'attribution s'évalue en demandant si le passage cité soutient la phrase produite. Une phrase soutenue passe. Or l'erreur la plus dangereuse passe ce test&nbsp;: la source écrit qu'un traitement «&nbsp;pourrait réduire&nbsp;» un risque dans une population restreinte, et la réponse écrit qu'il «&nbsp;réduit&nbsp;» ce risque. Rien n'est inventé, la citation est bonne, et la nuance qui portait toute l'incertitude a disparu.</p>
+  <p>Le verrou est que l'évaluation porte sur le contenu et jamais sur la modalité&nbsp;: le degré de certitude, la restriction de population, la condition. L'hypothèse à tester est qu'une mesure de fidélité de la modalité révèle un taux d'erreur élevé là où les systèmes sont réputés fiables. Le résultat qui trancherait est ce taux, mesuré sur des recommandations de bonne pratique, où la nuance est écrite exprès et où la perdre a des conséquences.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Définir et valider la mesure de fidélité de la modalité avec des rédacteurs de recommandations.</li>
+    <li>Mesurer le taux d'erreur des systèmes existants sur ce point précis.</li>
+    <li>Contraindre la génération à préserver la modalité et mesurer ce que cela coûte.</li>
+  </ol>
 
-    <h3>Peser ce qu'un filigrane de texte coûte en qualité et ce qu'il résiste à la réécriture</h3>
-    <p>Le filigrane place un signal discret dans le texte produit. Reste à savoir s'il résiste à la réécriture et à la traduction.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Reproduire une méthode de filigrane et mesurer sa détection.</li>
-      <li>Tester sa résistance quand le texte est modifié.</li>
-      <li>Étudier l'effet du filigrane sur la qualité du texte.</li>
-    </ol>
+  <h3>Éprouver un filigrane contre quelqu'un qui veut vraiment l'enlever</h3>
+  <p>Marquer un texte produit par une machine, pour pouvoir le reconnaître ensuite. La robustesse de ces marques s'évalue contre des reformulations automatiques. L'adversaire réel n'est pas une machine&nbsp;: c'est une personne qui réécrit à la main, juste assez pour passer, et qui a toutes les raisons d'y arriver. Personne n'a mesuré ce que cette personne-là obtient.</p>
+  <p>Le verrou est double&nbsp;: l'attaque testée n'est pas la bonne, et le coût du filigrane se mesure en perplexité, qui ne dit rien de la qualité d'un compte rendu pour celui qui le lit. L'hypothèse à tester est que, menée contre des réécrivains humains rémunérés pour réussir, et évaluée sur une tâche réelle, la balance est bien plus défavorable que ce qui est publié. Le résultat qui trancherait est cette expérience, avec le taux d'évasion atteint par des humains et la perte de qualité mesurée sur la tâche, pas sur un indicateur de langue.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Monter l'étude avec des réécrivains humains, et le cadre éthique qu'elle demande.</li>
+    <li>Mesurer l'évasion réelle et la perte de qualité sur une tâche utile.</li>
+    <li>Chercher si une marque tient devant cet adversaire, ou conclure que non.</li>
+  </ol>
 
-    <h3>Vérifier qu'un entraînement sur données générées améliore vraiment un modèle, et jusqu'où</h3>
-    <p>Quand les données réelles manquent, on peut en fabriquer. Il faut vérifier que les modèles entraînés dessus marchent sur de vraies données.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Générer des données pour une tâche précise.</li>
-      <li>Mesurer l'écart de performance entre données réelles et générées.</li>
-      <li>Étudier ce qui se dégrade quand on entraîne surtout sur du généré.</li>
-    </ol>
+  <h3>Voir si l'entraînement sur données générées efface les cas rares pendant que la moyenne monte</h3>
+  <p>On manque de données, on en fabrique. Les travaux sur l'effondrement des modèles étudient des boucles fermées où aucune donnée réelle n'entre plus, ce qui n'est la situation de personne. La vraie question est ailleurs&nbsp;: un générateur produit ce qu'il connaît bien, donc beaucoup de cas courants et presque aucun cas rare. Le mélange améliore la moyenne et peut faire disparaître la maladie rare, l'accent minoritaire, la panne inhabituelle.</p>
+  <p>Le verrou est que l'amélioration et la dégradation se produisent en même temps, et qu'un seul des deux est regardé. L'hypothèse à tester est que cette divergence est systématique, qu'elle grandit avec la part de données générées, et qu'elle est invisible à toute évaluation agrégée. Le résultat qui trancherait est une courbe, sur des domaines où les cas rares sont identifiés à l'avance, montrant la moyenne qui monte et la queue qui descend.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Constituer des jeux où les cas rares sont étiquetés comme tels par des experts.</li>
+    <li>Tracer les deux courbes selon la part de données générées.</li>
+    <li>Chercher une façon de générer qui préserve la queue, et dire ce qu'elle coûte.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Vaswani et al., 2017. <a lang="en" href="https://papers.nips.cc/paper/7181-attention-is-all-you-need" target="_blank" rel="noopener noreferrer">Attention is all you need</a>. <span class="venue">NeurIPS 2017.</span></li>
-      <li>Ho et al., 2020. <a lang="en" href="https://papers.nips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html" target="_blank" rel="noopener noreferrer">Denoising diffusion probabilistic models</a>. <span class="venue">NeurIPS 2020.</span></li>
-      <li>Rombach et al., 2022. <a lang="en" href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener noreferrer">High-resolution image synthesis with latent diffusion models</a>. <span class="venue">CVPR 2022.</span></li>
-      <li>Lewis et al., 2020. <a lang="en" href="https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html" target="_blank" rel="noopener noreferrer">Retrieval-augmented generation for knowledge-intensive NLP tasks</a>. <span class="venue">NeurIPS 2020.</span></li>
-      <li>Ji et al., 2023. <a lang="en" href="https://doi.org/10.1145/3571730" target="_blank" rel="noopener noreferrer">Survey of hallucination in natural language generation</a>. <span class="venue">ACM Computing Surveys.</span></li>
-      <li>Kirchenbauer et al., 2023. <a lang="en" href="https://proceedings.mlr.press/v202/kirchenbauer23a.html" target="_blank" rel="noopener noreferrer">A watermark for large language models</a>. <span class="venue">ICML 2023.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">diffusion models, retrieval-augmented generation, hallucination, LLM watermarking, synthetic training data</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Vaswani et al., 2017. <a lang="en" href="https://papers.nips.cc/paper/7181-attention-is-all-you-need" target="_blank" rel="noopener noreferrer">Attention is all you need</a>. <span class="venue">NeurIPS 2017.</span></li>
+    <li>Ho et al., 2020. <a lang="en" href="https://papers.nips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html" target="_blank" rel="noopener noreferrer">Denoising diffusion probabilistic models</a>. <span class="venue">NeurIPS 2020.</span></li>
+    <li>Rombach et al., 2022. <a lang="en" href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener noreferrer">High-resolution image synthesis with latent diffusion models</a>. <span class="venue">CVPR 2022.</span></li>
+    <li>Lewis et al., 2020. <a lang="en" href="https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html" target="_blank" rel="noopener noreferrer">Retrieval-augmented generation for knowledge-intensive NLP tasks</a>. <span class="venue">NeurIPS 2020.</span></li>
+    <li>Ji et al., 2023. <a lang="en" href="https://doi.org/10.1145/3571730" target="_blank" rel="noopener noreferrer">Survey of hallucination in natural language generation</a>. <span class="venue">ACM Computing Surveys.</span></li>
+    <li>Kirchenbauer et al., 2023. <a lang="en" href="https://proceedings.mlr.press/v202/kirchenbauer23a.html" target="_blank" rel="noopener noreferrer">A watermark for large language models</a>. <span class="venue">ICML 2023.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">attribution, epistemic markers, hedging, faithfulness, watermark robustness, paraphrase attack, synthetic data, model collapse, tail degradation</span>.</p>
 </section>
 
 <section id="decision" aria-labelledby="decision-t">
-    <h2 id="decision-t">Apprendre à décider</h2>
-    <p class="disc">Méthodes d'apprentissage</p>
-    <p>L'apprentissage par renforcement apprend une suite de décisions à partir de leurs effets. Il a d'abord brillé sur les jeux. Dès qu'on sort du simulateur, tout se complique&nbsp;: on ne peut pas tester une mauvaise décision sur de vraies personnes.</p>
+  <h2 id="decision-t">Apprendre à décider</h2>
+  <p class="disc">Méthodes d'apprentissage</p>
+  <p>Mnih et ses collègues puis Silver et ses collègues ont montré ce que l'apprentissage par renforcement sait faire quand on peut essayer des millions de fois. En santé on ne peut pas essayer&nbsp;: il faut apprendre sur des décisions déjà prises, comme Komorowski et ses collègues l'ont tenté pour le sepsis en réanimation. Tout le domaine se joue là, et les trois difficultés qui suivent n'ont rien d'algorithmique.</p>
 
-    <h3>Apprendre une politique sur des décisions passées sans surestimer les actions jamais testées</h3>
-    <p>Dans beaucoup de domaines, essayer est trop risqué. L'apprentissage hors ligne n'utilise que des décisions passées, avec le danger de surestimer des actions jamais testées.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Reproduire les résultats d'un travail connu sur des données publiques.</li>
-      <li>Chiffrer l'incertitude des recommandations du modèle.</li>
-      <li>Proposer une méthode d'évaluation avant tout usage réel.</li>
-    </ol>
+  <h3>Reprendre les résultats publiés avec des intervalles honnêtes</h3>
+  <p>Une politique apprise sur des décisions passées ne peut pas être essayée avant d'être jugée. On l'évalue donc hors ligne, en repondérant les trajectoires observées. Cette évaluation a une variance considérable quand les décisions passées diffèrent peu les unes des autres, ce qui est le cas en réanimation, où les pratiques sont protocolisées. Les intervalles sont alors plus larges que les écarts revendiqués.</p>
+  <p>Le verrou est que la méthode d'évaluation n'a pas la puissance de la conclusion qu'on lui fait porter, et que ce défaut est rarement rapporté. L'hypothèse à tester est qu'une bonne part des améliorations publiées sur données médicales ne se distingue pas de la politique des cliniciens une fois l'incertitude correctement propagée. Le résultat qui trancherait est cette reprise, article par article, avec pour chacun l'intervalle qui aurait dû être publié.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Établir comment propager honnêtement l'incertitude de l'évaluation hors ligne.</li>
+    <li>Reprendre les résultats publiés sur données médicales accessibles.</li>
+    <li>Dire quelle puissance une base doit avoir pour qu'une conclusion soit possible.</li>
+  </ol>
 
-    <h3>Quantifier l'écart entre une politique apprise en simulation et ce qu'elle donne sur le terrain</h3>
-    <p>Un agent entraîné en simulation échoue souvent dans la réalité. Réduire cet écart est un sujet de recherche à part entière.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Mesurer l'écart entre simulation et réalité sur une tâche simple.</li>
-      <li>Varier le simulateur pour rendre l'agent plus robuste.</li>
-      <li>Finir l'apprentissage sur le vrai système, en toute sécurité.</li>
-    </ol>
+  <h3>Mesurer ce qu'une politique apprend du simulateur plutôt que du problème</h3>
+  <p>Quand on ne peut pas essayer sur le terrain, on construit un simulateur. Il est presque toujours construit par l'équipe qui construit ensuite la politique, avec les mêmes idées sur ce qui compte. La politique apprend alors autant les particularités du simulateur que le problème, et personne ne peut faire la part des deux, puisqu'il n'existe qu'un simulateur.</p>
+  <p>Le verrou est cet enchevêtrement, qu'aucune validation croisée ne détecte parce qu'il est commun à l'apprentissage et au test. L'hypothèse à tester est qu'une politique apprise sur un simulateur construit par une équipe indépendante se transfère mesurablement mieux au terrain, et que l'écart entre les deux chiffre ce que la politique avait appris du simulateur. Le résultat qui trancherait est l'expérience à deux simulateurs construits séparément à partir du même cahier des charges.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Écrire un cahier des charges et faire construire deux simulateurs indépendamment.</li>
+    <li>Croiser apprentissage et évaluation, et chiffrer l'enchevêtrement.</li>
+    <li>Confronter au terrain et vérifier que la mesure prédit bien la perte.</li>
+  </ol>
 
-    <h3>Définir à quel moment un système de décision doit rendre la main à la personne qui l'utilise</h3>
-    <p>Un système qui recommande une décision doit rester sous contrôle humain, et expliquer ce qu'il propose.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Concevoir l'interface entre l'agent et la personne qui décide.</li>
-      <li>Définir quand l'agent doit s'arrêter et demander.</li>
-      <li>Évaluer avec les personnes concernées.</li>
-    </ol>
+  <h3>Tenir compte de ce que la personne perd quand on ne lui donne que les cas difficiles</h3>
+  <p>Un système qui rend la main sur les cas qu'il juge incertains est présenté comme le bon compromis. Les méthodes qui choisissent quand déléguer traitent l'humain comme un oracle de performance fixe. Il ne l'est pas. Un radiologue qui ne voit plus que les images que la machine a rejetées perd les cas faciles qui entretenaient son étalonnage, et sa performance sur les cas difficiles se dégrade avec le temps.</p>
+  <p>Le verrou est que la performance humaine dépend de la répartition qu'on lui envoie, ce qu'aucune formulation ne modélise. L'hypothèse à tester est que la performance conjointe réelle est inférieure à celle qu'on annonce, et qu'envoyer délibérément une proportion de cas faciles à l'humain la rétablit, au prix d'un peu de temps. Le résultat qui trancherait est une étude longitudinale comparant les deux répartitions, avec la performance conjointe mesurée sur des mois et non sur une séance.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Mesurer comment la performance humaine évolue selon la répartition reçue.</li>
+    <li>Construire la règle de délégation qui tient compte de cet effet.</li>
+    <li>La comparer sur la durée, en conditions de service.</li>
+  </ol>
 
-    <h4>Pour s'entraîner</h4>
-    <p><a href="https://gymnasium.farama.org" target="_blank" rel="noopener noreferrer">Gymnasium</a> réunit des environnements standards pour tester des algorithmes d'apprentissage par renforcement.</p>
-
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Mnih et al., 2015. <a lang="en" href="https://doi.org/10.1038/nature14236" target="_blank" rel="noopener noreferrer">Human-level control through deep reinforcement learning</a>. <span class="venue">Nature.</span></li>
-      <li>Silver et al., 2016. <a lang="en" href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search</a>. <span class="venue">Nature.</span></li>
-      <li>Komorowski et al., 2018. <a lang="en" href="https://doi.org/10.1038/s41591-018-0213-5" target="_blank" rel="noopener noreferrer">The Artificial Intelligence Clinician learns optimal treatment strategies for sepsis in intensive care</a>. <span class="venue">Nature Medicine.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">offline reinforcement learning, off-policy evaluation, sim-to-real transfer, safe reinforcement learning</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Mnih et al., 2015. <a lang="en" href="https://doi.org/10.1038/nature14236" target="_blank" rel="noopener noreferrer">Human-level control through deep reinforcement learning</a>. <span class="venue">Nature.</span></li>
+    <li>Silver et al., 2016. <a lang="en" href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">Mastering the game of Go with deep neural networks and tree search</a>. <span class="venue">Nature.</span></li>
+    <li>Komorowski et al., 2018. <a lang="en" href="https://doi.org/10.1038/s41591-018-0213-5" target="_blank" rel="noopener noreferrer">The Artificial Intelligence Clinician learns optimal treatment strategies for sepsis in intensive care</a>. <span class="venue">Nature Medicine.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">offline reinforcement learning, off-policy evaluation, effective sample size, sim-to-real gap, learning to defer, human-AI complementarity, deskilling</span>.</p>
 </section>
 
 <section id="optimisation" aria-labelledby="optimisation-t">
   <h2 id="optimisation-t">L'optimisation et la recherche opérationnelle</h2>
   <p class="disc">Recherche opérationnelle</p>
-  <p>Placer des rendez-vous, construire un planning, organiser des tournées, affecter des lits. Ces problèmes ont leurs propres méthodes, anciennes et solides. L'apprentissage sert à les guider, rarement à les remplacer.</p>
+  <p>Planifier, affecter, tourner au plus juste. Les solveurs exacts résolvent aujourd'hui des problèmes qu'on n'approchait pas il y a vingt ans, et Bengio et ses collègues ont fait le tour de ce que l'apprentissage peut leur apporter, dans la lignée des réseaux pointeurs de Vinyals et ses collègues. Pourtant un service hospitalier sur deux fait encore son planning à la main. La raison n'est pas que le calcul est trop lent.</p>
 
-  <h3>Apprendre l'ordre de branchement d'un solveur exact, à garantie de solution inchangée</h3>
-  <p>Un solveur exact prend des décisions internes, comme l'ordre d'exploration. Bengio et al. décrivent comment l'apprentissage peut les orienter sans toucher à la garantie du résultat.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Faire écrire le modèle par la personne qui connaît les contraintes</h3>
+  <p>Dans un établissement, un planning se résout en une minute et se modélise en trois mois. Écrire les contraintes dans le langage du solveur demande un spécialiste, qui doit comprendre le métier avant de formaliser quoi que ce soit. Toute la recherche porte sur la minute. Personne ne travaille sur les trois mois, qui sont pourtant la seule raison pour laquelle l'outil n'arrive jamais jusqu'au service.</p>
+  <p>Le verrou est que la modélisation est traitée comme un préalable artisanal et non comme un objet de recherche, alors que c'est là qu'est le coût. L'hypothèse à tester est qu'un cadre de santé peut produire lui-même un modèle correct, en étant guidé, et que la vérification de ce modèle est automatisable même quand sa rédaction ne l'est pas. Le résultat qui trancherait est un planificateur de service qui obtient en une journée un modèle que l'on confronte, contrainte par contrainte, à celui qu'un spécialiste avait mis trois mois à écrire.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir une décision interne à apprendre.</li>
-    <li>Quantifier le gain de temps à qualité de solution identique.</li>
-    <li>Vérifier que le gain tient sur des instances plus grandes.</li>
+    <li>Observer comment un spécialiste modélise réellement, et où le temps passe.</li>
+    <li>Construire le guidage et la vérification automatique du modèle obtenu.</li>
+    <li>Comparer, sur un service réel, le modèle guidé et le modèle d'expert.</li>
   </ol>
 
-  <h3>Modéliser les contraintes réelles d'un planning, puis le confronter au planning fait à la main</h3>
-  <p>Les contraintes de terrain sont nombreuses et parfois contradictoires. Les écrire correctement compte souvent plus que la méthode de résolution.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Juger un planning sur l'année, pas sur la semaine</h3>
+  <p>Un planning se calcule semaine par semaine, en minimisant un coût déclaré. Sa qualité, elle, est répartie et se juge sur des mois&nbsp;: qui a eu les week-ends, qui a eu les nuits, qui a toujours le mauvais tour. Une suite de plannings optimaux chaque semaine peut être profondément inéquitable sur l'année, et aucun solveur hebdomadaire ne peut le voir, puisqu'il ne garde pas la mémoire des semaines passées.</p>
+  <p>Le verrou est que l'équité est une propriété longitudinale et que toutes les formulations sont ponctuelles. L'hypothèse à tester est qu'une formulation portant l'historique produit des plannings acceptés là où les plannings optimaux étaient refusés, et que la perte sur le coût hebdomadaire est faible. Le résultat qui trancherait est une année complète comparée&nbsp;: l'inéquité accumulée d'un côté, le surcoût de l'autre, et le taux de refus dans les deux cas.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Recueillir les contraintes auprès de ceux qui subissent le planning.</li>
-    <li>Modéliser et résoudre avec un solveur libre.</li>
-    <li>Confronter la solution obtenue au planning fait à la main.</li>
+    <li>Définir l'inéquité accumulée avec ceux qui subissent les plannings.</li>
+    <li>Construire la formulation qui porte l'historique sans exploser en taille.</li>
+    <li>Comparer sur une année de données réelles, coût et acceptation.</li>
   </ol>
 
-  <h3>Chiffrer de combien une heuristique apprise s'écarte de l'optimum, et sur quelles instances</h3>
-  <p>Une heuristique apprise va vite mais ne garantit rien. Savoir de combien elle s'écarte de l'optimum est la vraie question.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Donner à une solution approchée un certificat que son utilisateur peut lire</h3>
+  <p>Une heuristique apprise rend une solution en quelques secondes là où le solveur exact mettrait des heures. Elle ne rend aucune garantie. Le planificateur ne peut donc pas savoir si la solution du jour est à deux pour cent de l'optimum ou à quarante, et dans le doute il relance le solveur exact ou retourne au papier. L'accélération ne lui sert à rien.</p>
+  <p>Le verrou est l'absence de certificat bon marché&nbsp;: la qualité d'une solution apprise ne se connaît qu'en résolvant exactement, c'est-à-dire en perdant tout le bénéfice. L'hypothèse à tester est qu'une borne utilisable se calcule pour une petite fraction du coût de résolution exacte, assez serrée pour qu'une décision d'accepter ou de relancer soit possible. Le résultat qui trancherait est cette borne, obtenue sous un budget de calcul fixé à l'avance, sur des instances issues d'un service réel.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Calculer l'optimum sur des instances assez petites.</li>
-    <li>Mesurer l'écart de l'heuristique apprise.</li>
-    <li>Regarder sur quelles instances elle échoue.</li>
+    <li>Chercher des bornes calculables bien plus vite que la résolution exacte.</li>
+    <li>Mesurer leur finesse sur des instances réelles, pas tirées au hasard.</li>
+    <li>Éprouver la règle d'acceptation auprès des planificateurs, en service.</li>
   </ol>
 
-  <h4>Outils</h4>
+  <h4>Les outils</h4>
   <ul class="refs">
-    <li><a lang="en" href="https://developers.google.com/optimization" target="_blank" rel="noopener noreferrer">OR-Tools</a>, bibliothèque libre pour les tournées, les flots, la programmation linéaire en nombres entiers et la programmation par contraintes.</li>
+    <li><a lang="en" href="https://developers.google.com/optimization" target="_blank" rel="noopener noreferrer">OR-Tools</a>, solveurs libres pour la planification, les tournées et l'affectation.</li>
   </ul>
 
   <h4>À lire</h4>
@@ -1402,93 +1411,99 @@ footer p+p{margin-top:8px}
     <li>Vinyals et al., 2015. <a lang="en" href="https://papers.nips.cc/paper/5866-pointer-networks" target="_blank" rel="noopener noreferrer">Pointer networks</a>. <span class="venue">NeurIPS 2015.</span></li>
     <li>Bengio et al., 2021. <a lang="en" href="https://doi.org/10.1016/j.ejor.2020.07.063" target="_blank" rel="noopener noreferrer">Machine learning for combinatorial optimization: a methodological tour d'horizon</a>. <span class="venue">European Journal of Operational Research.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">combinatorial optimization, constraint programming, learning to branch, vehicle routing, scheduling</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">constraint programming, model acquisition, nurse rostering, longitudinal fairness, optimality bounds, primal-dual gap, learned heuristics</span>.</p>
 </section>
 
 <section id="embarque" aria-labelledby="embarque-t">
-    <h2 id="embarque-t">L'IA embarquée et frugale</h2>
-    <p class="disc">Méthodes d'apprentissage</p>
-    <p>Faire tourner un modèle sur un objet connecté, un téléphone ou une carte à microcontrôleur change tout&nbsp;: il faut tenir dans peu de mémoire, répondre vite et consommer peu. Entraîner de gros modèles coûte aussi cher en énergie.</p>
+  <h2 id="embarque-t">L'IA embarquée et frugale</h2>
+  <p class="disc">Méthodes d'apprentissage</p>
+  <p>Faire tourner un modèle sur une carte, un capteur, un appareil porté. Han et ses collègues ont posé l'élagage et la quantification, Jacob et ses collègues la quantification entière pour l'inférence, Strubell et ses collègues puis Lacoste et ses collègues ont ouvert la question du coût énergétique. Trois chiffres circulent partout dans ce domaine, et aucun des trois ne dit ce qu'on croit.</p>
 
-    <h3>Comparer élagage, quantification et distillation sur la latence mesurée d'une carte, pas en théorie</h3>
-    <p>L'élagage retire les connexions inutiles. La quantification remplace les nombres à virgule par des entiers. Les deux réduisent la taille et accélèrent le calcul.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Comparer élagage, quantification et distillation sur une même tâche.</li>
-      <li>Relever la vraie latence et la vraie consommation sur la carte, pas seulement en théorie.</li>
-      <li>Étudier ce que la compression fait perdre aux cas rares.</li>
-    </ol>
+  <h3>Prédire la latence réelle sur une carte, puisque les opérations par seconde ne la prédisent pas</h3>
+  <p>La compression se rapporte en nombre d'opérations ou de paramètres économisés. Sur une carte réelle, ces nombres ne prédisent pas le temps de calcul&nbsp;: ce qui domine est la bande passante mémoire et le fait que l'opération obtenue soit ou non implémentée efficacement pour ce processeur. Une division par quatre des opérations peut ne rien faire gagner du tout, et c'est une expérience que fait toute équipe embarquée, en perdant des semaines.</p>
+  <p>Le verrou est qu'il faut posséder la carte pour savoir, ce qui interdit de choisir une méthode avant d'avoir acheté le matériel. L'hypothèse à tester est qu'une poignée de mesures élémentaires par carte suffit à prédire la latence atteinte, bien mieux que le compte d'opérations. Le résultat qui trancherait est la prédiction confrontée à la mesure sur plusieurs cartes de familles différentes, y compris des cartes jamais vues à la construction du prédicteur.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Constituer un jeu de mesures élémentaires et un banc de cartes représentatif.</li>
+    <li>Construire le prédicteur de latence et établir sa précision.</li>
+    <li>Le vérifier sur des cartes nouvelles, et dire où il cesse de valoir.</li>
+  </ol>
 
-    <h3>Décider à l'exécution si le calcul reste sur l'appareil, selon la batterie et le réseau</h3>
-    <p>Calculer sur place protège les données et évite le réseau. Calculer sur un serveur permet de plus gros modèles. On peut aussi répartir le travail.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Décrire le compromis entre énergie, latence et qualité.</li>
-      <li>Décider automatiquement, selon la batterie et le réseau.</li>
-      <li>Mesurer sur un cas réel.</li>
-    </ol>
+  <h3>Traiter la question du calcul déporté comme un choix de confidentialité, pas d'énergie</h3>
+  <p>Un appareil peut calculer lui-même ou envoyer la donnée ailleurs. Les politiques de déport s'optimisent sur l'énergie et la latence. Pour un appareil médical porté, envoyer la donnée signifie faire sortir un signal physiologique de l'appareil, c'est-à-dire une décision de confidentialité, soumise à des règles, et qui n'est pas monnayable contre quelques minutes de batterie.</p>
+  <p>Le verrou est que cette dimension est traitée comme un terme de coût parmi d'autres, alors qu'elle est une contrainte dure pour certaines données et absente pour d'autres. L'hypothèse à tester est qu'en la posant comme contrainte, la politique obtenue change de nature et reste acceptable en énergie, parce que les données sensibles sont une petite part du flux. Le résultat qui trancherait est la comparaison des deux politiques sur un appareil porté réel, en autonomie, en latence et en volume de données sorties.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Établir, avec les règles applicables, ce qui peut sortir et ce qui ne peut pas.</li>
+    <li>Construire la politique sous contrainte dure et la comparer à la politique par coûts.</li>
+    <li>Mesurer sur un appareil réel, en usage prolongé.</li>
+  </ol>
 
-    <h3>Suivre la consommation d'un entraînement du début à la fin, puis la réduire à qualité égale</h3>
-    <p>Strubell et al. ont attiré l'attention sur le coût énergétique de l'entraînement des gros modèles. Le mesurer est un premier pas.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Chiffrer la consommation d'un entraînement du début à la fin.</li>
-      <li>Comparer des méthodes à qualité égale, mais à coût différent.</li>
-      <li>Proposer une façon claire de rendre compte de ce coût.</li>
-    </ol>
+  <h3>Compter l'énergie de tout un projet, pas celle du dernier entraînement</h3>
+  <p>L'énergie rapportée dans les articles est celle de l'entraînement final. Elle laisse dehors la recherche d'hyperparamètres, les essais abandonnés, les reprises après erreur, qui représentent l'essentiel du calcul consommé et dont personne ne tient le compte. Les chiffres publiés sous-estiment donc d'un facteur que nul ne connaît, et qui varie selon la méthode.</p>
+  <p>Le verrou est que la comptabilité s'arrête à la frontière de l'expérience réussie, alors que le coût réel est celui du projet entier. L'hypothèse à tester est qu'en comptant tout, le classement des méthodes change&nbsp;: une méthode plus lente à entraîner mais qui demande peu de réglage devient la plus sobre. Le résultat qui trancherait est une comptabilité instrumentée de bout en bout sur plusieurs projets menés en parallèle avec des méthodes différentes.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Instrumenter la mesure sur tout le calcul d'un laboratoire, essais perdus compris.</li>
+    <li>Suivre plusieurs projets complets et établir le facteur de sous-estimation.</li>
+    <li>Proposer une règle de déclaration que les conférences puissent exiger.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Han et al., 2016. <a lang="en" href="https://arxiv.org/abs/1510.00149" target="_blank" rel="noopener noreferrer">Deep compression: compressing deep neural networks with pruning, trained quantization and Huffman coding</a>. <span class="venue">ICLR 2016.</span></li>
-      <li>Jacob et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00286" target="_blank" rel="noopener noreferrer">Quantization and training of neural networks for efficient integer-arithmetic-only inference</a>. <span class="venue">CVPR 2018.</span></li>
-      <li>Strubell et al., 2019. <a lang="en" href="https://doi.org/10.18653/v1/P19-1355" target="_blank" rel="noopener noreferrer">Energy and policy considerations for deep learning in NLP</a>. <span class="venue">ACL 2019.</span></li>
-      <li>Lacoste et al., 2019. <a lang="en" href="https://arxiv.org/abs/1910.09700" target="_blank" rel="noopener noreferrer">Quantifying the carbon emissions of machine learning</a>. <span class="venue">Prépublication arXiv.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">TinyML, model compression, quantization, pruning, knowledge distillation, green AI</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Han et al., 2016. <a lang="en" href="https://arxiv.org/abs/1510.00149" target="_blank" rel="noopener noreferrer">Deep compression: compressing deep neural networks with pruning, trained quantization and Huffman coding</a>. <span class="venue">ICLR 2016.</span></li>
+    <li>Jacob et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00286" target="_blank" rel="noopener noreferrer">Quantization and training of neural networks for efficient integer-arithmetic-only inference</a>. <span class="venue">CVPR 2018.</span></li>
+    <li>Strubell et al., 2019. <a lang="en" href="https://doi.org/10.18653/v1/P19-1355" target="_blank" rel="noopener noreferrer">Energy and policy considerations for deep learning in NLP</a>. <span class="venue">ACL 2019.</span></li>
+    <li>Lacoste et al., 2019. <a lang="en" href="https://arxiv.org/abs/1910.09700" target="_blank" rel="noopener noreferrer">Quantifying the carbon emissions of machine learning</a>. <span class="venue">arXiv.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">pruning, quantization, knowledge distillation, latency prediction, memory bandwidth, edge offloading, privacy constraint, energy accounting</span>.</p>
 </section>
 
 <section id="securite-ia" aria-labelledby="securite-ia-t">
-    <h2 id="securite-ia-t">La sécurité des systèmes d'IA</h2>
-    <p class="disc">Cybersécurité</p>
-    <p>Un modèle est aussi une surface d'attaque. On peut le tromper avec des entrées modifiées, lui faire recracher ses données d'entraînement, ou empoisonner les données dont il apprend. À l'inverse, l'IA sert aussi à défendre, avec ses propres pièges.</p>
+  <h2 id="securite-ia-t">La sécurité des systèmes d'IA</h2>
+  <p class="disc">Cybersécurité</p>
+  <p>Szegedy et ses collègues ont découvert qu'une image presque inchangée pouvait tromper un réseau, Goodfellow puis Madry et leurs collègues ont bâti là-dessus attaques et défenses. Carlini et ses collègues ont montré qu'un modèle de langage restitue des passages entiers de son corpus. Sommer et Paxson, puis Arp et ses collègues, ont dit pourquoi les détecteurs d'intrusion déçoivent en service. Trois constats solides, et trois questions restées sans réponse chiffrée.</p>
 
-    <h3>Évaluer ce qu'une entrée modifiée exprès fait perdre à un modèle, et ce que la défense coûte</h3>
-    <p>Depuis Szegedy et al., on sait que de petites modifications invisibles peuvent tromper un réseau. L'entraînement adversarial est la défense la plus étudiée, mais il coûte cher.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Évaluer correctement une défense, en évitant les évaluations trop faibles.</li>
-      <li>Noter ce que la robustesse coûte en précision.</li>
-      <li>Étudier des attaques réalistes, pas seulement théoriques.</li>
-    </ol>
+  <h3>Mettre en balance les diagnostics manqués et les attaques évitées</h3>
+  <p>Rendre un modèle résistant aux entrées modifiées exprès coûte de la précision sur les entrées normales. En imagerie médicale, cette perte se compte en diagnostics manqués chez des patients ordinaires, pour se prémunir d'une attaque dont aucun cas n'a été rapporté en service. La littérature rapporte la perte de précision et le gain de robustesse comme deux chiffres séparés, et laisse la mise en balance à personne.</p>
+  <p>Le verrou est qu'aucun travail ne convertit les deux côtés dans la même unité, le préjudice attendu, alors que les éléments existent&nbsp;: incidence de la pathologie, conséquence d'un manqué, probabilité d'attaque. L'hypothèse à tester est que pour la grande majorité des déploiements hospitaliers la balance est nettement défavorable, et qu'elle est calculable établissement par établissement. Le résultat qui trancherait est ce calcul, conduit avec des épidémiologistes, assorti des conditions dans lesquelles il s'inverse.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Établir la conversion des deux côtés en préjudice attendu, avec des cliniciens.</li>
+    <li>Appliquer le calcul à des déploiements réels et documenter les résultats.</li>
+    <li>Déterminer le seuil de menace à partir duquel la défense devient justifiée.</li>
+  </ol>
 
-    <h3>Retrouver ce qu'un modèle de langage restitue mot pour mot de son corpus d'entraînement</h3>
-    <p>Carlini et al. ont extrait des passages entiers des données d'entraînement d'un modèle de langage. C'est un vrai problème dès que ces données sont sensibles.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Mesurer la mémorisation d'un modèle.</li>
-      <li>Tester des défenses et leur coût.</li>
-      <li>Définir ce qu'il faudrait vérifier avant de publier un modèle.</li>
-    </ol>
+  <h3>Dire à un patient ce qu'un modèle entraîné sur ses notes peut restituer de lui</h3>
+  <p>La mémorisation est démontrée sur de grands modèles entraînés sur le web. Un modèle affiné sur les comptes rendus d'un hôpital est dans une situation bien pire&nbsp;: le corpus est petit, les tournures se répètent, un même patient revient dans plusieurs documents. Personne n'a mesuré ce que cela donne sur du texte clinique réel, parce qu'il faut être à l'intérieur de l'établissement pour le faire.</p>
+  <p>Le verrou n'est pas seulement de mesurer, c'est de rendre la mesure utilisable&nbsp;: un taux d'extraction moyen ne dit rien à un patient ni à un délégué à la protection des données, qui ont besoin d'un risque individuel. L'hypothèse à tester est qu'un risque de ré-identification par patient peut être défini, calculé et audité, et qu'il varie assez d'un patient à l'autre pour que la moyenne soit trompeuse. Le résultat qui trancherait est cette mesure, conduite à l'intérieur d'un établissement, avec la répartition des risques individuels et non leur moyenne.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Obtenir le cadre pour travailler sur du texte clinique réel, à l'intérieur.</li>
+    <li>Définir et calculer le risque par patient, et observer sa répartition.</li>
+    <li>En faire une procédure d'audit qu'un établissement puisse appliquer seul.</li>
+  </ol>
 
-    <h3>Évaluer un détecteur de sécurité dans les conditions d'un vrai réseau, pas sur un jeu équilibré</h3>
-    <p>Sommer et Paxson, puis Arp et al., ont montré que beaucoup de travaux sur l'IA pour la sécurité souffrent de défauts de méthode, et que les résultats annoncés ne tiennent pas en production.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Reprendre des travaux publiés et vérifier leurs résultats.</li>
-      <li>Construire une évaluation réaliste, dans le temps.</li>
-      <li>Proposer une liste de vérifications pour le domaine.</li>
-    </ol>
+  <h3>Permettre à un acheteur de dégonfler lui-même une performance annoncée</h3>
+  <p>Arp et ses collègues ont recensé les erreurs d'évaluation des détecteurs de sécurité fondés sur l'apprentissage, après que Sommer et Paxson les avaient annoncées. Le domaine les connaît et les répète, pour une raison simple&nbsp;: une évaluation correcte demande le taux de base réel du réseau visé, que personne ne publie. Un détecteur annoncé à 99&nbsp;% sur un jeu équilibré peut noyer un service sous les fausses alertes dès qu'un incident sur cent mille connexions est la vraie proportion.</p>
+  <p>Le verrou est que l'acheteur, qui connaît son taux de base, ne peut pas traduire le chiffre du vendeur dans ses propres conditions. L'hypothèse à tester est qu'une règle de conversion simple, appliquée aux seuls chiffres publiés, suffit à estimer la charge de fausses alertes réelle. Le résultat qui trancherait est cette règle, validée sur des cas où les deux chiffres sont connus, et mise entre les mains de responsables qui ne sont pas statisticiens.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Rassembler des cas où performance annoncée et performance en service sont connues.</li>
+    <li>Établir la règle de conversion et mesurer son erreur.</li>
+    <li>La mettre à l'épreuve auprès de responsables de sécurité, sur leurs propres chiffres.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Szegedy et al., 2014. <a lang="en" href="https://arxiv.org/abs/1312.6199" target="_blank" rel="noopener noreferrer">Intriguing properties of neural networks</a>. <span class="venue">ICLR 2014.</span></li>
-      <li>Goodfellow et al., 2015. <a lang="en" href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener noreferrer">Explaining and harnessing adversarial examples</a>. <span class="venue">ICLR 2015.</span></li>
-      <li>Madry et al., 2018. <a lang="en" href="https://arxiv.org/abs/1706.06083" target="_blank" rel="noopener noreferrer">Towards deep learning models resistant to adversarial attacks</a>. <span class="venue">ICLR 2018.</span></li>
-      <li>Carlini et al., 2021. <a lang="en" href="https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting" target="_blank" rel="noopener noreferrer">Extracting training data from large language models</a>. <span class="venue">USENIX Security 2021.</span></li>
-      <li>Sommer et Paxson, 2010. <a lang="en" href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener noreferrer">Outside the closed world: on using machine learning for network intrusion detection</a>. <span class="venue">IEEE Symposium on Security and Privacy.</span></li>
-      <li>Arp et al., 2022. <a lang="en" href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp" target="_blank" rel="noopener noreferrer">Dos and don'ts of machine learning in computer security</a>. <span class="venue">USENIX Security 2022.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">adversarial robustness, adversarial training, data memorization, data poisoning, machine learning for security</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Sommer et Paxson, 2010. <a lang="en" href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener noreferrer">Outside the closed world: on using machine learning for network intrusion detection</a>. <span class="venue">IEEE S&amp;P 2010.</span></li>
+    <li>Szegedy et al., 2014. <a lang="en" href="https://arxiv.org/abs/1312.6199" target="_blank" rel="noopener noreferrer">Intriguing properties of neural networks</a>. <span class="venue">ICLR 2014.</span></li>
+    <li>Goodfellow et al., 2015. <a lang="en" href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener noreferrer">Explaining and harnessing adversarial examples</a>. <span class="venue">ICLR 2015.</span></li>
+    <li>Madry et al., 2018. <a lang="en" href="https://arxiv.org/abs/1706.06083" target="_blank" rel="noopener noreferrer">Towards deep learning models resistant to adversarial attacks</a>. <span class="venue">ICLR 2018.</span></li>
+    <li>Carlini et al., 2021. <a lang="en" href="https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting" target="_blank" rel="noopener noreferrer">Extracting training data from large language models</a>. <span class="venue">USENIX Security 2021.</span></li>
+    <li>Arp et al., 2022. <a lang="en" href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp" target="_blank" rel="noopener noreferrer">Dos and don'ts of machine learning in computer security</a>. <span class="venue">USENIX Security 2022.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">adversarial robustness, robustness-accuracy trade-off, memorization, membership inference, re-identification risk, base rate fallacy, intrusion detection evaluation</span>.</p>
 </section>
 
     <section class="group" id="vivant" aria-labelledby="vivant-t">
