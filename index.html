@@ -50,13 +50,14 @@ a:hover{text-decoration-thickness:2px}
 .tt{font-family:var(--sans);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
 
 .toc .name{font-weight:700;color:var(--ink);font-size:15px}
-.toc 
-.toc p.h{margin:28px 0 6px;color:var(--muted);font-weight:600}
-.toc p.h a{color:var(--muted);text-decoration:none}
+.toc p.h{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.35}
+.toc p.h:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.toc p.h a{color:var(--ink);text-decoration:none}
 .toc p.h a:hover{color:var(--accent);text-decoration:underline}
 .toc ul{list-style:none;padding:0}
 .toc li{margin:0}
-.toc a{display:block;padding:4px 0;color:var(--ink);text-decoration:none}
+.toc a{display:block;padding:4px 0;color:var(--muted);text-decoration:none}
 .toc a:hover{color:var(--accent);text-decoration:underline}
 main{max-width:700px;padding:56px 0 24px;min-width:0}
 @media(max-width:940px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}main{max-width:none;padding-top:36px}}
@@ -68,11 +69,14 @@ main{max-width:700px;padding:56px 0 24px;min-width:0}
   .msum>summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
   .msum[open]>summary::after{content:"\2013"}
   .msum nav{padding:0 18px 14px;font-family:var(--sans);font-size:15px;line-height:1.45}
-  .msum p.mh{margin:14px 0 6px;color:var(--muted);font-weight:600}
-  .msum p.mh a{color:var(--muted);text-decoration:none}
+  .msum p.mh{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line);
+    color:var(--ink);font-weight:700;font-size:14px;line-height:1.35}
+  .msum p.mh:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+  .msum p.mh a{color:var(--ink);text-decoration:none}
   .msum ul{list-style:none;padding:0}
   .msum li{margin:0}
-  .msum a{display:block;padding:7px 0;color:var(--ink);text-decoration:none}
+  .msum a{display:block;padding:7px 0;color:var(--muted);text-decoration:none}
+  .msum p.mh a{color:var(--ink)}
 }
 @media(max-width:600px){.page{padding:0 16px}body{font-size:17px}}
 
@@ -89,18 +93,18 @@ h1{font-size:clamp(34px,5.2vw,50px);line-height:1.1;letter-spacing:-.015em;font-
 
 main section{padding:44px 0;border-top:1px solid var(--line)}
 main section.group{border-top:3px solid var(--ink);padding-top:36px}
-.gk{font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.gt{margin-top:6px}
-.gi{margin-top:10px;color:var(--muted)}
-h2{font-size:clamp(26px,3.6vw,32px);line-height:1.2;font-weight:650;letter-spacing:-.01em}
-.disc{font-family:var(--sans);font-size:15px;color:var(--muted);margin:8px 0 20px}
-h3{font-size:21px;line-height:1.35;font-weight:650;margin:34px 0 8px}
-h4{font-family:var(--sans);font-size:15px;font-weight:700;margin:28px 0 8px}
+.gk{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.gt{margin-top:10px;font-size:clamp(30px,4.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em}
+.gi{margin-top:14px;color:var(--muted)}
+h2{font-size:clamp(23px,3vw,28px);line-height:1.22;font-weight:650;letter-spacing:-.012em}
+.disc{font-style:italic;font-size:17px;color:var(--muted);margin:6px 0 22px}
+h3{font-size:20px;line-height:1.35;font-weight:650;margin:38px 0 8px}
+h4{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink);margin:30px 0 8px}
 p+p{margin-top:12px}
 ol,ul{padding-left:1.3em}
 li{margin:6px 0}
 li::marker{color:var(--muted)}
-.parts-t{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted);margin-top:14px}
+.parts-t{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--muted);margin-top:16px}
 .parts{margin-top:6px}
 .refs{font-size:17px}
 .refs li{margin:10px 0}
@@ -159,73 +163,73 @@ footer p+p{margin-top:8px}
       </ul>
       <p class="h"><a href="#outils"><span data-l="fr" lang="fr">Les outils que presque personne ne connaît</span><span data-l="en">The tools almost nobody knows</span></a></p>
       <ul>
-        <li><a href="#irm">La simulation d'IRM</a></li>
-        <li><a href="#coeur">Le cœur simulé</a></li>
-        <li><a href="#tissus">Les tissus mous et le geste</a></li>
-        <li><a href="#mouvement">Le mouvement sans laboratoire</a></li>
-        <li><a href="#dose">La dose calculée particule par particule</a></li>
-        <li><a href="#medicament">Les modèles de médicament</a></li>
+        <li><a href="#irm"><span data-l="fr" lang="fr">La simulation d'IRM</span><span data-l="en">MRI simulation</span></a></li>
+        <li><a href="#coeur"><span data-l="fr" lang="fr">Le cœur simulé</span><span data-l="en">The simulated heart</span></a></li>
+        <li><a href="#tissus"><span data-l="fr" lang="fr">Les tissus mous et le geste</span><span data-l="en">Soft tissue and the surgical gesture</span></a></li>
+        <li><a href="#mouvement"><span data-l="fr" lang="fr">Le mouvement sans laboratoire</span><span data-l="en">Movement analysis without a laboratory</span></a></li>
+        <li><a href="#dose"><span data-l="fr" lang="fr">La dose calculée particule par particule</span><span data-l="en">Dose computed particle by particle</span></a></li>
+        <li><a href="#medicament"><span data-l="fr" lang="fr">Les modèles de médicament</span><span data-l="en">Drug models</span></a></li>
       </ul>
       <p class="h"><a href="#sante"><span data-l="fr" lang="fr">La santé numérique</span><span data-l="en">Digital health</span></a></p>
       <ul>
-        <li><a href="#signaux">L'IA pour les signaux physiologiques</a></li>
-        <li><a href="#langage">Le traitement automatique du langage médical</a></li>
-        <li><a href="#images">L'analyse d'images médicales</a></li>
-        <li><a href="#federe">Apprendre sans partager les données</a></li>
-        <li><a href="#equite">Une IA juste et explicable</a></li>
-        <li><a href="#cyber">La cybersécurité des hôpitaux et des dispositifs médicaux</a></li>
+        <li><a href="#signaux"><span data-l="fr" lang="fr">L'IA pour les signaux physiologiques</span><span data-l="en">AI for physiological signals</span></a></li>
+        <li><a href="#langage"><span data-l="fr" lang="fr">Le traitement automatique du langage médical</span><span data-l="en">Medical language processing</span></a></li>
+        <li><a href="#images"><span data-l="fr" lang="fr">L'analyse d'images médicales</span><span data-l="en">Medical image analysis</span></a></li>
+        <li><a href="#federe"><span data-l="fr" lang="fr">Apprendre sans partager les données</span><span data-l="en">Learning without sharing the data</span></a></li>
+        <li><a href="#equite"><span data-l="fr" lang="fr">Une IA juste et explicable</span><span data-l="en">Fair and explainable AI</span></a></li>
+        <li><a href="#cyber"><span data-l="fr" lang="fr">La cybersécurité des hôpitaux et des dispositifs médicaux</span><span data-l="en">Cybersecurity of hospitals and medical devices</span></a></li>
       </ul>
       <p class="h"><a href="#methodes"><span data-l="fr" lang="fr">Les méthodes de l'IA</span><span data-l="en">AI methods</span></a></p>
       <ul>
-        <li><a href="#peu-donnees">Apprendre avec peu de données annotées</a></li>
-        <li><a href="#graphes">L'apprentissage sur les graphes</a></li>
-        <li><a href="#series">Les séries temporelles et la prévision</a></li>
-        <li><a href="#parole">La parole et le son</a></li>
-        <li><a href="#vision">La vision par ordinateur</a></li>
-        <li><a href="#causalite">La causalité</a></li>
-        <li><a href="#generative">Les modèles génératifs et leur contrôle</a></li>
-        <li><a href="#decision">Apprendre à décider</a></li>
-        <li><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></li>
-        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
-        <li><a href="#securite-ia">La sécurité des systèmes d'IA</a></li>
+        <li><a href="#peu-donnees"><span data-l="fr" lang="fr">Apprendre avec peu de données annotées</span><span data-l="en">Learning from few labelled examples</span></a></li>
+        <li><a href="#graphes"><span data-l="fr" lang="fr">L'apprentissage sur les graphes</span><span data-l="en">Learning on graphs</span></a></li>
+        <li><a href="#series"><span data-l="fr" lang="fr">Les séries temporelles et la prévision</span><span data-l="en">Time series and forecasting</span></a></li>
+        <li><a href="#parole"><span data-l="fr" lang="fr">La parole et le son</span><span data-l="en">Speech and sound</span></a></li>
+        <li><a href="#vision"><span data-l="fr" lang="fr">La vision par ordinateur</span><span data-l="en">Computer vision</span></a></li>
+        <li><a href="#causalite"><span data-l="fr" lang="fr">La causalité</span><span data-l="en">Causality</span></a></li>
+        <li><a href="#generative"><span data-l="fr" lang="fr">Les modèles génératifs et leur contrôle</span><span data-l="en">Generative models and their control</span></a></li>
+        <li><a href="#decision"><span data-l="fr" lang="fr">Apprendre à décider</span><span data-l="en">Learning to decide</span></a></li>
+        <li><a href="#optimisation"><span data-l="fr" lang="fr">L'optimisation et la recherche opérationnelle</span><span data-l="en">Optimisation and operations research</span></a></li>
+        <li><a href="#embarque"><span data-l="fr" lang="fr">L'IA embarquée et frugale</span><span data-l="en">Embedded and frugal AI</span></a></li>
+        <li><a href="#securite-ia"><span data-l="fr" lang="fr">La sécurité des systèmes d'IA</span><span data-l="en">The security of AI systems</span></a></li>
       </ul>
       <p class="h"><a href="#vivant"><span data-l="fr" lang="fr">Le vivant comme modèle</span><span data-l="en">Life as a model</span></a></p>
       <ul>
-        <li><a href="#morphogenese">La croissance et l'auto-organisation</a></li>
-        <li><a href="#evolution">Les algorithmes inspirés de l'évolution</a></li>
-        <li><a href="#formes">Les matériaux et la recherche de formes</a></li>
-        <li><a href="#biodiversite">L'écoute du vivant et la biodiversité</a></li>
+        <li><a href="#morphogenese"><span data-l="fr" lang="fr">La croissance et l'auto-organisation</span><span data-l="en">Growth and self-organisation</span></a></li>
+        <li><a href="#evolution"><span data-l="fr" lang="fr">Les algorithmes inspirés de l'évolution</span><span data-l="en">Evolution-inspired algorithms</span></a></li>
+        <li><a href="#formes"><span data-l="fr" lang="fr">Les matériaux et la recherche de formes</span><span data-l="en">Materials and the search for shapes</span></a></li>
+        <li><a href="#biodiversite"><span data-l="fr" lang="fr">L'écoute du vivant et la biodiversité</span><span data-l="en">Listening to the living world</span></a></li>
       </ul>
       <p class="h"><a href="#terrains"><span data-l="fr" lang="fr">Le corps et les sciences</span><span data-l="en">The body and the sciences</span></a></p>
       <ul>
-        <li><a href="#sport">Le mouvement et la performance sportive</a></li>
-        <li><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></li>
-        <li><a href="#sciences">L'IA pour les sciences et l'environnement</a></li>
+        <li><a href="#sport"><span data-l="fr" lang="fr">Le mouvement et la performance sportive</span><span data-l="en">Movement and athletic performance</span></a></li>
+        <li><a href="#protheses"><span data-l="fr" lang="fr">Prothèses, robotique et interfaces cerveau-machine</span><span data-l="en">Prosthetics, robotics and brain-computer interfaces</span></a></li>
+        <li><a href="#sciences"><span data-l="fr" lang="fr">L'IA pour les sciences et l'environnement</span><span data-l="en">AI for science and the environment</span></a></li>
       </ul>
       <p class="h"><a href="#physique"><span data-l="fr" lang="fr">Les terrains physiques</span><span data-l="en">Physical settings</span></a></p>
       <ul>
-        <li><a href="#energie">L'énergie et les réseaux</a></li>
-        <li><a href="#datacenter">Le refroidissement des centres de données</a></li>
-        <li><a href="#ville">La ville et la mobilité</a></li>
-        <li><a href="#agriculture">L'agriculture et l'alimentation</a></li>
-        <li><a href="#industrie">L'industrie et la maintenance</a></li>
-        <li><a href="#logistique">La logistique et les stocks</a></li>
-        <li><a href="#espace">L'espace et la physique</a></li>
-        <li><a href="#protection">La protection des personnes au quotidien</a></li>
+        <li><a href="#energie"><span data-l="fr" lang="fr">L'énergie et les réseaux</span><span data-l="en">Energy and the grid</span></a></li>
+        <li><a href="#datacenter"><span data-l="fr" lang="fr">Le refroidissement des centres de données</span><span data-l="en">Cooling data centres</span></a></li>
+        <li><a href="#ville"><span data-l="fr" lang="fr">La ville et la mobilité</span><span data-l="en">Cities and mobility</span></a></li>
+        <li><a href="#agriculture"><span data-l="fr" lang="fr">L'agriculture et l'alimentation</span><span data-l="en">Agriculture and food</span></a></li>
+        <li><a href="#industrie"><span data-l="fr" lang="fr">L'industrie et la maintenance</span><span data-l="en">Industry and maintenance</span></a></li>
+        <li><a href="#logistique"><span data-l="fr" lang="fr">La logistique et les stocks</span><span data-l="en">Logistics and inventory</span></a></li>
+        <li><a href="#espace"><span data-l="fr" lang="fr">L'espace et la physique</span><span data-l="en">Space and physics</span></a></li>
+        <li><a href="#protection"><span data-l="fr" lang="fr">La protection des personnes au quotidien</span><span data-l="en">Keeping people safe day to day</span></a></li>
       </ul>
       <p class="h"><a href="#organisations"><span data-l="fr" lang="fr">Le travail et les organisations</span><span data-l="en">Work and organisations</span></a></p>
       <ul>
-        <li><a href="#processus">Les processus d'une organisation</a></li>
-        <li><a href="#documents">Les documents et les formulaires</a></li>
-        <li><a href="#fraude">La fraude et le risque</a></li>
-        <li><a href="#education">L'apprentissage humain</a></li>
+        <li><a href="#processus"><span data-l="fr" lang="fr">Les processus d'une organisation</span><span data-l="en">The processes of an organisation</span></a></li>
+        <li><a href="#documents"><span data-l="fr" lang="fr">Les documents et les formulaires</span><span data-l="en">Documents and forms</span></a></li>
+        <li><a href="#fraude"><span data-l="fr" lang="fr">La fraude et le risque</span><span data-l="en">Fraud and risk</span></a></li>
+        <li><a href="#education"><span data-l="fr" lang="fr">L'apprentissage humain</span><span data-l="en">Human learning</span></a></li>
       </ul>
       <p class="h"><a href="#cadre"><span data-l="fr" lang="fr">Le cadre du travail</span><span data-l="en">The framework of the work</span></a></p>
       <ul>
-        <li><a href="#donnees">La qualité des données et l'annotation</a></li>
-        <li><a href="#evaluation">L'évaluation et la reproductibilité</a></li>
-        <li><a href="#droit">Le droit et la régulation de l'IA</a></li>
-        <li><a href="#accessibilite">L'accessibilité numérique</a></li>
+        <li><a href="#donnees"><span data-l="fr" lang="fr">La qualité des données et l'annotation</span><span data-l="en">Data quality and annotation</span></a></li>
+        <li><a href="#evaluation"><span data-l="fr" lang="fr">L'évaluation et la reproductibilité</span><span data-l="en">Evaluation and reproducibility</span></a></li>
+        <li><a href="#droit"><span data-l="fr" lang="fr">Le droit et la régulation de l'IA</span><span data-l="en">Law and the regulation of AI</span></a></li>
+        <li><a href="#accessibilite"><span data-l="fr" lang="fr">L'accessibilité numérique</span><span data-l="en">Digital accessibility</span></a></li>
       </ul>
     </nav>
   </aside>
@@ -257,73 +261,73 @@ footer p+p{margin-top:8px}
       </ul>
       <p class="mh"><a href="#outils"><span data-l="fr" lang="fr">Les outils que presque personne ne connaît</span><span data-l="en">The tools almost nobody knows</span></a></p>
       <ul>
-        <li><a href="#irm">La simulation d'IRM</a></li>
-        <li><a href="#coeur">Le cœur simulé</a></li>
-        <li><a href="#tissus">Les tissus mous et le geste</a></li>
-        <li><a href="#mouvement">Le mouvement sans laboratoire</a></li>
-        <li><a href="#dose">La dose calculée particule par particule</a></li>
-        <li><a href="#medicament">Les modèles de médicament</a></li>
+        <li><a href="#irm"><span data-l="fr" lang="fr">La simulation d'IRM</span><span data-l="en">MRI simulation</span></a></li>
+        <li><a href="#coeur"><span data-l="fr" lang="fr">Le cœur simulé</span><span data-l="en">The simulated heart</span></a></li>
+        <li><a href="#tissus"><span data-l="fr" lang="fr">Les tissus mous et le geste</span><span data-l="en">Soft tissue and the surgical gesture</span></a></li>
+        <li><a href="#mouvement"><span data-l="fr" lang="fr">Le mouvement sans laboratoire</span><span data-l="en">Movement analysis without a laboratory</span></a></li>
+        <li><a href="#dose"><span data-l="fr" lang="fr">La dose calculée particule par particule</span><span data-l="en">Dose computed particle by particle</span></a></li>
+        <li><a href="#medicament"><span data-l="fr" lang="fr">Les modèles de médicament</span><span data-l="en">Drug models</span></a></li>
       </ul>
       <p class="mh"><a href="#sante"><span data-l="fr" lang="fr">La santé numérique</span><span data-l="en">Digital health</span></a></p>
       <ul>
-        <li><a href="#signaux">L'IA pour les signaux physiologiques</a></li>
-        <li><a href="#langage">Le traitement automatique du langage médical</a></li>
-        <li><a href="#images">L'analyse d'images médicales</a></li>
-        <li><a href="#federe">Apprendre sans partager les données</a></li>
-        <li><a href="#equite">Une IA juste et explicable</a></li>
-        <li><a href="#cyber">La cybersécurité des hôpitaux et des dispositifs médicaux</a></li>
+        <li><a href="#signaux"><span data-l="fr" lang="fr">L'IA pour les signaux physiologiques</span><span data-l="en">AI for physiological signals</span></a></li>
+        <li><a href="#langage"><span data-l="fr" lang="fr">Le traitement automatique du langage médical</span><span data-l="en">Medical language processing</span></a></li>
+        <li><a href="#images"><span data-l="fr" lang="fr">L'analyse d'images médicales</span><span data-l="en">Medical image analysis</span></a></li>
+        <li><a href="#federe"><span data-l="fr" lang="fr">Apprendre sans partager les données</span><span data-l="en">Learning without sharing the data</span></a></li>
+        <li><a href="#equite"><span data-l="fr" lang="fr">Une IA juste et explicable</span><span data-l="en">Fair and explainable AI</span></a></li>
+        <li><a href="#cyber"><span data-l="fr" lang="fr">La cybersécurité des hôpitaux et des dispositifs médicaux</span><span data-l="en">Cybersecurity of hospitals and medical devices</span></a></li>
       </ul>
       <p class="mh"><a href="#methodes"><span data-l="fr" lang="fr">Les méthodes de l'IA</span><span data-l="en">AI methods</span></a></p>
       <ul>
-        <li><a href="#peu-donnees">Apprendre avec peu de données annotées</a></li>
-        <li><a href="#graphes">L'apprentissage sur les graphes</a></li>
-        <li><a href="#series">Les séries temporelles et la prévision</a></li>
-        <li><a href="#parole">La parole et le son</a></li>
-        <li><a href="#vision">La vision par ordinateur</a></li>
-        <li><a href="#causalite">La causalité</a></li>
-        <li><a href="#generative">Les modèles génératifs et leur contrôle</a></li>
-        <li><a href="#decision">Apprendre à décider</a></li>
-        <li><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></li>
-        <li><a href="#embarque">L'IA embarquée et frugale</a></li>
-        <li><a href="#securite-ia">La sécurité des systèmes d'IA</a></li>
+        <li><a href="#peu-donnees"><span data-l="fr" lang="fr">Apprendre avec peu de données annotées</span><span data-l="en">Learning from few labelled examples</span></a></li>
+        <li><a href="#graphes"><span data-l="fr" lang="fr">L'apprentissage sur les graphes</span><span data-l="en">Learning on graphs</span></a></li>
+        <li><a href="#series"><span data-l="fr" lang="fr">Les séries temporelles et la prévision</span><span data-l="en">Time series and forecasting</span></a></li>
+        <li><a href="#parole"><span data-l="fr" lang="fr">La parole et le son</span><span data-l="en">Speech and sound</span></a></li>
+        <li><a href="#vision"><span data-l="fr" lang="fr">La vision par ordinateur</span><span data-l="en">Computer vision</span></a></li>
+        <li><a href="#causalite"><span data-l="fr" lang="fr">La causalité</span><span data-l="en">Causality</span></a></li>
+        <li><a href="#generative"><span data-l="fr" lang="fr">Les modèles génératifs et leur contrôle</span><span data-l="en">Generative models and their control</span></a></li>
+        <li><a href="#decision"><span data-l="fr" lang="fr">Apprendre à décider</span><span data-l="en">Learning to decide</span></a></li>
+        <li><a href="#optimisation"><span data-l="fr" lang="fr">L'optimisation et la recherche opérationnelle</span><span data-l="en">Optimisation and operations research</span></a></li>
+        <li><a href="#embarque"><span data-l="fr" lang="fr">L'IA embarquée et frugale</span><span data-l="en">Embedded and frugal AI</span></a></li>
+        <li><a href="#securite-ia"><span data-l="fr" lang="fr">La sécurité des systèmes d'IA</span><span data-l="en">The security of AI systems</span></a></li>
       </ul>
       <p class="mh"><a href="#vivant"><span data-l="fr" lang="fr">Le vivant comme modèle</span><span data-l="en">Life as a model</span></a></p>
       <ul>
-        <li><a href="#morphogenese">La croissance et l'auto-organisation</a></li>
-        <li><a href="#evolution">Les algorithmes inspirés de l'évolution</a></li>
-        <li><a href="#formes">Les matériaux et la recherche de formes</a></li>
-        <li><a href="#biodiversite">L'écoute du vivant et la biodiversité</a></li>
+        <li><a href="#morphogenese"><span data-l="fr" lang="fr">La croissance et l'auto-organisation</span><span data-l="en">Growth and self-organisation</span></a></li>
+        <li><a href="#evolution"><span data-l="fr" lang="fr">Les algorithmes inspirés de l'évolution</span><span data-l="en">Evolution-inspired algorithms</span></a></li>
+        <li><a href="#formes"><span data-l="fr" lang="fr">Les matériaux et la recherche de formes</span><span data-l="en">Materials and the search for shapes</span></a></li>
+        <li><a href="#biodiversite"><span data-l="fr" lang="fr">L'écoute du vivant et la biodiversité</span><span data-l="en">Listening to the living world</span></a></li>
       </ul>
       <p class="mh"><a href="#terrains"><span data-l="fr" lang="fr">Le corps et les sciences</span><span data-l="en">The body and the sciences</span></a></p>
       <ul>
-        <li><a href="#sport">Le mouvement et la performance sportive</a></li>
-        <li><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></li>
-        <li><a href="#sciences">L'IA pour les sciences et l'environnement</a></li>
+        <li><a href="#sport"><span data-l="fr" lang="fr">Le mouvement et la performance sportive</span><span data-l="en">Movement and athletic performance</span></a></li>
+        <li><a href="#protheses"><span data-l="fr" lang="fr">Prothèses, robotique et interfaces cerveau-machine</span><span data-l="en">Prosthetics, robotics and brain-computer interfaces</span></a></li>
+        <li><a href="#sciences"><span data-l="fr" lang="fr">L'IA pour les sciences et l'environnement</span><span data-l="en">AI for science and the environment</span></a></li>
       </ul>
       <p class="mh"><a href="#physique"><span data-l="fr" lang="fr">Les terrains physiques</span><span data-l="en">Physical settings</span></a></p>
       <ul>
-        <li><a href="#energie">L'énergie et les réseaux</a></li>
-        <li><a href="#datacenter">Le refroidissement des centres de données</a></li>
-        <li><a href="#ville">La ville et la mobilité</a></li>
-        <li><a href="#agriculture">L'agriculture et l'alimentation</a></li>
-        <li><a href="#industrie">L'industrie et la maintenance</a></li>
-        <li><a href="#logistique">La logistique et les stocks</a></li>
-        <li><a href="#espace">L'espace et la physique</a></li>
-        <li><a href="#protection">La protection des personnes au quotidien</a></li>
+        <li><a href="#energie"><span data-l="fr" lang="fr">L'énergie et les réseaux</span><span data-l="en">Energy and the grid</span></a></li>
+        <li><a href="#datacenter"><span data-l="fr" lang="fr">Le refroidissement des centres de données</span><span data-l="en">Cooling data centres</span></a></li>
+        <li><a href="#ville"><span data-l="fr" lang="fr">La ville et la mobilité</span><span data-l="en">Cities and mobility</span></a></li>
+        <li><a href="#agriculture"><span data-l="fr" lang="fr">L'agriculture et l'alimentation</span><span data-l="en">Agriculture and food</span></a></li>
+        <li><a href="#industrie"><span data-l="fr" lang="fr">L'industrie et la maintenance</span><span data-l="en">Industry and maintenance</span></a></li>
+        <li><a href="#logistique"><span data-l="fr" lang="fr">La logistique et les stocks</span><span data-l="en">Logistics and inventory</span></a></li>
+        <li><a href="#espace"><span data-l="fr" lang="fr">L'espace et la physique</span><span data-l="en">Space and physics</span></a></li>
+        <li><a href="#protection"><span data-l="fr" lang="fr">La protection des personnes au quotidien</span><span data-l="en">Keeping people safe day to day</span></a></li>
       </ul>
       <p class="mh"><a href="#organisations"><span data-l="fr" lang="fr">Le travail et les organisations</span><span data-l="en">Work and organisations</span></a></p>
       <ul>
-        <li><a href="#processus">Les processus d'une organisation</a></li>
-        <li><a href="#documents">Les documents et les formulaires</a></li>
-        <li><a href="#fraude">La fraude et le risque</a></li>
-        <li><a href="#education">L'apprentissage humain</a></li>
+        <li><a href="#processus"><span data-l="fr" lang="fr">Les processus d'une organisation</span><span data-l="en">The processes of an organisation</span></a></li>
+        <li><a href="#documents"><span data-l="fr" lang="fr">Les documents et les formulaires</span><span data-l="en">Documents and forms</span></a></li>
+        <li><a href="#fraude"><span data-l="fr" lang="fr">La fraude et le risque</span><span data-l="en">Fraud and risk</span></a></li>
+        <li><a href="#education"><span data-l="fr" lang="fr">L'apprentissage humain</span><span data-l="en">Human learning</span></a></li>
       </ul>
       <p class="mh"><a href="#cadre"><span data-l="fr" lang="fr">Le cadre du travail</span><span data-l="en">The framework of the work</span></a></p>
       <ul>
-        <li><a href="#donnees">La qualité des données et l'annotation</a></li>
-        <li><a href="#evaluation">L'évaluation et la reproductibilité</a></li>
-        <li><a href="#droit">Le droit et la régulation de l'IA</a></li>
-        <li><a href="#accessibilite">L'accessibilité numérique</a></li>
+        <li><a href="#donnees"><span data-l="fr" lang="fr">La qualité des données et l'annotation</span><span data-l="en">Data quality and annotation</span></a></li>
+        <li><a href="#evaluation"><span data-l="fr" lang="fr">L'évaluation et la reproductibilité</span><span data-l="en">Evaluation and reproducibility</span></a></li>
+        <li><a href="#droit"><span data-l="fr" lang="fr">Le droit et la régulation de l'IA</span><span data-l="en">Law and the regulation of AI</span></a></li>
+        <li><a href="#accessibilite"><span data-l="fr" lang="fr">L'accessibilité numérique</span><span data-l="en">Digital accessibility</span></a></li>
       </ul>
     </nav>
     </details>
@@ -352,9 +356,9 @@ footer p+p{margin-top:8px}
       </ul>
       <h3><span data-l="fr" lang="fr">Où trouver des sujets</span><span data-l="en">Where to find topics</span></h3>
       <ul>
-        <li><a href="https://theses.fr" target="_blank" rel="noopener noreferrer"><span data-l="fr" lang="fr">theses.fr</span><span data-l="en"><a href="https://theses.fr" target="_blank" rel="noopener noreferrer">theses.fr</a>: theses under way and defended in France. Useful for seeing who works on a subject.</span></a>&nbsp;: les thèses en cours et soutenues en France. Utile pour voir qui travaille sur un sujet.</li>
-        <li><a href="https://www.abg.asso.fr" target="_blank" rel="noopener noreferrer"><span data-l="fr" lang="fr">ABG</span><span data-l="en"><a href="https://www.abg.asso.fr" target="_blank" rel="noopener noreferrer">ABG</a>: PhD vacancies and jobs for doctorate holders.</span></a>&nbsp;: des offres de thèse et d'emploi pour les docteurs.</li>
-        <li><a href="https://www.en.u-pec.fr/en/doctoral-studies" target="_blank" rel="noopener noreferrer"><span data-l="fr" lang="fr">Le doctorat à l'UPEC</span><span data-l="en"><a href="https://www.en.u-pec.fr/en/doctoral-studies" target="_blank" rel="noopener noreferrer">Doctoral studies at UPEC</a>: the doctoral schools and the procedures.</span></a>&nbsp;: les écoles doctorales et les démarches.</li>
+        <li><span data-l="fr" lang="fr"><a href="https://theses.fr" target="_blank" rel="noopener noreferrer">theses.fr</a>&nbsp;: les thèses en cours et soutenues en France. Utile pour voir qui travaille sur un sujet.</span><span data-l="en"><a href="https://theses.fr" target="_blank" rel="noopener noreferrer">theses.fr</a>: theses under way and defended in France. Useful for seeing who works on a subject.</span></li>
+        <li><span data-l="fr" lang="fr"><a href="https://www.abg.asso.fr" target="_blank" rel="noopener noreferrer">ABG</a>&nbsp;: des offres de thèse et d'emploi pour les docteurs.</span><span data-l="en"><a href="https://www.abg.asso.fr" target="_blank" rel="noopener noreferrer">ABG</a>: PhD vacancies and jobs for doctorate holders.</span></li>
+        <li><span data-l="fr" lang="fr"><a href="https://www.en.u-pec.fr/en/doctoral-studies" target="_blank" rel="noopener noreferrer">Le doctorat à l'UPEC</a>&nbsp;: les écoles doctorales et les démarches.</span><span data-l="en"><a href="https://www.en.u-pec.fr/en/doctoral-studies" target="_blank" rel="noopener noreferrer">Doctoral studies at UPEC</a>: the doctoral schools and the procedures.</span></li>
       </ul>
     </section>
 
@@ -366,20 +370,20 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#irm">La simulation d'IRM</a></td><td>Physique et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#coeur">Le cœur simulé</a></td><td>Biophysique et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#tissus">Les tissus mous et le geste</a></td><td>Mécanique et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#mouvement">Le mouvement sans laboratoire</a></td><td>Biomécanique et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#dose">La dose calculée particule par particule</a></td><td>Physique médicale et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#medicament">Les modèles de médicament</a></td><td>Pharmacologie et intelligence artificielle</td><td class="n">3</td></tr>
+          <tr><td><a href="#irm"><span data-l="fr" lang="fr">La simulation d'IRM</span><span data-l="en">MRI simulation</span></a></td><td><span data-l="fr" lang="fr">Physique et intelligence artificielle</span><span data-l="en">Physics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#coeur"><span data-l="fr" lang="fr">Le cœur simulé</span><span data-l="en">The simulated heart</span></a></td><td><span data-l="fr" lang="fr">Biophysique et intelligence artificielle</span><span data-l="en">Biophysics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#tissus"><span data-l="fr" lang="fr">Les tissus mous et le geste</span><span data-l="en">Soft tissue and the surgical gesture</span></a></td><td><span data-l="fr" lang="fr">Mécanique et intelligence artificielle</span><span data-l="en">Mechanics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#mouvement"><span data-l="fr" lang="fr">Le mouvement sans laboratoire</span><span data-l="en">Movement analysis without a laboratory</span></a></td><td><span data-l="fr" lang="fr">Biomécanique et intelligence artificielle</span><span data-l="en">Biomechanics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#dose"><span data-l="fr" lang="fr">La dose calculée particule par particule</span><span data-l="en">Dose computed particle by particle</span></a></td><td><span data-l="fr" lang="fr">Physique médicale et intelligence artificielle</span><span data-l="en">Medical physics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#medicament"><span data-l="fr" lang="fr">Les modèles de médicament</span><span data-l="en">Drug models</span></a></td><td><span data-l="fr" lang="fr">Pharmacologie et intelligence artificielle</span><span data-l="en">Pharmacology and artificial intelligence</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="irm" aria-labelledby="irm-t">
-        <h2 id="irm-t">La simulation d'IRM</h2>
-        <p class="disc">Physique et intelligence artificielle</p>
+        <h2 id="irm-t"><span data-l="fr" lang="fr">La simulation d'IRM</span><span data-l="en">MRI simulation</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Physique et intelligence artificielle</span><span data-l="en">Physics and artificial intelligence</span></p>
         <p>Une séquence d'IRM est un programme&nbsp;: des gradients, des impulsions radiofréquence, des durées réglées à la microseconde. Pulseq permet de l'écrire une fois et de la faire tourner sur les machines de plusieurs constructeurs. KomaMRI la simule en résolvant les équations de Bloch sur carte graphique, à moins de 0,1&nbsp;% d'écart moyen du simulateur de référence JEMRIS. Ensemble, ils forment une boucle d'essai qui ne demande plus d'accès à une machine.</p>
 
         <h3>Prédire qu'une séquence écrite par un non-physicien sera refusée par la machine, et dire quel bloc la fait refuser</h3>
@@ -421,8 +425,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="coeur" aria-labelledby="coeur-t">
-        <h2 id="coeur-t">Le cœur simulé</h2>
-        <p class="disc">Biophysique et intelligence artificielle</p>
+        <h2 id="coeur-t"><span data-l="fr" lang="fr">Le cœur simulé</span><span data-l="en">The simulated heart</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Biophysique et intelligence artificielle</span><span data-l="en">Biophysics and artificial intelligence</span></p>
         <p>openCARP simule l'activité électrique du cœur, du canal ionique jusqu'à l'organe entier. Il est libre, documenté, utilisé par des équipes de recherche, et piloté par une bibliothèque Python. Le faire tourner n'est plus le problème. Le faire décrire le cœur d'un patient précis, si.</p>
 
         <h3>Personnaliser un modèle électrique du cœur à partir des seuls examens qu'un hôpital pratique déjà</h3>
@@ -468,8 +472,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="tissus" aria-labelledby="tissus-t">
-        <h2 id="tissus-t">Les tissus mous et le geste</h2>
-        <p class="disc">Mécanique et intelligence artificielle</p>
+        <h2 id="tissus-t"><span data-l="fr" lang="fr">Les tissus mous et le geste</span><span data-l="en">Soft tissue and the surgical gesture</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Mécanique et intelligence artificielle</span><span data-l="en">Mechanics and artificial intelligence</span></p>
         <p>SOFA, né dans les laboratoires de l'Inria, simule des corps déformables en temps réel. Il fait tourner des simulateurs de chirurgie et des gestes assistés par robot. Sa particularité est de faire coexister plusieurs modèles d'un même organe, un pour le calcul mécanique, un pour l'affichage, un pour le contact, et de propager les forces de l'un à l'autre.</p>
 
         <h3>Recaler en temps réel un organe qui s'est déformé depuis l'image prise avant l'opération</h3>
@@ -510,8 +514,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="mouvement" aria-labelledby="mouvement-t">
-        <h2 id="mouvement-t">Le mouvement sans laboratoire</h2>
-        <p class="disc">Biomécanique et intelligence artificielle</p>
+        <h2 id="mouvement-t"><span data-l="fr" lang="fr">Le mouvement sans laboratoire</span><span data-l="en">Movement analysis without a laboratory</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Biomécanique et intelligence artificielle</span><span data-l="en">Biomechanics and artificial intelligence</span></p>
         <p>Analyser une marche demandait une salle, des caméras, des marqueurs collés sur la peau et des plateformes de force. OpenCap calcule la cinématique et la dynamique du mouvement à partir de deux vidéos de téléphone, en passant par un modèle musculo-squelettique. Ses auteurs rapportent, sur une étude de terrain de cent personnes, qu'un clinicien allait vingt-cinq fois plus vite que par la voie du laboratoire, pour moins de un pour cent du coût.</p>
 
         <h3>Savoir pour quels patients une mesure faite au téléphone peut remplacer le laboratoire, et pour lesquels elle ne le peut pas</h3>
@@ -552,8 +556,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="dose" aria-labelledby="dose-t">
-        <h2 id="dose-t">La dose calculée particule par particule</h2>
-        <p class="disc">Physique médicale et intelligence artificielle</p>
+        <h2 id="dose-t"><span data-l="fr" lang="fr">La dose calculée particule par particule</span><span data-l="en">Dose computed particle by particle</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Physique médicale et intelligence artificielle</span><span data-l="en">Medical physics and artificial intelligence</span></p>
         <p>GATE transporte les particules une par une à travers l'anatomie d'un patient, en s'appuyant sur la physique de Geant4. C'est la référence en justesse pour l'imagerie nucléaire et pour la radiothérapie, et c'est lent&nbsp;: des heures de calcul pour un plan. Sa version 10 a remplacé le langage de commande par une interface Python et revu le calcul parallèle.</p>
 
         <h3>Rendre un calcul de dose de référence assez rapide pour servir pendant la séance, sans perdre ce qui en fait une référence</h3>
@@ -596,8 +600,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="medicament" aria-labelledby="medicament-t">
-        <h2 id="medicament-t">Les modèles de médicament</h2>
-        <p class="disc">Pharmacologie et intelligence artificielle</p>
+        <h2 id="medicament-t"><span data-l="fr" lang="fr">Les modèles de médicament</span><span data-l="en">Drug models</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Pharmacologie et intelligence artificielle</span><span data-l="en">Pharmacology and artificial intelligence</span></p>
         <p>PK-Sim et MoBi décrivent ce que devient un médicament dans un corps entier, organe par organe, débit sanguin par débit sanguin. Ils étaient commerciaux&nbsp;; ils sont libres depuis 2017, sous licence GPL. Les agences du médicament acceptent ces modèles dans les dossiers. Presque personne en dehors de la pharmacologie n'en a entendu parler.</p>
 
         <h3>Donner un intervalle de dose, et non une dose, pour un patient que le modèle n'a jamais vu</h3>
@@ -650,20 +654,20 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#signaux">L'IA pour les signaux physiologiques</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#langage">Le traitement automatique du langage médical</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#images">L'analyse d'images médicales</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#federe">Apprendre sans partager les données</a></td><td>Intelligence artificielle et cybersécurité</td><td class="n">3</td></tr>
-          <tr><td><a href="#equite">Une IA juste et explicable</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#cyber">La cybersécurité des hôpitaux et des dispositifs médicaux</a></td><td>Cybersécurité</td><td class="n">4</td></tr>
+          <tr><td><a href="#signaux"><span data-l="fr" lang="fr">L'IA pour les signaux physiologiques</span><span data-l="en">AI for physiological signals</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#langage"><span data-l="fr" lang="fr">Le traitement automatique du langage médical</span><span data-l="en">Medical language processing</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#images"><span data-l="fr" lang="fr">L'analyse d'images médicales</span><span data-l="en">Medical image analysis</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#federe"><span data-l="fr" lang="fr">Apprendre sans partager les données</span><span data-l="en">Learning without sharing the data</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle et cybersécurité</span><span data-l="en">Artificial intelligence and cybersecurity</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#equite"><span data-l="fr" lang="fr">Une IA juste et explicable</span><span data-l="en">Fair and explainable AI</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#cyber"><span data-l="fr" lang="fr">La cybersécurité des hôpitaux et des dispositifs médicaux</span><span data-l="en">Cybersecurity of hospitals and medical devices</span></a></td><td><span data-l="fr" lang="fr">Cybersécurité</span><span data-l="en">Cybersecurity</span></td><td class="n">4</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="signaux" aria-labelledby="signaux-t">
-        <h2 id="signaux-t">L'IA pour les signaux physiologiques</h2>
-        <p class="disc">Intelligence artificielle</p>
+        <h2 id="signaux-t"><span data-l="fr" lang="fr">L'IA pour les signaux physiologiques</span><span data-l="en">AI for physiological signals</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
         <p>Les capteurs portés sur le corps enregistrent l'activité du cœur (ECG), des muscles (EMG) ou du cerveau (EEG). Sur ces trois pistes, le point dur n'est pas la classification&nbsp;: c'est de tenir une garantie quand on change de personne, quand le signal se dégrade, et quand le calcul doit tenir dans quelques centaines de kilo-octets.</p>
 
         <h3>Décoder les gestes de la main par EMG chez une personne jamais vue, avec un corpus de taille universitaire</h3>
@@ -719,8 +723,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="langage" aria-labelledby="langage-t">
-        <h2 id="langage-t">Le traitement automatique du langage médical</h2>
-        <p class="disc">Intelligence artificielle</p>
+        <h2 id="langage-t"><span data-l="fr" lang="fr">Le traitement automatique du langage médical</span><span data-l="en">Medical language processing</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
         <p>Une grande partie de l'information médicale est écrite en texte libre&nbsp;: comptes rendus, courriers, notes des soignants. Les modèles de langage savent la retrouver et la résumer. Le problème n'est plus qu'ils échouent, c'est qu'ils réussissent de façon inégale, et qu'on ne sait pas dire à l'avance sur quelle phrase ils vont se tromper.</p>
 
         <h3>Extraire une prescription entière, et pas des morceaux de prescription</h3>
@@ -770,8 +774,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="images" aria-labelledby="images-t">
-        <h2 id="images-t">L'analyse d'images médicales</h2>
-        <p class="disc">Intelligence artificielle</p>
+        <h2 id="images-t"><span data-l="fr" lang="fr">L'analyse d'images médicales</span><span data-l="en">Medical image analysis</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
         <p>Scanner, IRM, radiographie, photos de la peau&nbsp;: lire ces images automatiquement est l'un des domaines les plus travaillés de l'intelligence artificielle en santé. Les méthodes de référence existent et sont publiques. Ce qui manque, c'est de savoir à l'avance si elles vont tenir ailleurs que là où elles ont été construites.</p>
 
         <h3>Prédire la chute de performance avant d'installer un outil dans un hôpital</h3>
@@ -821,8 +825,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="federe" aria-labelledby="federe-t">
-        <h2 id="federe-t">Apprendre sans partager les données</h2>
-        <p class="disc">Intelligence artificielle et cybersécurité</p>
+        <h2 id="federe-t"><span data-l="fr" lang="fr">Apprendre sans partager les données</span><span data-l="en">Learning without sharing the data</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle et cybersécurité</span><span data-l="en">Artificial intelligence and cybersecurity</span></p>
         <p>Les données de santé ne sortent pas de l'hôpital. L'apprentissage fédéré contourne l'obstacle en faisant circuler le modèle au lieu des données. La méthode existe depuis McMahan et ses collègues, elle a été appliquée à la médecine par Sheller et ses collègues, et le problème n'est plus de la faire marcher. Il est de savoir qui y gagne et ce qu'elle laisse échapper.</p>
 
         <h3>Dire à un hôpital, avant qu'il s'engage, s'il a intérêt à rejoindre la fédération</h3>
@@ -870,8 +874,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="equite" aria-labelledby="equite-t">
-        <h2 id="equite-t">Une IA juste et explicable</h2>
-        <p class="disc">Intelligence artificielle</p>
+        <h2 id="equite-t"><span data-l="fr" lang="fr">Une IA juste et explicable</span><span data-l="en">Fair and explainable AI</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
         <p>Obermeyer et ses collègues ont disséqué un algorithme commercial qui oriente l'accès aux programmes de suivi renforcé aux États-Unis. À score égal, les patients noirs étaient nettement plus malades que les patients blancs. Corriger cet écart ferait passer leur part parmi les patients orientés vers ces programmes de 17,7 à 46,5&nbsp;%. Et le détail qui compte le plus est ailleurs&nbsp;: le modèle ne se trompait pas. Il prédisait correctement ce qu'on lui demandait de prédire, la dépense de santé à venir. C'est le choix de cette variable qui était faux, parce qu'on dépense moins pour des patients qui ont moins accès aux soins.</p>
 
         <h3>Auditer la variable qu'un modèle prédit, et pas seulement ses performances</h3>
@@ -915,8 +919,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="cyber" aria-labelledby="cyber-t">
-        <h2 id="cyber-t">La cybersécurité des hôpitaux et des dispositifs médicaux</h2>
-        <p class="disc">Cybersécurité</p>
+        <h2 id="cyber-t"><span data-l="fr" lang="fr">La cybersécurité des hôpitaux et des dispositifs médicaux</span><span data-l="en">Cybersecurity of hospitals and medical devices</span></h2>
+        <p class="disc"><span data-l="fr" lang="fr">Cybersécurité</span><span data-l="en">Cybersecurity</span></p>
         <p>Un hôpital n'est pas une entreprise comme une autre du point de vue de la sécurité, parce que la mesure de protection y rencontre une contrainte que les autres n'ont pas&nbsp;: elle ne doit jamais empêcher un soin. Ghafur et ses collègues ont étudié après coup ce que l'attaque WannaCry a coûté au système de santé anglais en 2017. Les quatre pistes qui suivent portent toutes sur ce conflit entre protéger et soigner.</p>
 
         <h3>Évaluer un détecteur d'intrusion avec le coût d'une fausse alerte pour le patient</h3>
@@ -983,25 +987,25 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#peu-donnees">Apprendre avec peu de données annotées</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
-          <tr><td><a href="#graphes">L'apprentissage sur les graphes</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#series">Les séries temporelles et la prévision</a></td><td>Intelligence artificielle et statistique</td><td class="n">3</td></tr>
-          <tr><td><a href="#parole">La parole et le son</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#vision">La vision par ordinateur</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#causalite">La causalité</a></td><td>Statistique et intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#generative">Les modèles génératifs et leur contrôle</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
-          <tr><td><a href="#decision">Apprendre à décider</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
-          <tr><td><a href="#optimisation">L'optimisation et la recherche opérationnelle</a></td><td>Recherche opérationnelle</td><td class="n">3</td></tr>
-          <tr><td><a href="#embarque">L'IA embarquée et frugale</a></td><td>Méthodes d'apprentissage</td><td class="n">3</td></tr>
-          <tr><td><a href="#securite-ia">La sécurité des systèmes d'IA</a></td><td>Cybersécurité</td><td class="n">3</td></tr>
+          <tr><td><a href="#peu-donnees"><span data-l="fr" lang="fr">Apprendre avec peu de données annotées</span><span data-l="en">Learning from few labelled examples</span></a></td><td><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#graphes"><span data-l="fr" lang="fr">L'apprentissage sur les graphes</span><span data-l="en">Learning on graphs</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#series"><span data-l="fr" lang="fr">Les séries temporelles et la prévision</span><span data-l="en">Time series and forecasting</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle et statistique</span><span data-l="en">Artificial intelligence and statistics</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#parole"><span data-l="fr" lang="fr">La parole et le son</span><span data-l="en">Speech and sound</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#vision"><span data-l="fr" lang="fr">La vision par ordinateur</span><span data-l="en">Computer vision</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#causalite"><span data-l="fr" lang="fr">La causalité</span><span data-l="en">Causality</span></a></td><td><span data-l="fr" lang="fr">Statistique et intelligence artificielle</span><span data-l="en">Statistics and artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#generative"><span data-l="fr" lang="fr">Les modèles génératifs et leur contrôle</span><span data-l="en">Generative models and their control</span></a></td><td><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#decision"><span data-l="fr" lang="fr">Apprendre à décider</span><span data-l="en">Learning to decide</span></a></td><td><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#optimisation"><span data-l="fr" lang="fr">L'optimisation et la recherche opérationnelle</span><span data-l="en">Optimisation and operations research</span></a></td><td><span data-l="fr" lang="fr">Recherche opérationnelle</span><span data-l="en">Operations research</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#embarque"><span data-l="fr" lang="fr">L'IA embarquée et frugale</span><span data-l="en">Embedded and frugal AI</span></a></td><td><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#securite-ia"><span data-l="fr" lang="fr">La sécurité des systèmes d'IA</span><span data-l="en">The security of AI systems</span></a></td><td><span data-l="fr" lang="fr">Cybersécurité</span><span data-l="en">Cybersecurity</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="peu-donnees" aria-labelledby="peu-donnees-t">
-    <h2 id="peu-donnees-t">Apprendre avec peu de données annotées</h2>
-    <p class="disc">Méthodes d'apprentissage</p>
+    <h2 id="peu-donnees-t"><span data-l="fr" lang="fr">Apprendre avec peu de données annotées</span><span data-l="en">Learning from few labelled examples</span></h2>
+    <p class="disc"><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></p>
     <p>Annoter coûte cher dès qu'il faut un expert, et c'est souvent la seule dépense qui compte vraiment dans un projet. Trois familles de méthodes promettent de s'en passer. Elles fonctionnent toutes les trois, et aucune ne dit quand elle s'applique.</p>
 
     <h3>Dire à une équipe s'il vaut mieux pré-entraîner ou annoter</h3>
@@ -1044,8 +1048,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="graphes" aria-labelledby="graphes-t">
-  <h2 id="graphes-t">L'apprentissage sur les graphes</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="graphes-t"><span data-l="fr" lang="fr">L'apprentissage sur les graphes</span><span data-l="en">Learning on graphs</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Beaucoup de données ne sont pas des tableaux mais des réseaux&nbsp;: un parcours de soin, des interactions entre médicaments, une infrastructure. Kipf et Welling, puis Veličković et ses collègues, ont donné les deux architectures qui servent encore de référence. Les difficultés qui restent ne viennent pas des modèles, elles viennent de ce que les graphes réels ne ressemblent pas aux graphes de référence.</p>
 
   <h3>Séparer un effet indésirable réel de l'habitude de le déclarer</h3>
@@ -1094,8 +1098,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="series" aria-labelledby="series-t">
-  <h2 id="series-t">Les séries temporelles et la prévision</h2>
-  <p class="disc">Intelligence artificielle et statistique</p>
+  <h2 id="series-t"><span data-l="fr" lang="fr">Les séries temporelles et la prévision</span><span data-l="en">Time series and forecasting</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle et statistique</span><span data-l="en">Artificial intelligence and statistics</span></p>
   <p>Prévoir une consommation, une affluence aux urgences, une panne. La compétition M4 de Makridakis et ses collègues a confronté 61 méthodes sur 100&nbsp;000 séries, et son enseignement principal a surpris&nbsp;: les méthodes purement statistiques et les combinaisons ont tenu tête aux réseaux de neurones. C'est un domaine où l'on mesure beaucoup, et où ce qu'on mesure n'est pas toujours ce qui compte.</p>
 
   <h3>Classer les méthodes avec le coût réel de l'erreur, qui n'est jamais symétrique</h3>
@@ -1144,8 +1148,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="parole" aria-labelledby="parole-t">
-  <h2 id="parole-t">La parole et le son</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="parole-t"><span data-l="fr" lang="fr">La parole et le son</span><span data-l="en">Speech and sound</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Baevski et ses collègues ont montré avec wav2vec&nbsp;2.0 qu'on pouvait apprendre sur du son brut puis affiner avec dix minutes de transcription seulement. Radford et ses collègues ont pris l'autre chemin, celui de la supervision faible à très grande échelle. Transcrire est donc devenu facile. Ce qui ne l'est pas, c'est de savoir ce que la transcription vaut dans la pièce où on s'en sert.</p>
 
   <h3>Vérifier si l'écart entre accents mesuré sur de la lecture prédit l'écart en parole spontanée</h3>
@@ -1193,8 +1197,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="vision" aria-labelledby="vision-t">
-  <h2 id="vision-t">La vision par ordinateur</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="vision-t"><span data-l="fr" lang="fr">La vision par ordinateur</span><span data-l="en">Computer vision</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Reconnaître, détecter, suivre. Les architectures ne manquent pas, des réseaux résiduels de He et ses collègues aux transformeurs d'images de Dosovitskiy et ses collègues. Les trois difficultés qui restent ne viennent pas d'elles&nbsp;: elles viennent de ce que contient le jeu de données et de la façon dont les images ont été prises.</p>
 
   <h3>Trouver les raccourcis auxquels personne n'a pensé</h3>
@@ -1243,8 +1247,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="causalite" aria-labelledby="causalite-t">
-  <h2 id="causalite-t">La causalité</h2>
-  <p class="disc">Statistique et intelligence artificielle</p>
+  <h2 id="causalite-t"><span data-l="fr" lang="fr">La causalité</span><span data-l="en">Causality</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Statistique et intelligence artificielle</span><span data-l="en">Statistics and artificial intelligence</span></p>
   <p>Savoir si une chose en cause une autre, ou si elles vont seulement ensemble. Hernán et Robins ont donné au domaine son cadre, Peters et ses collègues une méthode fondée sur l'invariance entre environnements, Schölkopf et ses collègues le pont vers l'apprentissage. Les outils existent. Ce qui manque, c'est tout ce qui se passe entre l'outil et la personne qui doit décider.</p>
 
   <h3>Mettre à l'épreuve les hypothèses d'une étude plutôt que de les croire sur parole</h3>
@@ -1292,8 +1296,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="generative" aria-labelledby="generative-t">
-  <h2 id="generative-t">Les modèles génératifs et leur contrôle</h2>
-  <p class="disc">Méthodes d'apprentissage</p>
+  <h2 id="generative-t"><span data-l="fr" lang="fr">Les modèles génératifs et leur contrôle</span><span data-l="en">Generative models and their control</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></p>
   <p>Produire du texte, des images, des données. Depuis Vaswani et ses collègues pour le texte et Ho puis Rombach et leurs collègues pour l'image, la production n'est plus le problème. Ji et ses collègues ont recensé l'hallucination, Lewis et ses collègues ont proposé d'ancrer la génération dans des documents, Kirchenbauer et ses collègues de marquer le texte produit. Les trois réponses sont partielles, et pour une raison commune&nbsp;: ce qu'elles mesurent n'est pas ce qui blesse.</p>
 
   <h3>Détecter la phrase exacte, correctement sourcée, qui déforme la certitude de la source</h3>
@@ -1339,8 +1343,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="decision" aria-labelledby="decision-t">
-  <h2 id="decision-t">Apprendre à décider</h2>
-  <p class="disc">Méthodes d'apprentissage</p>
+  <h2 id="decision-t"><span data-l="fr" lang="fr">Apprendre à décider</span><span data-l="en">Learning to decide</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></p>
   <p>Mnih et ses collègues puis Silver et ses collègues ont montré ce que l'apprentissage par renforcement sait faire quand on peut essayer des millions de fois. En santé on ne peut pas essayer&nbsp;: il faut apprendre sur des décisions déjà prises, comme Komorowski et ses collègues l'ont tenté pour le sepsis en réanimation. Tout le domaine se joue là, et les trois difficultés qui suivent n'ont rien d'algorithmique.</p>
 
   <h3>Reprendre les résultats publiés avec des intervalles honnêtes</h3>
@@ -1383,8 +1387,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="optimisation" aria-labelledby="optimisation-t">
-  <h2 id="optimisation-t">L'optimisation et la recherche opérationnelle</h2>
-  <p class="disc">Recherche opérationnelle</p>
+  <h2 id="optimisation-t"><span data-l="fr" lang="fr">L'optimisation et la recherche opérationnelle</span><span data-l="en">Optimisation and operations research</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Recherche opérationnelle</span><span data-l="en">Operations research</span></p>
   <p>Planifier, affecter, tourner au plus juste. Les solveurs exacts résolvent aujourd'hui des problèmes qu'on n'approchait pas il y a vingt ans, et Bengio et ses collègues ont fait le tour de ce que l'apprentissage peut leur apporter, dans la lignée des réseaux pointeurs de Vinyals et ses collègues. Pourtant un service hospitalier sur deux fait encore son planning à la main. La raison n'est pas que le calcul est trop lent.</p>
 
   <h3>Faire écrire le modèle par la personne qui connaît les contraintes</h3>
@@ -1431,8 +1435,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="embarque" aria-labelledby="embarque-t">
-  <h2 id="embarque-t">L'IA embarquée et frugale</h2>
-  <p class="disc">Méthodes d'apprentissage</p>
+  <h2 id="embarque-t"><span data-l="fr" lang="fr">L'IA embarquée et frugale</span><span data-l="en">Embedded and frugal AI</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Méthodes d'apprentissage</span><span data-l="en">Machine learning methods</span></p>
   <p>Faire tourner un modèle sur une carte, un capteur, un appareil porté. Han et ses collègues ont posé l'élagage et la quantification, Jacob et ses collègues la quantification entière pour l'inférence, Strubell et ses collègues puis Lacoste et ses collègues ont ouvert la question du coût énergétique. Trois chiffres circulent partout dans ce domaine, et aucun des trois ne dit ce qu'on croit.</p>
 
   <h3>Prédire la latence réelle sur une carte, puisque les opérations par seconde ne la prédisent pas</h3>
@@ -1476,8 +1480,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="securite-ia" aria-labelledby="securite-ia-t">
-  <h2 id="securite-ia-t">La sécurité des systèmes d'IA</h2>
-  <p class="disc">Cybersécurité</p>
+  <h2 id="securite-ia-t"><span data-l="fr" lang="fr">La sécurité des systèmes d'IA</span><span data-l="en">The security of AI systems</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Cybersécurité</span><span data-l="en">Cybersecurity</span></p>
   <p>Szegedy et ses collègues ont découvert qu'une image presque inchangée pouvait tromper un réseau, Goodfellow puis Madry et leurs collègues ont bâti là-dessus attaques et défenses. Carlini et ses collègues ont montré qu'un modèle de langage restitue des passages entiers de son corpus. Sommer et Paxson, puis Arp et ses collègues, ont dit pourquoi les détecteurs d'intrusion déçoivent en service. Trois constats solides, et trois questions restées sans réponse chiffrée.</p>
 
   <h3>Mettre en balance les diagnostics manqués et les attaques évitées</h3>
@@ -1530,18 +1534,18 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#morphogenese">La croissance et l'auto-organisation</a></td><td>Vie artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#evolution">Les algorithmes inspirés de l'évolution</a></td><td>Optimisation</td><td class="n">3</td></tr>
-          <tr><td><a href="#formes">Les matériaux et la recherche de formes</a></td><td>Génie des matériaux</td><td class="n">3</td></tr>
-          <tr><td><a href="#biodiversite">L'écoute du vivant et la biodiversité</a></td><td>Écologie et traitement du signal</td><td class="n">3</td></tr>
+          <tr><td><a href="#morphogenese"><span data-l="fr" lang="fr">La croissance et l'auto-organisation</span><span data-l="en">Growth and self-organisation</span></a></td><td><span data-l="fr" lang="fr">Vie artificielle</span><span data-l="en">Artificial life</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#evolution"><span data-l="fr" lang="fr">Les algorithmes inspirés de l'évolution</span><span data-l="en">Evolution-inspired algorithms</span></a></td><td><span data-l="fr" lang="fr">Optimisation</span><span data-l="en">Optimisation</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#formes"><span data-l="fr" lang="fr">Les matériaux et la recherche de formes</span><span data-l="en">Materials and the search for shapes</span></a></td><td><span data-l="fr" lang="fr">Génie des matériaux</span><span data-l="en">Materials engineering</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#biodiversite"><span data-l="fr" lang="fr">L'écoute du vivant et la biodiversité</span><span data-l="en">Listening to the living world</span></a></td><td><span data-l="fr" lang="fr">Écologie et traitement du signal</span><span data-l="en">Ecology and signal processing</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="morphogenese" aria-labelledby="morphogenese-t">
-  <h2 id="morphogenese-t">La croissance et l'auto-organisation</h2>
-  <p class="disc">Vie artificielle</p>
+  <h2 id="morphogenese-t"><span data-l="fr" lang="fr">La croissance et l'auto-organisation</span><span data-l="en">Growth and self-organisation</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Vie artificielle</span><span data-l="en">Artificial life</span></p>
   <p>Une plante, un coquillage, une peau de zèbre prennent leur forme sans chef d'orchestre. Turing a proposé dès 1952 que deux substances qui réagissent et diffusent suffisent à faire apparaître un motif. Prusinkiewicz et Lindenmayer ont donné aux plantes leur grammaire, Mordvintsev et ses collègues ont montré des automates cellulaires appris qui font pousser une image et la réparent. Les trois savent produire la bonne figure. Aucun ne dit encore quelque chose de vérifiable sur le vivant.</p>
 
   <h3>Rendre un modèle de croissance réfutable par un biologiste</h3>
@@ -1584,8 +1588,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="evolution" aria-labelledby="evolution-t">
-  <h2 id="evolution-t">Les algorithmes inspirés de l'évolution</h2>
-  <p class="disc">Optimisation</p>
+  <h2 id="evolution-t"><span data-l="fr" lang="fr">Les algorithmes inspirés de l'évolution</span><span data-l="en">Evolution-inspired algorithms</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Optimisation</span><span data-l="en">Optimisation</span></p>
   <p>Faire varier, sélectionner, recommencer. Ces méthodes n'ont besoin ni de dérivée ni d'hypothèse sur la forme du problème. Hansen a donné avec CMA-ES la stratégie d'évolution la plus employée, Stanley et Miikkulainen ont montré avec NEAT qu'on pouvait faire évoluer la structure d'un réseau et pas seulement ses poids. Leur avantage réel est ailleurs que là où on les mesure&nbsp;: ce sont les seules méthodes qui n'ont besoin que de comparaisons, donc les seules dans lesquelles un humain peut tenir la place de la fonction objectif.</p>
 
   <h3>Traiter l'attention de la personne comme la ressource rare</h3>
@@ -1627,8 +1631,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="formes" aria-labelledby="formes-t">
-  <h2 id="formes-t">Les matériaux et la recherche de formes</h2>
-  <p class="disc">Génie des matériaux</p>
+  <h2 id="formes-t"><span data-l="fr" lang="fr">Les matériaux et la recherche de formes</span><span data-l="en">Materials and the search for shapes</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Génie des matériaux</span><span data-l="en">Materials engineering</span></p>
   <p>Concevoir une pièce ou un matériau, c'est chercher dans un espace immense. Sigmund et Maute ont fait le point sur l'optimisation topologique, qui laisse le calcul décider où mettre la matière et produit des formes qui ressemblent à de l'os. Merchant et ses collègues ont annoncé des centaines de milliers de structures cristallines nouvelles trouvées par apprentissage. Dans les deux cas, l'écart entre ce que le calcul annonce et ce qui existe à la fin reste la vraie question.</p>
 
   <h3>Protéger une pièce optimisée des charges que personne n'a déclarées</h3>
@@ -1670,8 +1674,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="biodiversite" aria-labelledby="biodiversite-t">
-  <h2 id="biodiversite-t">L'écoute du vivant et la biodiversité</h2>
-  <p class="disc">Écologie et traitement du signal</p>
+  <h2 id="biodiversite-t"><span data-l="fr" lang="fr">L'écoute du vivant et la biodiversité</span><span data-l="en">Listening to the living world</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Écologie et traitement du signal</span><span data-l="en">Ecology and signal processing</span></p>
   <p>Un micro posé en forêt, un piège photographique, un satellite. Kahl et ses collègues ont mis avec BirdNET la reconnaissance de près d'un millier d'espèces d'oiseaux entre toutes les mains, Tuia et ses collègues ont dressé le paysage de ce que l'apprentissage apporte à la conservation. Reconnaître une espèce est devenu facile. Compter une population ne l'est pas, et ce n'est pas la même question.</p>
 
   <h3>Passer des détections à une population, puisque c'est la population qui est demandée</h3>
@@ -1726,17 +1730,17 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#sport">Le mouvement et la performance sportive</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#protheses">Prothèses, robotique et interfaces cerveau-machine</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
-          <tr><td><a href="#sciences">L'IA pour les sciences et l'environnement</a></td><td>Intelligence artificielle</td><td class="n">3</td></tr>
+          <tr><td><a href="#sport"><span data-l="fr" lang="fr">Le mouvement et la performance sportive</span><span data-l="en">Movement and athletic performance</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#protheses"><span data-l="fr" lang="fr">Prothèses, robotique et interfaces cerveau-machine</span><span data-l="en">Prosthetics, robotics and brain-computer interfaces</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#sciences"><span data-l="fr" lang="fr">L'IA pour les sciences et l'environnement</span><span data-l="en">AI for science and the environment</span></a></td><td><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="sport" aria-labelledby="sport-t">
-  <h2 id="sport-t">Le mouvement et la performance sportive</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="sport-t"><span data-l="fr" lang="fr">Le mouvement et la performance sportive</span><span data-l="en">Movement and athletic performance</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Cao et ses collègues avec OpenPose, Mathis et ses collègues avec DeepLabCut ont rendu l'estimation de posture accessible sans marqueur et sans laboratoire. Seshadri et ses collègues ont fait le point sur les capteurs portés et la charge d'entraînement. Un téléphone suffit désormais à produire une mesure. Rien ne dit encore ce que cette mesure vaut, ni ce qu'on a le droit d'en conclure.</p>
 
   <h3>Dire à un kinésithérapeute à combien de degrés près son téléphone mesure</h3>
@@ -1779,8 +1783,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="protheses" aria-labelledby="protheses-t">
-  <h2 id="protheses-t">Prothèses, robotique et interfaces cerveau-machine</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="protheses-t"><span data-l="fr" lang="fr">Prothèses, robotique et interfaces cerveau-machine</span><span data-l="en">Prosthetics, robotics and brain-computer interfaces</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Farina et ses collègues ont posé ce qu'on peut extraire du signal musculaire de surface pour commander une prothèse de membre supérieur, Hochberg et ses collègues ont montré une personne tétraplégique saisir un objet avec un bras robotisé commandé par le cerveau, Willett et ses collègues ont atteint une vitesse d'écriture inédite par décodage de l'intention d'écrire à la main. Les démonstrations sont remarquables, et le taux d'abandon des prothèses myoélectriques reste élevé. C'est cet écart-là qui mérite une thèse.</p>
 
   <h3>Prendre comme critère le nombre d'interruptions par jour, pas la précision du décodeur</h3>
@@ -1823,8 +1827,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="sciences" aria-labelledby="sciences-t">
-  <h2 id="sciences-t">L'IA pour les sciences et l'environnement</h2>
-  <p class="disc">Intelligence artificielle</p>
+  <h2 id="sciences-t"><span data-l="fr" lang="fr">L'IA pour les sciences et l'environnement</span><span data-l="en">AI for science and the environment</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Intelligence artificielle</span><span data-l="en">Artificial intelligence</span></p>
   <p>Jumper et ses collègues ont changé la biologie structurale avec AlphaFold, Stokes et ses collègues ont trouvé un antibiotique par criblage appris, Reichstein et ses collègues ont posé la question de ce que l'apprentissage apporte à la compréhension du système Terre, Rolnick et ses collègues ont recensé les usages possibles contre le changement climatique. Trois questions reviennent dans tous ces travaux, et aucune n'est tranchée.</p>
 
   <h3>Imposer la conservation par construction, et regarder ce que donne une longue intégration</h3>
@@ -1875,22 +1879,22 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#energie">L'énergie et les réseaux</a></td><td>Génie électrique</td><td class="n">3</td></tr>
-          <tr><td><a href="#datacenter">Le refroidissement des centres de données</a></td><td>Énergie et thermique</td><td class="n">3</td></tr>
-          <tr><td><a href="#ville">La ville et la mobilité</a></td><td>Transports</td><td class="n">3</td></tr>
-          <tr><td><a href="#agriculture">L'agriculture et l'alimentation</a></td><td>Agronomie</td><td class="n">3</td></tr>
-          <tr><td><a href="#industrie">L'industrie et la maintenance</a></td><td>Génie mécanique</td><td class="n">3</td></tr>
-          <tr><td><a href="#logistique">La logistique et les stocks</a></td><td>Recherche opérationnelle</td><td class="n">3</td></tr>
-          <tr><td><a href="#espace">L'espace et la physique</a></td><td>Astronomie et physique</td><td class="n">3</td></tr>
-          <tr><td><a href="#protection">La protection des personnes au quotidien</a></td><td>Capteurs et assistance</td><td class="n">3</td></tr>
+          <tr><td><a href="#energie"><span data-l="fr" lang="fr">L'énergie et les réseaux</span><span data-l="en">Energy and the grid</span></a></td><td><span data-l="fr" lang="fr">Génie électrique</span><span data-l="en">Electrical engineering</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#datacenter"><span data-l="fr" lang="fr">Le refroidissement des centres de données</span><span data-l="en">Cooling data centres</span></a></td><td><span data-l="fr" lang="fr">Énergie et thermique</span><span data-l="en">Energy and thermal engineering</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#ville"><span data-l="fr" lang="fr">La ville et la mobilité</span><span data-l="en">Cities and mobility</span></a></td><td><span data-l="fr" lang="fr">Transports</span><span data-l="en">Transport</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#agriculture"><span data-l="fr" lang="fr">L'agriculture et l'alimentation</span><span data-l="en">Agriculture and food</span></a></td><td><span data-l="fr" lang="fr">Agronomie</span><span data-l="en">Agronomy</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#industrie"><span data-l="fr" lang="fr">L'industrie et la maintenance</span><span data-l="en">Industry and maintenance</span></a></td><td><span data-l="fr" lang="fr">Génie mécanique</span><span data-l="en">Mechanical engineering</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#logistique"><span data-l="fr" lang="fr">La logistique et les stocks</span><span data-l="en">Logistics and inventory</span></a></td><td><span data-l="fr" lang="fr">Recherche opérationnelle</span><span data-l="en">Operations research</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#espace"><span data-l="fr" lang="fr">L'espace et la physique</span><span data-l="en">Space and physics</span></a></td><td><span data-l="fr" lang="fr">Astronomie et physique</span><span data-l="en">Astronomy and physics</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#protection"><span data-l="fr" lang="fr">La protection des personnes au quotidien</span><span data-l="en">Keeping people safe day to day</span></a></td><td><span data-l="fr" lang="fr">Capteurs et assistance</span><span data-l="en">Sensors and assistive technology</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="energie" aria-labelledby="energie-t">
-  <h2 id="energie-t">L'énergie et les réseaux</h2>
-  <p class="disc">Génie électrique</p>
+  <h2 id="energie-t"><span data-l="fr" lang="fr">L'énergie et les réseaux</span><span data-l="en">Energy and the grid</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Génie électrique</span><span data-l="en">Electrical engineering</span></p>
   <p>Un réseau électrique équilibre production et consommation à chaque instant. Hong et Fan ont fait le point sur la prévision probabiliste de charge, Donti et Kolter sur ce que l'apprentissage apporte aux systèmes énergétiques durables. Les méthodes sont solides. Ce qui les met en défaut, ce sont trois choses qui n'ont rien d'algorithmique&nbsp;: les usages changent, les occupants ont leur mot à dire, et les capteurs sont là où l'histoire les a mis.</p>
 
   <h3>Garder la réponse aux extrêmes quand les usages ont structurellement changé</h3>
@@ -1932,8 +1936,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="datacenter" aria-labelledby="datacenter-t">
-  <h2 id="datacenter-t">Le refroidissement des centres de données</h2>
-  <p class="disc">Énergie et thermique</p>
+  <h2 id="datacenter-t"><span data-l="fr" lang="fr">Le refroidissement des centres de données</span><span data-l="en">Cooling data centres</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Énergie et thermique</span><span data-l="en">Energy and thermal engineering</span></p>
   <p>Un centre de données transforme en chaleur presque toute l'électricité qu'il reçoit, et il faut évacuer cette chaleur pour que les machines tiennent. L'électricité est comptée depuis longtemps, par un indicateur que tout le monde connaît dans le métier. L'eau l'est beaucoup moins, alors qu'elle part dans les deux sens&nbsp;: celle qui s'évapore sur le site, et celle qu'il a fallu prélever ailleurs pour produire l'électricité. En France, où le courant vient surtout de centrales thermiques nucléaires refroidies par des fleuves, cette seconde part n'est pas un détail.</p>
   <p>C'est un sujet où l'on sait fabriquer des solutions mais pas encore décider entre elles. Refroidir en laissant l'eau s'évaporer économise de l'électricité et consomme de l'eau. Refroidir en circuit fermé économise l'eau et consomme de l'électricité, donc de l'eau ailleurs. Personne ne sait dire, pour un site donné et une heure donnée, laquelle des deux coûte le moins au total. C'est exactement le genre d'arbitrage qu'un exploitant devrait pouvoir trancher sans être chercheur, et c'est ce que visent les trois pistes qui suivent.</p>
 
@@ -1977,8 +1981,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="ville" aria-labelledby="ville-t">
-  <h2 id="ville-t">La ville et la mobilité</h2>
-  <p class="disc">Transports</p>
+  <h2 id="ville-t"><span data-l="fr" lang="fr">La ville et la mobilité</span><span data-l="en">Cities and mobility</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Transports</span><span data-l="en">Transport</span></p>
   <p>Feux, bus, vélos en libre-service, trafic&nbsp;: une ville produit des données de déplacement en continu, et Veres et Moussa ont recensé ce que l'apprentissage en fait. Les décisions qu'on en tire touchent tout le monde, y compris ceux qui ne figurent dans aucune de ces données. C'est de là que viennent les trois difficultés qui suivent.</p>
 
   <h3>Fixer l'horizon de prévision d'après le délai d'action, et non l'inverse</h3>
@@ -2019,8 +2023,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="agriculture" aria-labelledby="agriculture-t">
-  <h2 id="agriculture-t">L'agriculture et l'alimentation</h2>
-  <p class="disc">Agronomie</p>
+  <h2 id="agriculture-t"><span data-l="fr" lang="fr">L'agriculture et l'alimentation</span><span data-l="en">Agriculture and food</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Agronomie</span><span data-l="en">Agronomy</span></p>
   <p>Mohanty et ses collègues ont obtenu plus de 99&nbsp;% de reconnaissance de maladies sur des photographies prises en conditions contrôlées, et environ 31&nbsp;% sur des images prises ailleurs. Cet écart est connu de tout le domaine, Kamilaris et Prenafeta-Boldú l'ont rappelé dans leur revue, et il n'a jamais été décomposé. On répète qu'il faut des données de terrain sans savoir ce qui, dans le terrain, fait tomber le chiffre.</p>
 
   <h3>Décomposer l'écart entre le laboratoire et le champ, au lieu de le constater</h3>
@@ -2062,8 +2066,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="industrie" aria-labelledby="industrie-t">
-  <h2 id="industrie-t">L'industrie et la maintenance</h2>
-  <p class="disc">Génie mécanique</p>
+  <h2 id="industrie-t"><span data-l="fr" lang="fr">L'industrie et la maintenance</span><span data-l="en">Industry and maintenance</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Génie mécanique</span><span data-l="en">Mechanical engineering</span></p>
   <p>Une machine qui tombe arrête une ligne entière, et ses vibrations changent souvent avant la panne. Lei et ses collègues ont dressé la feuille de route du diagnostic par apprentissage. Le domaine dispose de jeux de référence bien établis, ce qui est une chance, et c'est aussi d'où viennent ses trois angles morts&nbsp;: ces jeux sont faits de défauts provoqués et de dégradations simulées, pas de pannes qui sont arrivées.</p>
 
   <h3>Mesurer ce que vaut un diagnostic appris sur défauts provoqués face à une panne qui a poussé</h3>
@@ -2109,8 +2113,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="logistique" aria-labelledby="logistique-t">
-  <h2 id="logistique-t">La logistique et les stocks</h2>
-  <p class="disc">Recherche opérationnelle</p>
+  <h2 id="logistique-t"><span data-l="fr" lang="fr">La logistique et les stocks</span><span data-l="en">Logistics and inventory</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Recherche opérationnelle</span><span data-l="en">Operations research</span></p>
   <p>Commander trop immobilise de l'argent, commander trop peu provoque la rupture. Rolf et ses collègues ont recensé ce que l'apprentissage par renforcement apporte aux chaînes d'approvisionnement. La théorie de l'arbitrage est vieille et bien comprise. Ce qui manque est en amont et en aval d'elle&nbsp;: on ne sait pas chiffrer ce que coûte une rupture, on sépare la prévision de la décision, et on simule des défaillances qui n'arrivent jamais comme ça.</p>
 
   <h3>Déduire le coût d'une rupture des décisions déjà prises, puisque personne ne sait le dire</h3>
@@ -2151,8 +2155,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="espace" aria-labelledby="espace-t">
-  <h2 id="espace-t">L'espace et la physique</h2>
-  <p class="disc">Astronomie et physique</p>
+  <h2 id="espace-t"><span data-l="fr" lang="fr">L'espace et la physique</span><span data-l="en">Space and physics</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Astronomie et physique</span><span data-l="en">Astronomy and physics</span></p>
   <p>Un relevé astronomique photographie des milliards d'objets, un accélérateur produit des millions de collisions par seconde. Baldi et ses collègues ont montré tôt ce que l'apprentissage profond apportait à la recherche de particules, Huertas-Company et Lanusse ont fait le point sur son usage dans les relevés de galaxies. Ces domaines ont une exigence rare, celle de propager l'incertitude jusqu'au résultat final. C'est justement là que les choses se gâtent.</p>
 
   <h3>Porter le défaut d'étalonnage d'un classifieur jusqu'au paramètre cosmologique</h3>
@@ -2194,8 +2198,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="protection" aria-labelledby="protection-t">
-  <h2 id="protection-t">La protection des personnes au quotidien</h2>
-  <p class="disc">Capteurs et assistance</p>
+  <h2 id="protection-t"><span data-l="fr" lang="fr">La protection des personnes au quotidien</span><span data-l="en">Keeping people safe day to day</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Capteurs et assistance</span><span data-l="en">Sensors and assistive technology</span></p>
   <p>Détecter une chute chez une personne âgée, repérer un départ de feu, alerter quand quelqu'un ne va pas bien. Wang et ses collègues ont recensé les systèmes de détection de chute. Ces dispositifs se jugent sur ce qu'ils ratent et sur le nombre de fois où ils dérangent pour rien. Les trois difficultés qui suivent viennent toutes du même endroit&nbsp;: ils sont conçus et évalués loin des personnes chez qui ils seront installés.</p>
 
   <h3>Évaluer sur de vraies chutes, pas sur des chutes jouées par des étudiants</h3>
@@ -2243,18 +2247,18 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#processus">Les processus d'une organisation</a></td><td>Génie des procédés d'affaires</td><td class="n">3</td></tr>
-          <tr><td><a href="#documents">Les documents et les formulaires</a></td><td>Traitement du document</td><td class="n">3</td></tr>
-          <tr><td><a href="#fraude">La fraude et le risque</a></td><td>Analyse du risque</td><td class="n">3</td></tr>
-          <tr><td><a href="#education">L'apprentissage humain</a></td><td>Sciences de l'éducation</td><td class="n">3</td></tr>
+          <tr><td><a href="#processus"><span data-l="fr" lang="fr">Les processus d'une organisation</span><span data-l="en">The processes of an organisation</span></a></td><td><span data-l="fr" lang="fr">Génie des procédés d'affaires</span><span data-l="en">Business process engineering</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#documents"><span data-l="fr" lang="fr">Les documents et les formulaires</span><span data-l="en">Documents and forms</span></a></td><td><span data-l="fr" lang="fr">Traitement du document</span><span data-l="en">Document processing</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#fraude"><span data-l="fr" lang="fr">La fraude et le risque</span><span data-l="en">Fraud and risk</span></a></td><td><span data-l="fr" lang="fr">Analyse du risque</span><span data-l="en">Risk analytics</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#education"><span data-l="fr" lang="fr">L'apprentissage humain</span><span data-l="en">Human learning</span></a></td><td><span data-l="fr" lang="fr">Sciences de l'éducation</span><span data-l="en">Education research</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="processus" aria-labelledby="processus-t">
-  <h2 id="processus-t">Les processus d'une organisation</h2>
-  <p class="disc">Génie des procédés d'affaires</p>
+  <h2 id="processus-t"><span data-l="fr" lang="fr">Les processus d'une organisation</span><span data-l="en">The processes of an organisation</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Génie des procédés d'affaires</span><span data-l="en">Business process engineering</span></p>
   <p>Une entreprise, une administration, un hôpital croient savoir comment leurs dossiers circulent. Les journaux de leurs logiciels racontent souvent autre chose, et van der Aalst a fait de leur reconstruction une discipline. Elle décrit très bien. Elle ne dit presque rien de ce qu'il faut changer, et elle ne voit que ce qui a été saisi.</p>
 
   <h3>Borner le travail qui ne laisse aucune trace dans le logiciel</h3>
@@ -2296,8 +2300,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="documents" aria-labelledby="documents-t">
-  <h2 id="documents-t">Les documents et les formulaires</h2>
-  <p class="disc">Traitement du document</p>
+  <h2 id="documents-t"><span data-l="fr" lang="fr">Les documents et les formulaires</span><span data-l="en">Documents and forms</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Traitement du document</span><span data-l="en">Document processing</span></p>
   <p>Factures, bulletins, formulaires scannés, courriers&nbsp;: une grande part du travail de bureau consiste à recopier des informations d'un papier vers un écran. Jaume et ses collègues ont donné avec FUNSD un jeu de formulaires scannés bruités, Xu et ses collègues ont montré avec LayoutLM qu'il fallait apprendre le texte et la mise en page ensemble. Les résultats sont bons sur les jeux de référence. Les trois obstacles qui restent sont ailleurs.</p>
 
   <h3>Mesurer ce que valent ces modèles sur des documents vraiment dégradés</h3>
@@ -2344,8 +2348,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="fraude" aria-labelledby="fraude-t">
-  <h2 id="fraude-t">La fraude et le risque</h2>
-  <p class="disc">Analyse du risque</p>
+  <h2 id="fraude-t"><span data-l="fr" lang="fr">La fraude et le risque</span><span data-l="en">Fraud and risk</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Analyse du risque</span><span data-l="en">Risk analytics</span></p>
   <p>Chercher quelques cas parmi des millions, avec des fraudeurs qui changent de méthode dès qu'on les repère. Baesens et ses collègues ont rassemblé les techniques, Dal Pozzolo et ses collègues ont posé les conditions réalistes de la détection sur carte bancaire&nbsp;: déséquilibre extrême, étiquettes tardives, dérive. Trois difficultés subsistent, et elles ont ceci de commun que le détecteur fabrique lui-même les données sur lesquelles il sera jugé.</p>
 
   <h3>Corriger le fait qu'une transaction bloquée ne donne jamais son étiquette</h3>
@@ -2387,8 +2391,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="education" aria-labelledby="education-t">
-  <h2 id="education-t">L'apprentissage humain</h2>
-  <p class="disc">Sciences de l'éducation</p>
+  <h2 id="education-t"><span data-l="fr" lang="fr">L'apprentissage humain</span><span data-l="en">Human learning</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Sciences de l'éducation</span><span data-l="en">Education research</span></p>
   <p>Un tuteur humain reste la meilleure aide connue pour apprendre. VanLehn a montré que les tuteurs informatiques qui suivent l'élève étape par étape s'en approchent, là où ceux qui ne corrigent que la réponse finale font beaucoup moins bien. Holmes et Tuomi ont fait le point sur l'état réel des usages. C'est un domaine où les promesses sont fortes et où la méthode d'évaluation décide de tout.</p>
 
   <h3>Comparer à temps de travail égal, et voir ce qui reste de l'effet</h3>
@@ -2437,18 +2441,18 @@ footer p+p{margin-top:8px}
       <table>
         <thead><tr><th scope="col"><span data-l="fr" lang="fr">Domaine</span><span data-l="en">Field</span></th><th scope="col"><span data-l="fr" lang="fr">Discipline</span><span data-l="en">Discipline</span></th><th scope="col" class="n"><span data-l="fr" lang="fr">Pistes</span><span data-l="en">Topics</span></th></tr></thead>
         <tbody>
-          <tr><td><a href="#donnees">La qualité des données et l'annotation</a></td><td>Méthodes et données</td><td class="n">3</td></tr>
-          <tr><td><a href="#evaluation">L'évaluation et la reproductibilité</a></td><td>Méthodes et données</td><td class="n">3</td></tr>
-          <tr><td><a href="#droit">Le droit et la régulation de l'IA</a></td><td>Droit et conformité</td><td class="n">3</td></tr>
-          <tr><td><a href="#accessibilite">L'accessibilité numérique</a></td><td>Conception et accessibilité</td><td class="n">3</td></tr>
+          <tr><td><a href="#donnees"><span data-l="fr" lang="fr">La qualité des données et l'annotation</span><span data-l="en">Data quality and annotation</span></a></td><td><span data-l="fr" lang="fr">Méthodes et données</span><span data-l="en">Methods and data</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#evaluation"><span data-l="fr" lang="fr">L'évaluation et la reproductibilité</span><span data-l="en">Evaluation and reproducibility</span></a></td><td><span data-l="fr" lang="fr">Méthodes et données</span><span data-l="en">Methods and data</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#droit"><span data-l="fr" lang="fr">Le droit et la régulation de l'IA</span><span data-l="en">Law and the regulation of AI</span></a></td><td><span data-l="fr" lang="fr">Droit et conformité</span><span data-l="en">Law and compliance</span></td><td class="n">3</td></tr>
+          <tr><td><a href="#accessibilite"><span data-l="fr" lang="fr">L'accessibilité numérique</span><span data-l="en">Digital accessibility</span></a></td><td><span data-l="fr" lang="fr">Conception et accessibilité</span><span data-l="en">Design and accessibility</span></td><td class="n">3</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
 <section id="donnees" aria-labelledby="donnees-t">
-  <h2 id="donnees-t">La qualité des données et l'annotation</h2>
-  <p class="disc">Méthodes et données</p>
+  <h2 id="donnees-t"><span data-l="fr" lang="fr">La qualité des données et l'annotation</span><span data-l="en">Data quality and annotation</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Méthodes et données</span><span data-l="en">Methods and data</span></p>
   <p>Northcutt et ses collègues ont trouvé des étiquettes fausses dans les jeux de test les plus employés, environ 3&nbsp;% en moyenne, assez pour déstabiliser les classements. Sambasivan et ses collègues ont décrit comment les problèmes de données se propagent en cascade dans les projets à enjeu. Gebru et ses collègues ont proposé de documenter chaque jeu. Tout le monde approuve, presque personne n'agit, et pour des raisons qui se traitent.</p>
 
   <h3>Dire à une équipe si nettoyer son jeu changerait sa conclusion</h3>
@@ -2496,8 +2500,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="evaluation" aria-labelledby="evaluation-t">
-  <h2 id="evaluation-t">L'évaluation et la reproductibilité</h2>
-  <p class="disc">Méthodes et données</p>
+  <h2 id="evaluation-t"><span data-l="fr" lang="fr">L'évaluation et la reproductibilité</span><span data-l="en">Evaluation and reproducibility</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Méthodes et données</span><span data-l="en">Methods and data</span></p>
   <p>Un résultat qu'on ne sait pas refaire ne vaut pas grand-chose. Pineau et ses collègues ont décrit ce qui a été mis en place pour y remédier&nbsp;: politique de code, défi de reproduction, liste de contrôle. Liang et ses collègues ont montré avec une évaluation à plusieurs axes qu'un modèle n'est jamais meilleur en tout. Les dispositifs existent. Ce qui manque, c'est de savoir ce qu'ils attrapent.</p>
 
   <h3>Dire pourquoi une reproduction échoue, et pas seulement qu'elle échoue</h3>
@@ -2544,8 +2548,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="droit" aria-labelledby="droit-t">
-  <h2 id="droit-t">Le droit et la régulation de l'IA</h2>
-  <p class="disc">Droit et conformité</p>
+  <h2 id="droit-t"><span data-l="fr" lang="fr">Le droit et la régulation de l'IA</span><span data-l="en">Law and the regulation of AI</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Droit et conformité</span><span data-l="en">Law and compliance</span></p>
   <p>Le règlement européen sur l'intelligence artificielle est entré en vigueur le 1er&nbsp;août 2024, avec une application échelonnée. Le RGPD s'applique depuis 2018. Pour un système de santé, les deux comptent, et ils ne disent pas la même chose. Ce n'est pas un domaine de juristes seulement&nbsp;: les trois questions qui suivent se tranchent avec du code et des mesures.</p>
 
   <h3>Délimiter la part des obligations qui se vérifie mécaniquement</h3>
@@ -2588,8 +2592,8 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="accessibilite" aria-labelledby="accessibilite-t">
-  <h2 id="accessibilite-t">L'accessibilité numérique</h2>
-  <p class="disc">Conception et accessibilité</p>
+  <h2 id="accessibilite-t"><span data-l="fr" lang="fr">L'accessibilité numérique</span><span data-l="en">Digital accessibility</span></h2>
+  <p class="disc"><span data-l="fr" lang="fr">Conception et accessibilité</span><span data-l="en">Design and accessibility</span></p>
   <p>Une interface mal conçue exclut. Les règles existent, publiques et testables&nbsp;: les WCAG du W3C, et en France le référentiel général d'amélioration de l'accessibilité. Gurari et ses collègues ont constitué avec VizWiz un jeu de questions posées par des personnes aveugles sur leurs propres photographies, qui a l'immense mérite de venir des usages réels. Les trois questions qui suivent partent de là.</p>
 
   <h3>Vérifier que corriger un critère change quelque chose pour quelqu'un</h3>
