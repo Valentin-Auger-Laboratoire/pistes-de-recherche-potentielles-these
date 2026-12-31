@@ -47,10 +47,10 @@ a:hover{text-decoration-thickness:2px}
 
 .page{max-width:1120px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:72px}
 .toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:56px 0 32px;font-family:var(--sans);font-size:14px;line-height:1.45}
-.mark{display:flex;align-items:center;gap:10px}
-.mark svg{flex:none}
+.tt{font-family:var(--sans);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+
 .toc .name{font-weight:700;color:var(--ink);font-size:15px}
-.toc .role{color:var(--muted);margin-top:6px}
+.toc 
 .toc p.h{margin:28px 0 6px;color:var(--muted);font-weight:600}
 .toc p.h a{color:var(--muted);text-decoration:none}
 .toc p.h a:hover{color:var(--accent);text-decoration:underline}
@@ -136,8 +136,7 @@ footer p+p{margin-top:8px}
 
 <div class="page">
   <aside class="toc" aria-label="Sommaire">
-    <p class="mark"><svg width="26" height="26" viewBox="0 0 64 64" role="img" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="27" cy="27" r="15"/><path d="M38 38 L52 52"/><path d="M20 30 l5 -7 l5 9 l5 -12" stroke-width="3.4" stroke-linejoin="round"/></g></svg><span class="name">Valentin Auger</span></p>
-    <p class="role">Élève-ingénieur, spécialisé en intelligence artificielle</p>
+    <p class="tt">Sommaire</p>
     <nav aria-label="Sommaire de la page">
       <p class="h">Pour commencer</p>
       <ul>
@@ -706,33 +705,36 @@ footer p+p{margin-top:8px}
 <section id="langage" aria-labelledby="langage-t">
         <h2 id="langage-t">Le traitement automatique du langage médical</h2>
         <p class="disc">Intelligence artificielle</p>
-        <p>Une grande partie de l'information médicale est écrite en texte libre&nbsp;: comptes rendus, courriers, notes des soignants. Les modèles de langage peuvent aider à la retrouver et à la résumer. Mais ils font des erreurs, et la plupart sont entraînés sur des textes en anglais.</p>
+        <p>Une grande partie de l'information médicale est écrite en texte libre&nbsp;: comptes rendus, courriers, notes des soignants. Les modèles de langage savent la retrouver et la résumer. Le problème n'est plus qu'ils échouent, c'est qu'ils réussissent de façon inégale, et qu'on ne sait pas dire à l'avance sur quelle phrase ils vont se tromper.</p>
 
-        <h3>Extraire les traitements et leurs posologies des comptes rendus hospitaliers en français</h3>
-        <p>Les données médicales en français sont rares et protégées. Les outils doivent donc apprendre avec peu d'exemples annotés.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Extraire une prescription entière, et pas des morceaux de prescription</h3>
+        <p>Labrak et ses collègues ont publié DrBERT, un modèle entraîné sur du texte biomédical en français, et les travaux d'extraction d'entités en français s'évaluent depuis sur ce type de modèle. Ils se mesurent presque tous de la même façon&nbsp;: la proportion de mots correctement étiquetés. Or l'unité qui compte au lit du patient n'est pas le mot, c'est la ligne de prescription complète. Une dose extraite sans son unité, sans sa voie d'administration ou sans sa condition de déclenchement n'est pas une extraction à moitié réussie, c'est une extraction dangereuse.</p>
+        <p>Le verrou est donc un problème de mesure avant d'être un problème de modèle. L'hypothèse à tester est qu'en évaluant par prescription entière, avec la possibilité pour le modèle de refuser d'extraire une ligne qu'il n'a pas comprise, un modèle moins bon au mot devient plus utile en pratique. Le résultat qui trancherait est un essai où un pharmacien hospitalier relit les lignes extraites&nbsp;: il en accepte davantage, il en corrige moins, et il met le même temps.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Réunir un corpus annoté en français, avec des soignants.</li>
-          <li>Adapter un modèle au français médical, en partant de modèles comme DrBERT.</li>
-          <li>Évaluer sur des tâches précises&nbsp;: médicaments, diagnostics, dates.</li>
+          <li>Constituer un corpus annoté en français à la ligne de prescription, avec des pharmaciens.</li>
+          <li>Entraîner le refus et calibrer le seuil, puis comparer aux modèles évalués au mot.</li>
+          <li>Mesurer le gain sur une relecture réelle, en lignes acceptées et en temps.</li>
         </ol>
 
-        <h3>Traquer les réponses fausses d'un modèle de langage sur des questions cliniques, puis les réduire</h3>
-        <p>Un grand modèle de langage peut donner une réponse fausse avec assurance. En santé, ce risque est grave.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Savoir avant de lire si une réponse va être dangereuse</h3>
+        <p>Singhal et ses collègues donnent les chiffres qui posent le problème. Leur modèle atteint 67,6&nbsp;% au test de questions à choix multiple de l'examen médical américain, bien au-dessus de l'état de l'art d'alors. Mais quand des cliniciens relisent ses réponses rédigées, 61,9&nbsp;% seulement sont jugées conformes au consensus scientifique, et 29,7&nbsp;% sont jugées susceptibles de conduire à un dommage. Un travail d'alignement fait tomber cette dernière part à 5,9&nbsp;%, le niveau des réponses écrites par des cliniciens, 5,7&nbsp;%. Réussir le questionnaire et être sûr en texte libre sont donc deux choses différentes.</p>
+        <p>Le verrou n'est pas de faire baisser la moyenne, on sait le faire. C'est qu'il n'existe aucune mesure qui dise, avant qu'un humain ait lu la réponse, si celle-ci appartient à la fraction dangereuse. L'hypothèse à tester est qu'un refus calibré, où le modèle annonce qu'il ne sait pas, fait tomber les réponses dangereuses sous un seuil annoncé sans faire tomber le taux de réponses au-dessous de ce qui le rend utile. Le résultat qui trancherait est la publication conjointe des deux nombres, sur des questions cliniques réelles et non sur un examen&nbsp;: la part de dommage et la part de questions laissées sans réponse, car l'un s'achète toujours avec l'autre.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Construire une méthode d'évaluation avec des médecins.</li>
-          <li>Relier chaque réponse à des sources que l'on peut vérifier.</li>
-          <li>Étudier quand le modèle doit refuser de répondre.</li>
+          <li>Construire avec des médecins un jeu de questions réelles et une échelle de dommage.</li>
+          <li>Calibrer le refus par type de question, et non globalement.</li>
+          <li>Mesurer les deux taux ensemble, et voir si le point de fonctionnement tient sur des questions nouvelles.</li>
         </ol>
 
-        <h3>Pseudonymiser des comptes rendus en français sans effacer l'information utile au soin</h3>
-        <p>Pour partager des textes avec des chercheurs, il faut retirer ce qui permet de reconnaître le patient. Le faire à la main prend beaucoup de temps.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Mesurer ce qu'un compte rendu pseudonymisé laisse encore deviner</h3>
+        <p>Retirer les noms, les dates et les lieux d'un compte rendu est devenu un problème largement résolu. Ce qui ne l'est pas, c'est que l'absence d'identifiant n'est pas l'impossibilité de reconnaître quelqu'un. Une maladie rare, une date d'intervention approximative et un département suffisent parfois. Un responsable de la protection des données qui doit autoriser un partage n'a aujourd'hui aucun chiffre à opposer à cette intuition.</p>
+        <p>Le verrou est l'absence de mesure du risque résiduel sur du texte libre en français. L'hypothèse à tester est que ce risque s'estime en simulant un attaquant qui dispose de données publiques, et qu'il s'exprime par un nombre sur lequel une décision peut se prendre. Le résultat qui trancherait est deux corpus pseudonymisés par deux méthodes différentes, soumis à la même attaque&nbsp;: l'écart de ré-identification mesuré doit correspondre à l'écart annoncé par le modèle de risque, sans quoi le nombre ne vaut rien.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Repérer automatiquement les noms, les dates, les lieux et les numéros.</li>
-          <li>Les remplacer par des valeurs fictives cohérentes.</li>
-          <li>Mesurer le risque de retrouver malgré tout l'identité du patient.</li>
+          <li>Définir l'attaquant et ses ressources publiques, de façon reproductible.</li>
+          <li>Construire l'estimation du risque et la confronter à l'attaque réelle.</li>
+          <li>Mettre le calcul entre les mains d'un responsable de la protection des données, sans intermédiaire.</li>
         </ol>
 
         <h4>Données et ressources</h4>
@@ -748,39 +750,42 @@ footer p+p{margin-top:8px}
           <li>Lee et al., 2020. <a lang="en" href="https://doi.org/10.1093/bioinformatics/btz682" target="_blank" rel="noopener noreferrer">BioBERT: a pre-trained biomedical language representation model for biomedical text mining</a>. <span class="venue">Bioinformatics.</span></li>
           <li>Johnson et al., 2016. <a lang="en" href="https://doi.org/10.1038/sdata.2016.35" target="_blank" rel="noopener noreferrer">MIMIC-III, a freely accessible critical care database</a>. <span class="venue">Scientific Data.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">clinical NLP, French biomedical language model, LLM hallucination, clinical text de-identification</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">clinical NLP, French biomedical language model, selective prediction, LLM hallucination, re-identification risk, clinical text de-identification</span>.</p>
 </section>
 
 <section id="images" aria-labelledby="images-t">
         <h2 id="images-t">L'analyse d'images médicales</h2>
         <p class="disc">Intelligence artificielle</p>
-        <p>Scanner, IRM, radiographie, photos de la peau&nbsp;: l'IA peut aider à lire ces images. Le défi est qu'elle reste fiable sur des machines, des hôpitaux et des patients différents de ceux qui ont servi à l'entraîner.</p>
+        <p>Scanner, IRM, radiographie, photos de la peau&nbsp;: lire ces images automatiquement est l'un des domaines les plus travaillés de l'intelligence artificielle en santé. Les méthodes de référence existent et sont publiques. Ce qui manque, c'est de savoir à l'avance si elles vont tenir ailleurs que là où elles ont été construites.</p>
 
-        <h3>Garder la qualité d'une segmentation quand on change d'hôpital et de machine</h3>
-        <p>Un modèle entraîné dans un hôpital perd souvent en qualité ailleurs, à cause d'autres machines et d'autres réglages.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Prédire la chute de performance avant d'installer un outil dans un hôpital</h3>
+        <p>Isensee et ses collègues ont montré avec nnU-Net qu'une méthode qui se configure elle-même suffit à dépasser la plupart des approches existantes sur une vingtaine de jeux de données de compétition. Le problème s'est donc déplacé&nbsp;: il n'est plus de concevoir un meilleur modèle, il est de savoir ce que celui-ci vaudra sur la machine d'un hôpital donné. Les écarts entre centres sont documentés depuis des années, mais toujours après coup. Un établissement qui achète un outil n'a aucun moyen de savoir s'il fonctionnera chez lui avant de l'avoir essayé, et l'essayer suppose d'annoter.</p>
+        <p>Le verrou est de produire une prédiction sans annotation. L'hypothèse à tester est qu'à partir de quelques dizaines d'images non annotées venant du nouveau centre, on peut annoncer la baisse de performance avec un intervalle, et non une simple alerte de changement de distribution. Le résultat qui trancherait est la comparaison, sur des centres jamais vus, entre la baisse annoncée et la baisse réellement mesurée après annotation&nbsp;: l'intervalle doit tenir, y compris quand il annonce que l'outil ne convient pas.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Quantifier la baisse de performance entre plusieurs sources de données.</li>
-          <li>Proposer une méthode qui s'adapte à une nouvelle source.</li>
-          <li>Tester sur des données venant de plusieurs centres.</li>
+          <li>Rassembler des données de plusieurs centres et caractériser ce qui change d'une machine à l'autre.</li>
+          <li>Construire la prédiction de baisse et son intervalle, sans annotation du centre cible.</li>
+          <li>La valider sur des centres tenus à l'écart, et accepter qu'elle serve à refuser un déploiement.</li>
         </ol>
 
-        <h3>Segmenter un organe à partir de quelques dizaines d'images annotées seulement</h3>
-        <p>Délimiter à la main un organe ou une tumeur prend beaucoup de temps aux médecins. Les images annotées sont donc rares.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Compter le temps du radiologue, pas le nombre d'images annotées</h3>
+        <p>Délimiter un organe ou une tumeur à la main est ce qui coûte le plus cher dans ce domaine. Les travaux qui cherchent à réduire ce coût se comparent presque tous à nombre d'images annotées égal. C'est une convention commode et elle est fausse&nbsp;: une coupe nette se délimite en une minute, un cas difficile en demande vingt, et ce sont précisément les cas difficiles que ces méthodes sélectionnent en priorité. À budget égal en minutes, le classement des méthodes n'est peut-être pas celui qui est publié.</p>
+        <p>Le verrou est que le coût d'annotation n'est ni mesuré ni modélisé, alors qu'il est la ressource rare. L'hypothèse à tester est qu'en sélectionnant les images sur le coût d'annotation prévu plutôt que sur leur nombre, on obtient une meilleure segmentation pour le même temps de médecin. Le résultat qui trancherait est une campagne d'annotation réelle, chronométrée, où la méthode gagne à minutes égales et pas seulement à images égales.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Utiliser aussi les images non annotées, par apprentissage auto-supervisé ou semi-supervisé.</li>
-          <li>Choisir quelles images faire annoter en priorité.</li>
-          <li>Comparer à une méthode de référence comme nnU-Net.</li>
+          <li>Mesurer le temps d'annotation réel et en construire un modèle prédictif.</li>
+          <li>Reprendre les méthodes de sélection publiées et les comparer à budget de temps égal.</li>
+          <li>Mener une campagne chronométrée et vérifier que le classement tient.</li>
         </ol>
 
-        <h3>Réduire l'écart de performance d'un modèle de dermatologie entre phototypes clairs et foncés</h3>
-        <p>Daneshjou et al. ont montré que des modèles de dermatologie sont moins fiables sur les phototypes foncés et sur les maladies rares.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Déterminer combien d'images de peaux foncées il faut, et chez qui les obtenir</h3>
+        <p>Daneshjou et ses collègues ont constitué un jeu de 656 images de lésions cutanées confirmées par biopsie, avec des phototypes variés. Sur ce jeu, les modèles de l'état de l'art perdent de 27 à 36&nbsp;% d'aire sous la courbe, et les trois algorithmes testés font moins bien sur les phototypes V et VI que sur les phototypes I et II. Deux résultats du même article déplacent complètement la question. D'abord, les dermatologues qui annotent ces images présentent le même écart&nbsp;: la vérité de référence est donc elle-même affectée. Ensuite, un réentraînement sur ces images referme l'écart. Le problème n'est donc pas la méthode, il est la donnée et la façon de l'étiqueter.</p>
+        <p>Le verrou est qu'on ne sait pas dire combien d'images il faut, de quels phototypes et de quelles maladies, pour qu'un modèle atteigne une performance annoncée sur une population donnée. Sans ce chiffre, personne ne peut financer une collecte ni la justifier auprès des patients qu'on sollicite. L'hypothèse à tester est que cette quantité se prédit, et qu'elle dépend davantage de la rareté de la maladie que du phototype lui-même. Le résultat qui trancherait est une collecte menée sur la quantité annoncée, qui atteint la performance annoncée, sur une population qui n'a pas servi à la calculer.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Mesurer les écarts de performance selon le phototype.</li>
-          <li>Réduire ces écarts, par les données ou par la méthode.</li>
-          <li>Évaluer sur des photos prises au téléphone.</li>
+          <li>Séparer ce qui vient du phototype, de la rareté de la maladie et de l'annotation elle-même.</li>
+          <li>Construire la prédiction du nombre d'images nécessaires, par sous-groupe.</li>
+          <li>Mener une collecte sur ce chiffre et vérifier la performance atteinte.</li>
         </ol>
 
         <h4>Données publiques</h4>
@@ -796,7 +801,7 @@ footer p+p{margin-top:8px}
           <li>Esteva et al., 2017. <a lang="en" href="https://doi.org/10.1038/nature21056" target="_blank" rel="noopener noreferrer">Dermatologist-level classification of skin cancer with deep neural networks</a>. <span class="venue">Nature.</span></li>
           <li>Daneshjou et al., 2022. <a lang="en" href="https://doi.org/10.1126/sciadv.abq6147" target="_blank" rel="noopener noreferrer">Disparities in dermatology AI performance on a diverse, curated clinical image set</a>. <span class="venue">Science Advances.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">medical image segmentation, domain generalization, semi-supervised learning, active learning, dermatology AI fairness</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">medical image segmentation, domain shift estimation, annotation cost, active learning, dermatology AI fairness, label bias</span>.</p>
 </section>
 
 <section id="federe" aria-labelledby="federe-t">
