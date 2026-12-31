@@ -1526,114 +1526,123 @@ footer p+p{margin-top:8px}
 <section id="morphogenese" aria-labelledby="morphogenese-t">
   <h2 id="morphogenese-t">La croissance et l'auto-organisation</h2>
   <p class="disc">Vie artificielle</p>
-  <p>Une plante, un coquillage, une peau de zèbre prennent leur forme sans chef d'orchestre. Turing a proposé dès 1952 que deux substances qui réagissent et diffusent suffisent à faire apparaître un motif. On sait aujourd'hui écrire des modèles où chaque cellule ne voit que ses voisines et où la forme émerge quand même.</p>
+  <p>Une plante, un coquillage, une peau de zèbre prennent leur forme sans chef d'orchestre. Turing a proposé dès 1952 que deux substances qui réagissent et diffusent suffisent à faire apparaître un motif. Prusinkiewicz et Lindenmayer ont donné aux plantes leur grammaire, Mordvintsev et ses collègues ont montré des automates cellulaires appris qui font pousser une image et la réparent. Les trois savent produire la bonne figure. Aucun ne dit encore quelque chose de vérifiable sur le vivant.</p>
 
-  <h3>Faire pousser une forme à partir d'une seule cellule, et la faire repousser après dégât</h3>
-  <p>Les automates cellulaires neuronaux apprennent une règle locale qui construit une image cible, puis la répare quand on en efface un morceau. Personne ne leur donne le plan d'ensemble.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Rendre un modèle de croissance réfutable par un biologiste</h3>
+  <p>Les automates cellulaires appris régénèrent une forme après dégât, et c'est impressionnant. Mais leur état interne est un vecteur de nombres sans correspondant dans un tissu réel. Un biologiste ne peut ni le mesurer, ni le perturber, ni dire ce que le modèle prédit de son expérience. Le modèle produit la bonne image par des moyens dont rien ne garantit qu'ils aient un équivalent.</p>
+  <p>Le verrou est là&nbsp;: un modèle qui reproduit sans être réfutable n'apporte rien à la biologie, quelle que soit la qualité de l'image. L'hypothèse à tester est qu'en contraignant les variables internes à correspondre à des grandeurs mesurables, concentration de morphogène, adhésion, division, on conserve la capacité de régénération tout en rendant le modèle testable. Le résultat qui trancherait est une prédiction que le modèle contraint formule sur un tissu réel et que le modèle libre est incapable de formuler.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Entraîner une règle locale sur une forme donnée.</li>
-    <li>Mesurer jusqu'à quel dégât la forme se reconstruit.</li>
-    <li>Regarder ce que la règle a appris à faire aux frontières.</li>
+    <li>Établir avec des biologistes la liste des grandeurs réellement mesurables dans un tissu.</li>
+    <li>Contraindre le modèle à ces grandeurs et mesurer ce que la contrainte coûte.</li>
+    <li>Formuler une prédiction, la faire éprouver en laboratoire, et accepter le verdict.</li>
   </ol>
 
-  <h3>Retrouver les règles de croissance d'une plante à partir de photos</h3>
-  <p>Les L-systèmes décrivent une plante par une poignée de règles de réécriture. La question inverse est ouverte&nbsp;: partir de l'image et remonter aux règles.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Dire quelle part des règles de croissance d'une plante est seulement identifiable</h3>
+  <p>On ajuste une grammaire de croissance sur des photographies jusqu'à retrouver la forme finale. Le problème est que des jeux de règles très différents produisent la même plante adulte. Le problème inverse n'est pas identifiable, et personne ne dit lesquelles de ses composantes le sont, ni à partir de quelles observations. On publie donc des règles qui s'ajustent, sans pouvoir affirmer qu'elles sont les bonnes.</p>
+  <p>Le verrou est d'identifiabilité, pas d'ajustement&nbsp;: on optimise bien un problème mal posé. L'hypothèse à tester est qu'une suite d'observations dans le temps, et non la seule forme finale, rend identifiable un sous-ensemble précis des règles, caractérisable à l'avance et indépendamment des données. Le résultat qui trancherait est cette caractérisation théorique, puis une campagne de photographies échelonnées sur une saison qui la confirme ou la contredit.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Photographier une même plante à plusieurs stades.</li>
-    <li>Chercher le jeu de règles qui reproduit la série.</li>
-    <li>Confronter les angles et les rapports obtenus à ceux que décrit la botanique.</li>
+    <li>Caractériser ce qui est identifiable selon ce qu'on observe, et ce qui ne l'est jamais.</li>
+    <li>Monter la campagne d'observation dans le temps que la théorie recommande.</li>
+    <li>Confronter les règles retrouvées à ce que la théorie annonçait identifiable.</li>
   </ol>
 
-  <h3>Confronter un motif de Turing simulé à un motif observé sur le vivant</h3>
-  <p>Le modèle de réaction-diffusion produit des rayures et des taches. Savoir s'il explique un motif observé demande une mesure, pas une ressemblance à l'œil.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Séparer deux mécanismes que le motif seul ne distingue pas</h3>
+  <p>Un motif de Turing simulé et des rayures observées se ressemblent, et on conclut au mécanisme. L'ennui est que plusieurs mécanismes très différents produisent des motifs dont la longueur d'onde et l'orientation sont identiques. Comparer les motifs ne départage donc rien, et c'est pourtant ce que font la plupart des travaux, parfois à l'œil.</p>
+  <p>Le verrou est que l'observation statique sous-détermine le mécanisme. L'hypothèse à tester est que ce n'est pas le motif qui discrimine mais sa réponse à une perturbation, et que des perturbations précises, une coupure, un changement de taille, une modification de température, séparent des mécanismes que le motif confond. Le résultat qui trancherait est un protocole de perturbation appliqué à un système vivant bien étudié, où les mécanismes candidats prédisent des réponses différentes et où une seule survit.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir un motif observé et en extraire des mesures.</li>
-    <li>Ajuster les paramètres du modèle sur ces mesures.</li>
-    <li>Dire ce que le modèle n'explique pas.</li>
+    <li>Simuler les mécanismes candidats et chercher les perturbations qui les séparent.</li>
+    <li>Vérifier que la perturbation est réalisable sur l'organisme choisi.</li>
+    <li>Mener l'expérience et conclure, y compris si aucun mécanisme ne survit.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Turing, 1952. <a lang="en" href="https://doi.org/10.1098/rstb.1952.0012" target="_blank" rel="noopener noreferrer">The chemical basis of morphogenesis</a>. <span class="venue">Philosophical Transactions of the Royal Society of London B.</span></li>
-    <li>Prusinkiewicz et Lindenmayer, 1990. <a lang="en" href="https://algorithmicbotany.org/papers/abop/abop.pdf" target="_blank" rel="noopener noreferrer">The algorithmic beauty of plants</a>. <span class="venue">Springer, édition électronique en accès libre.</span></li>
-    <li>Mordvintsev et al., 2020. <a lang="en" href="https://distill.pub/2020/growing-ca/" target="_blank" rel="noopener noreferrer">Growing neural cellular automata</a>. <span class="venue">Distill.</span></li>
+    <li>Prusinkiewicz et Lindenmayer, 1990. <a lang="en" href="http://algorithmicbotany.org/papers/#abop" target="_blank" rel="noopener noreferrer">The algorithmic beauty of plants</a>. <span class="venue">Springer, édition électronique en accès libre.</span></li>
+    <li>Mordvintsev et al., 2020. <a lang="en" href="https://doi.org/10.23915/distill.00023" target="_blank" rel="noopener noreferrer">Growing neural cellular automata</a>. <span class="venue">Distill.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">morphogenesis, reaction-diffusion, neural cellular automata, L-systems, self-organization, phyllotaxis</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">morphogenesis, reaction-diffusion, Turing patterns, neural cellular automata, L-systems, parameter identifiability, mechanism discrimination</span>.</p>
 </section>
 
 <section id="evolution" aria-labelledby="evolution-t">
   <h2 id="evolution-t">Les algorithmes inspirés de l'évolution</h2>
   <p class="disc">Optimisation</p>
-  <p>Faire varier, sélectionner, recommencer. Ces méthodes n'ont pas besoin de dérivée et se moquent de la forme du problème. Elles servent là où la descente de gradient ne s'applique pas, et elles trouvent parfois des solutions auxquelles personne n'aurait pensé.</p>
+  <p>Faire varier, sélectionner, recommencer. Ces méthodes n'ont besoin ni de dérivée ni d'hypothèse sur la forme du problème. Hansen a donné avec CMA-ES la stratégie d'évolution la plus employée, Stanley et Miikkulainen ont montré avec NEAT qu'on pouvait faire évoluer la structure d'un réseau et pas seulement ses poids. Leur avantage réel est ailleurs que là où on les mesure&nbsp;: ce sont les seules méthodes qui n'ont besoin que de comparaisons, donc les seules dans lesquelles un humain peut tenir la place de la fonction objectif.</p>
 
-  <h3>Optimiser une fonction qu'on ne peut ni dériver ni simuler vite</h3>
-  <p>CMA-ES adapte la forme de son nuage de tirages au fil des générations. C'est une référence quand chaque évaluation coûte cher.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Traiter l'attention de la personne comme la ressource rare</h3>
+  <p>Dans une conception réelle, un expert écarte des propositions pour des raisons qui ne sont écrites nulle part&nbsp;: ça ne se fabrique pas ici, ça ne passera pas la validation, ça ne ressemble à rien. L'évolution interactive, où l'humain départage les candidats, existe depuis longtemps et ne prend pas. La raison est connue de tous ceux qui ont essayé&nbsp;: au bout d'une cinquantaine de comparaisons la personne fatigue et répond n'importe quoi.</p>
+  <p>Le verrou est que le budget d'attention humaine n'est jamais posé comme la ressource à économiser, alors que c'est la seule qui soit vraiment contrainte. L'hypothèse à tester est qu'en choisissant quelles comparaisons valent d'être posées, on obtient en cinquante jugements ce qui en demandait des milliers, et que le gain se mesure sur la qualité du résultat retenu par l'expert. Le résultat qui trancherait est une tâche de conception menée à terme sous un budget humain fixé d'avance, contre la pratique actuelle au même budget.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir un problème réel où chaque essai coûte du temps ou de l'argent.</li>
-    <li>Comparer l'évolution à une recherche par grille et à une méthode bayésienne.</li>
-    <li>Compter le nombre d'évaluations, pas le nombre d'itérations.</li>
+    <li>Mesurer comment la qualité des jugements se dégrade avec la fatigue, sur de vrais experts.</li>
+    <li>Construire le choix des comparaisons sous budget d'attention.</li>
+    <li>Comparer sur une tâche de conception réelle, au même nombre de jugements.</li>
   </ol>
 
-  <h3>Faire évoluer la structure d'un réseau, pas seulement ses poids</h3>
-  <p>NEAT fait grandir le réseau en même temps qu'il l'entraîne. La structure obtenue est souvent plus petite que celle qu'on aurait choisie.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Comparer structures évoluées et structures dessinées à calcul égal</h3>
+  <p>Faire évoluer l'architecture d'un réseau donne des résultats élégants sur de petits problèmes de contrôle. Passé cette taille, la recherche de structure consomme énormément de calcul, et la comparaison avec une architecture dessinée à la main n'est presque jamais faite à calcul égal&nbsp;: on compare une recherche de mille essais à un modèle qu'un chercheur a posé en un après-midi.</p>
+  <p>Le verrou est que la comparaison publiée n'a pas de sens économique, donc personne ne sait si la recherche de structure vaut son coût. L'hypothèse à tester est qu'à calcul égal les structures évoluées perdent le plus souvent, et que la vraie question n'est pas d'automatiser toute la structure mais d'identifier les quelques décisions qui valent d'être cherchées. Le résultat qui trancherait est la comparaison à calcul strictement égal, suivie de l'identification de ces décisions-là.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Faire évoluer une architecture sur une tâche de contrôle.</li>
-    <li>Comparer la taille obtenue à celle d'une architecture fixée à la main.</li>
-    <li>Mesurer le coût de calcul total de la recherche.</li>
+    <li>Définir un protocole de comparaison à calcul égal que la communauté puisse reprendre.</li>
+    <li>Mener la comparaison sur plusieurs familles de problèmes.</li>
+    <li>Isoler les décisions de structure qui méritent une recherche, et abandonner les autres.</li>
   </ol>
 
-  <h3>Chercher la diversité plutôt que le meilleur score</h3>
-  <p>Certaines méthodes gardent exprès des solutions variées au lieu de converger. On obtient un éventail de compromis plutôt qu'un seul point.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Faire choisir par l'utilisateur l'espace dans lequel on cherche la diversité</h3>
+  <p>Plutôt que la meilleure solution, on cherche parfois un ensemble de solutions différentes. Encore faut-il dire différentes en quoi. Cette mesure de différence est choisie par le chercheur, presque jamais justifiée, et elle détermine entièrement le résultat&nbsp;: deux choix raisonnables conduisent à conclure l'un que la méthode a trouvé de la diversité, l'autre qu'elle n'a rien trouvé.</p>
+  <p>Le verrou est que la conclusion dépend d'un choix arbitraire présenté comme technique. L'hypothèse à tester est que cet espace peut être recueilli auprès de celui qui utilisera les solutions, car il sait quelles différences comptent pour lui, et que les solutions retenues ne sont alors plus les mêmes. Le résultat qui trancherait est une comparaison où les deux espaces sont employés sur le même problème et où c'est l'utilisateur, et non une métrique, qui juge si l'ensemble obtenu lui sert.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Définir ce qui rend deux solutions différentes.</li>
-    <li>Confronter l'éventail obtenu à celui d'une optimisation classique.</li>
-    <li>Faire choisir dans l'éventail par quelqu'un du domaine.</li>
+    <li>Recueillir auprès d'utilisateurs les différences qui comptent, dans un domaine concret.</li>
+    <li>Mener la recherche de diversité dans les deux espaces.</li>
+    <li>Faire juger les ensembles obtenus par ceux qui s'en serviront.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
-    <li>Stanley et Miikkulainen, 2002. <a lang="en" href="https://nn.cs.utexas.edu/pub-view.php?PubID=114" target="_blank" rel="noopener noreferrer">Evolving neural networks through augmenting topologies</a>. <span class="venue">Evolutionary Computation.</span></li>
+    <li>Stanley et Miikkulainen, 2002. <a lang="en" href="https://doi.org/10.1162/106365602320169811" target="_blank" rel="noopener noreferrer">Evolving neural networks through augmenting topologies</a>. <span class="venue">Evolutionary Computation.</span></li>
     <li>Hansen, 2016. <a lang="en" href="https://arxiv.org/abs/1604.00772" target="_blank" rel="noopener noreferrer">The CMA evolution strategy: a tutorial</a>. <span class="venue">arXiv.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">evolution strategies, CMA-ES, neuroevolution, NEAT, quality diversity, black-box optimization</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">evolution strategies, CMA-ES, neuroevolution, interactive evolutionary computation, preference elicitation, quality diversity, behaviour space</span>.</p>
 </section>
 
 <section id="formes" aria-labelledby="formes-t">
   <h2 id="formes-t">Les matériaux et la recherche de formes</h2>
   <p class="disc">Génie des matériaux</p>
-  <p>Concevoir une pièce ou un matériau, c'est chercher dans un espace immense. L'optimisation topologique laisse le calcul décider où mettre la matière, et les formes obtenues ressemblent souvent à de l'os ou à du bois. L'apprentissage sert maintenant à trier des millions de structures candidates.</p>
+  <p>Concevoir une pièce ou un matériau, c'est chercher dans un espace immense. Sigmund et Maute ont fait le point sur l'optimisation topologique, qui laisse le calcul décider où mettre la matière et produit des formes qui ressemblent à de l'os. Merchant et ses collègues ont annoncé des centaines de milliers de structures cristallines nouvelles trouvées par apprentissage. Dans les deux cas, l'écart entre ce que le calcul annonce et ce qui existe à la fin reste la vraie question.</p>
 
-  <h3>Laisser le calcul placer la matière dans une pièce mécanique</h3>
-  <p>On fixe les charges, les appuis et le volume disponible, et l'algorithme enlève la matière inutile. Le résultat est léger, et souvent imprimable en trois dimensions.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Protéger une pièce optimisée des charges que personne n'a déclarées</h3>
+  <p>L'optimisation topologique retire toute la matière qui ne sert pas aux charges qu'on lui a données. Le résultat est optimal pour ces charges-là, et fragile pour toutes les autres. Or une pièce réelle est serrée dans un étau à l'assemblage, secouée pendant le transport, parfois tombée. Aucune de ces sollicitations n'est dans le cahier des charges, et c'est exactement là que la pièce optimisée casse.</p>
+  <p>Le verrou est que la méthode exploite à fond une liste de charges que l'ingénieur sait incomplète, sans aucun garde-fou contre ce qu'il a oublié. L'hypothèse à tester est qu'une mesure de fragilité aux charges non déclarées se calcule pour un coût faible et prédit les ruptures observées en service. Le résultat qui trancherait est une série de pièces optimisées avec et sans cette mesure, poussées jusqu'à la rupture sur des cas de charge délibérément absents du cahier des charges.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Poser un cas de charge simple et le résoudre.</li>
-    <li>Imprimer la pièce et la tester en vrai.</li>
-    <li>Comparer la masse et la tenue à une pièce dessinée classiquement.</li>
+    <li>Recueillir auprès d'ateliers les sollicitations réelles qui n'entrent jamais dans les modèles.</li>
+    <li>Construire la mesure de fragilité et vérifier qu'elle se calcule assez vite pour être utilisée.</li>
+    <li>Fabriquer les deux séries de pièces et les casser.</li>
   </ol>
 
-  <h3>Prédire si une structure annoncée stable peut réellement être fabriquée</h3>
-  <p>GNoME a proposé des centaines de milliers de structures cristallines stables, et quelques centaines seulement ont été synthétisées. L'écart entre stable sur le papier et fabricable en vrai est le verrou.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Séparer ce qui est stable dans un calcul de ce qui est fabricable dans un laboratoire</h3>
+  <p>Les grandes campagnes de découverte de matériaux annoncent des centaines de milliers de structures stables. Stable y signifie stable dans un calcul d'énergie, à température nulle, sans défaut, sans solvant et sans chemin de synthèse. Pouvoir être fabriqué est une propriété tout autre, bien plus rare, et l'écart entre les deux n'est pas chiffré. Un laboratoire qui reçoit cette liste n'a aucun moyen de savoir par où commencer.</p>
+  <p>Le verrou est que le critère optimisé et le critère utile ne coïncident pas, et que le second n'a pas de modèle. L'hypothèse à tester est qu'un prédicteur de synthétisabilité, appris sur l'historique de ce qui a réellement été fabriqué et de ce qui a été tenté sans succès, réordonne complètement ces listes. Le résultat qui trancherait est ce prédicteur validé sur des composés synthétisés après sa date d'apprentissage, donc qu'il ne pouvait pas connaître.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Rassembler les cas où la synthèse a été tentée, réussie ou non.</li>
-    <li>Chercher ce qui distingue les structures fabriquées des autres.</li>
-    <li>Dire franchement ce que la prédiction ne peut pas trancher.</li>
+    <li>Reconstituer l'historique des synthèses réussies et des tentatives échouées, qui est peu publié.</li>
+    <li>Construire le prédicteur et le valider sur une période postérieure à son apprentissage.</li>
+    <li>Faire tenter en laboratoire quelques candidats réordonnés, et publier le résultat quel qu'il soit.</li>
   </ol>
 
-  <h3>Copier une structure du vivant plutôt que la dessiner</h3>
-  <p>L'os, la coquille, le bambou tiennent par leur structure interne et non par la masse. Les reproduire demande de les mesurer d'abord.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Transférer la règle de croissance du vivant plutôt que sa forme finale</h3>
+  <p>S'inspirer du vivant consiste le plus souvent à copier une géométrie&nbsp;: la section d'un os, le nid d'abeille, la nervure d'une feuille. Ce qu'on ne copie pas, c'est le processus qui l'a produite, et surtout le gradient de matière qu'il laisse&nbsp;: un os n'est pas homogène, sa densité suit l'histoire des charges qu'il a subies. Une pièce imprimée à la géométrie de l'os, mais homogène, n'a pas les propriétés de l'os.</p>
+  <p>Le verrou est que la performance vient de l'organisation locale de la matière, et que seule la forme globale est transférée. L'hypothèse à tester est qu'une pièce conçue en appliquant la règle de croissance, et non en copiant la forme obtenue, l'emporte à masse égale, et que l'écart se chiffre. Le résultat qui trancherait est l'essai mécanique comparatif entre les deux approches, sur des pièces de même masse et de même procédé de fabrication.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Relever la structure interne d'un matériau naturel.</li>
-    <li>En tirer un motif reproductible à l'impression.</li>
-    <li>Comparer la tenue mécanique du motif copié et du motif optimisé par calcul.</li>
+    <li>Formuler la règle de croissance de façon à pouvoir l'appliquer à une pièce technique.</li>
+    <li>Vérifier que le procédé de fabrication sait réaliser le gradient obtenu.</li>
+    <li>Comparer mécaniquement les deux pièces, à masse et procédé identiques.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -1641,44 +1650,48 @@ footer p+p{margin-top:8px}
     <li>Sigmund et Maute, 2013. <a lang="en" href="https://doi.org/10.1007/s00158-013-0978-6" target="_blank" rel="noopener noreferrer">Topology optimization approaches: a comparative review</a>. <span class="venue">Structural and Multidisciplinary Optimization.</span></li>
     <li>Merchant et al., 2023. <a lang="en" href="https://doi.org/10.1038/s41586-023-06735-9" target="_blank" rel="noopener noreferrer">Scaling deep learning for materials discovery</a>. <span class="venue">Nature.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">topology optimization, generative design, materials discovery, synthesizability prediction, bio-inspired structures</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">topology optimization, robust design, unmodelled load cases, materials discovery, synthesizability, functionally graded materials, bio-inspired design</span>.</p>
 </section>
 
 <section id="biodiversite" aria-labelledby="biodiversite-t">
   <h2 id="biodiversite-t">L'écoute du vivant et la biodiversité</h2>
   <p class="disc">Écologie et traitement du signal</p>
-  <p>Un micro posé en forêt, un piège photographique, un satellite&nbsp;: compter les espèces demande aujourd'hui de traiter des années d'enregistrement. BirdNET reconnaît près d'un millier d'espèces d'oiseaux au chant. Le travail de terrain reste nécessaire pour savoir ce que ces chiffres valent.</p>
+  <p>Un micro posé en forêt, un piège photographique, un satellite. Kahl et ses collègues ont mis avec BirdNET la reconnaissance de près d'un millier d'espèces d'oiseaux entre toutes les mains, Tuia et ses collègues ont dressé le paysage de ce que l'apprentissage apporte à la conservation. Reconnaître une espèce est devenu facile. Compter une population ne l'est pas, et ce n'est pas la même question.</p>
 
-  <h3>Compter les espèces d'un site à partir d'un enregistrement continu</h3>
-  <p>Un micro laissé plusieurs semaines produit des milliers d'heures. Le modèle trie, mais il se trompe davantage sur les espèces rares, qui sont justement celles qu'on cherche.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Passer des détections à une population, puisque c'est la population qui est demandée</h3>
+  <p>Un détecteur acoustique se mesure en détections correctes par extrait. Un écologue, lui, a besoin d'un effectif ou d'un taux d'occupation, et pour passer de l'un à l'autre il faut connaître la détectabilité&nbsp;: la probabilité qu'un individu présent soit entendu. Elle varie selon l'espèce, la saison, le vent, la distance et l'heure. Un détecteur plus performant peut donc donner une estimation de population plus fausse, si ce qu'il gagne se concentre sur les espèces déjà bien détectées.</p>
+  <p>Le verrou est que deux communautés optimisent deux grandeurs reliées par un facteur inconnu, et que personne ne traite la chaîne complète. L'hypothèse à tester est qu'un modèle conjoint de détection et de détectabilité produit des estimations dont l'erreur est énonçable, et que l'amélioration brute du détecteur n'améliore pas toujours l'estimation. Le résultat qui trancherait est la comparaison à des comptages de référence obtenus par les méthodes classiques sur les mêmes sites et les mêmes jours.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Installer des micros et récupérer les enregistrements.</li>
-    <li>Confronter le relevé automatique à un relevé fait par un ornithologue.</li>
-    <li>Mesurer l'écart espèce par espèce, en particulier pour les rares.</li>
+    <li>Monter un site où comptage classique et enregistrement continu coexistent une année.</li>
+    <li>Construire le modèle conjoint et établir l'incertitude de ses estimations.</li>
+    <li>Montrer dans quels cas un meilleur détecteur dégrade l'estimation de population.</li>
   </ol>
 
-  <h3>Trier des millions de photos de pièges automatiques</h3>
-  <p>La plupart des photos sont vides, déclenchées par le vent. Le premier gain vient du tri, avant toute identification.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Dire quelle part des photographies il faut vérifier pour garantir le comptage</h3>
+  <p>Les pièges photographiques produisent des millions d'images, et un classifieur les trie en quelques heures. Pourtant les équipes revérifient tout, parce qu'une publication ne peut pas reposer sur un comptage non vérifié. L'automatisation ne fait alors gagner aucun temps&nbsp;: elle ajoute une étape à un travail qui reste entier.</p>
+  <p>Le verrou n'est pas la qualité du classifieur, c'est l'absence de garantie&nbsp;: rien ne permet de dire que le comptage automatique est à tant près. L'hypothèse à tester est qu'un plan d'échantillonnage de vérification, choisi en fonction de ce que le modèle juge incertain, donne une borne d'erreur garantie en ne relisant qu'une petite fraction des images. Le résultat qui trancherait est cette borne tenue sur des jeux réels, avec le temps humain réellement consommé mis en face.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Chiffrer la part de photos vides sur un jeu réel.</li>
-    <li>Évaluer un tri automatique, en comptant ce qu'il jette à tort.</li>
-    <li>Estimer le temps de travail économisé.</li>
+    <li>Formuler la garantie que les écologues accepteraient de publier.</li>
+    <li>Construire le plan de vérification qui la tient, et le prouver.</li>
+    <li>L'appliquer sur une campagne réelle et mesurer le temps humain économisé.</li>
   </ol>
 
-  <h3>Détecter une espèce qui n'était pas dans les données d'entraînement</h3>
-  <p>Un modèle sait classer ce qu'il a vu. Face à une espèce inconnue, il range dans la case la plus proche sans le dire.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Mesurer ce que les réglages d'enregistrement font perdre sur les espèces rares</h3>
+  <p>Des années d'audio ne se stockent pas entières. On règle donc une fréquence d'échantillonnage, une compression, un seuil de déclenchement, et ces choix sont faits par les techniciens qui posent le matériel, sans que leur effet ait été mesuré. Or ce que la compression dégrade en premier, ce sont les sons faibles et lointains, c'est-à-dire précisément les indices des espèces rares, qui sont la raison d'être du dispositif.</p>
+  <p>Le verrou est qu'une décision de terrain, jamais présentée comme scientifique, détermine ce que la campagne pourra détecter. L'hypothèse à tester est que les réglages courants coûtent une part mesurable des détections d'espèces rares, et qu'un autre choix la récupère sans augmenter le stockage. Le résultat qui trancherait est une campagne en double enregistrement, brut et compressé, sur les mêmes micros, avec le compte des espèces rares perdues.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Retirer volontairement une espèce de l'entraînement.</li>
-    <li>Mesurer ce que le modèle en fait.</li>
-    <li>Tester des méthodes qui refusent de répondre.</li>
+    <li>Installer le double enregistrement sur des sites où des espèces rares sont attendues.</li>
+    <li>Chiffrer la perte réglage par réglage, espèce par espèce.</li>
+    <li>Proposer un réglage de référence et le faire adopter par des réseaux d'observation.</li>
   </ol>
 
-  <h4>Où trouver des outils</h4>
+  <h4>Où trouver des données</h4>
   <ul class="refs">
-    <li><a lang="en" href="https://birdnet.cornell.edu/" target="_blank" rel="noopener noreferrer">BirdNET</a>, identification d'oiseaux au chant, par le Cornell Lab of Ornithology.</li>
+    <li><a lang="en" href="https://xeno-canto.org/" target="_blank" rel="noopener noreferrer">Xeno-canto</a>, enregistrements d'oiseaux du monde entier versés par des amateurs et des chercheurs.</li>
+    <li><a lang="en" href="https://lila.science/" target="_blank" rel="noopener noreferrer">LILA BC</a>, jeux d'images de pièges photographiques en accès libre.</li>
   </ul>
 
   <h4>À lire</h4>
@@ -1686,7 +1699,7 @@ footer p+p{margin-top:8px}
     <li>Kahl et al., 2021. <a lang="en" href="https://doi.org/10.1016/j.ecoinf.2021.101236" target="_blank" rel="noopener noreferrer">BirdNET: a deep learning solution for avian diversity monitoring</a>. <span class="venue">Ecological Informatics.</span></li>
     <li>Tuia et al., 2022. <a lang="en" href="https://doi.org/10.1038/s41467-022-27980-y" target="_blank" rel="noopener noreferrer">Perspectives in machine learning for wildlife conservation</a>. <span class="venue">Nature Communications.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">bioacoustics, passive acoustic monitoring, camera traps, species distribution, open-set recognition</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">passive acoustic monitoring, occupancy models, detectability, camera traps, verification sampling, error bounds, audio compression artefacts</span>.</p>
 </section>
 
     <section class="group" id="terrains" aria-labelledby="terrains-t">
@@ -1706,127 +1719,136 @@ footer p+p{margin-top:8px}
     </section>
 
 <section id="sport" aria-labelledby="sport-t">
-    <h2 id="sport-t">Le mouvement et la performance sportive</h2>
-    <p class="disc">Intelligence artificielle</p>
-    <p>Une simple vidéo suffit aujourd'hui à estimer la posture d'une personne. Avec des capteurs portés, on peut suivre la charge d'entraînement. L'enjeu est d'en tirer des mesures fiables hors du laboratoire, et d'éviter les blessures.</p>
+  <h2 id="sport-t">Le mouvement et la performance sportive</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Cao et ses collègues avec OpenPose, Mathis et ses collègues avec DeepLabCut ont rendu l'estimation de posture accessible sans marqueur et sans laboratoire. Seshadri et ses collègues ont fait le point sur les capteurs portés et la charge d'entraînement. Un téléphone suffit désormais à produire une mesure. Rien ne dit encore ce que cette mesure vaut, ni ce qu'on a le droit d'en conclure.</p>
 
-    <h3>Mesurer un angle articulaire sur une vidéo de téléphone, et dire à quelle erreur près</h3>
-    <p>L'analyse du mouvement en laboratoire demande des caméras et des marqueurs. Une vidéo simple serait accessible à tous, mais elle est moins précise.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Comparer une mesure par vidéo à une mesure de référence.</li>
-      <li>Étudier l'effet de l'angle de vue, de la lumière et des vêtements.</li>
-      <li>Définir à quel point la mesure est utilisable pour un suivi.</li>
-    </ol>
+  <h3>Dire à un kinésithérapeute à combien de degrés près son téléphone mesure</h3>
+  <p>L'estimation de posture se rapporte en erreur moyenne sur la position des points, en pixels. Un rééducateur n'a que faire des pixels&nbsp;: il décide d'après un angle articulaire, et il lui faut savoir si c'est à deux degrés près ou à quinze. Or le passage des points à l'angle dépend entièrement de l'orientation de la caméra&nbsp;: un segment vu en raccourci donne un angle faux même quand les points sont parfaits.</p>
+  <p>Le verrou est que l'incertitude utile n'est pas celle qui est publiée, et qu'elle dépend d'une géométrie de prise de vue qui change à chaque enregistrement. L'hypothèse à tester est que l'erreur angulaire se borne à partir de la seule géométrie, donc que l'appareil peut dire de lui-même quand la prise de vue est inexploitable et comment la corriger. Le résultat qui trancherait est cette borne confrontée à un système à marqueurs de laboratoire, sur des prises de vue volontairement mauvaises.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Établir la relation entre géométrie de prise de vue et erreur angulaire.</li>
+    <li>Construire la borne et l'avertissement à l'utilisateur, utilisable sur un téléphone.</li>
+    <li>Valider contre un système à marqueurs, y compris dans de mauvaises conditions.</li>
+  </ol>
 
-    <h3>Relier la charge d'entraînement mesurée au risque de blessure, sans promettre plus que les données</h3>
-    <p>Les capteurs mesurent la charge externe, ce que le corps produit, et la charge interne, ce qu'il subit. Relier ces mesures au risque de blessure reste difficile.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Construire un suivi de charge à partir de capteurs simples.</li>
-      <li>Étudier les méthodes qui existent et leurs limites statistiques.</li>
-      <li>Évaluer avec un club, sur une saison.</li>
-    </ol>
+  <h3>Montrer que les mêmes données de charge d'entraînement soutiennent des conclusions opposées</h3>
+  <p>Relier la charge d'entraînement au risque de blessure est l'une des promesses les plus répandues du domaine, et l'une des plus discutées. La blessure est un événement rare, les effectifs sont petits, et les choix de modélisation sont nombreux&nbsp;: fenêtre de calcul, découpage en groupes, traitement des blessures répétées, définition même de la blessure. Chacun de ces choix est défendable, et ils ne mènent pas au même résultat.</p>
+  <p>Le verrou est que la conclusion est déterminée par la chaîne d'analyse plutôt que par les données, et que les articles ne publient qu'une chaîne parmi des milliers. L'hypothèse à tester est qu'en explorant systématiquement toutes les chaînes défendables, l'effet annoncé disparaît dans la dispersion. Le résultat qui trancherait est cette exploration menée sur une cohorte réelle, avec la distribution complète des conclusions possibles mise en regard de celle qui a été publiée.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Recenser les choix d'analyse défendables auprès des praticiens du domaine.</li>
+    <li>Explorer l'ensemble de ces choix sur une cohorte et observer la dispersion.</li>
+    <li>Établir ce qu'il faudrait comme effectif pour qu'une conclusion soit possible.</li>
+  </ol>
 
-    <h3>Donner un retour en temps réel pendant l'effort sans gêner le geste</h3>
-    <p>Un retour immédiat sur la posture ou le geste peut aider à progresser. Il doit être juste, compréhensible et ne pas gêner.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Détecter un défaut de geste en temps réel.</li>
-      <li>Choisir la forme du retour&nbsp;: son, vibration, image.</li>
-      <li>Mesurer l'effet réel sur l'apprentissage du geste.</li>
-    </ol>
+  <h3>Vérifier que le geste tient encore quand on retire le retour en temps réel</h3>
+  <p>Un retour pendant l'effort, par le son ou la vibration, corrige le geste à l'instant même. Les études le montrent bien. Elles mesurent presque toutes la correction immédiate, pendant que le retour est actif. Or l'apprentissage moteur enseigne depuis longtemps qu'un retour constant crée une dépendance&nbsp;: le geste se tient tant que l'appareil parle, et se défait dès qu'il se tait.</p>
+  <p>Le verrou est que la grandeur mesurée, la correction immédiate, peut aller à l'inverse de la grandeur voulue, qui est la rétention. L'hypothèse à tester est qu'un retour intermittent, puis espacé, donne une correction immédiate moindre et une rétention supérieure, et que le rythme d'espacement s'optimise. Le résultat qui trancherait est un test de rétention plusieurs semaines après le retrait de l'appareil, qui est la seule mesure qui intéresse celui qui s'entraîne.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Monter le protocole avec test de rétention différé, et non une seule séance.</li>
+    <li>Comparer retour constant, intermittent et espacé.</li>
+    <li>Optimiser le rythme et vérifier le gain sur un public qui n'est pas sportif de haut niveau.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Cao et al. <a lang="en" href="https://arxiv.org/abs/1812.08008" target="_blank" rel="noopener noreferrer">OpenPose: realtime multi-person 2D pose estimation using part affinity fields</a>. <span class="venue">Prépublication arXiv&nbsp;; la première version est parue à CVPR 2017.</span></li>
-      <li>Mathis et al., 2018. <a lang="en" href="https://doi.org/10.1038/s41593-018-0209-y" target="_blank" rel="noopener noreferrer">DeepLabCut: markerless pose estimation of user-defined body parts with deep learning</a>. <span class="venue">Nature Neuroscience.</span></li>
-      <li>Seshadri et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41746-019-0149-2" target="_blank" rel="noopener noreferrer">Wearable sensors for monitoring the internal and external workload of the athlete</a>. <span class="venue">npj Digital Medicine.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">human pose estimation, markerless motion capture, athlete workload monitoring, injury prediction</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Mathis et al., 2018. <a lang="en" href="https://doi.org/10.1038/s41593-018-0209-y" target="_blank" rel="noopener noreferrer">DeepLabCut: markerless pose estimation of user-defined body parts with deep learning</a>. <span class="venue">Nature Neuroscience.</span></li>
+    <li>Seshadri et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41746-019-0149-2" target="_blank" rel="noopener noreferrer">Wearable sensors for monitoring the internal and external workload of the athlete</a>. <span class="venue">npj Digital Medicine.</span></li>
+    <li>Cao et al., 2019. <a lang="en" href="https://doi.org/10.1109/TPAMI.2019.2929257" target="_blank" rel="noopener noreferrer">OpenPose: realtime multi-person 2D pose estimation using part affinity fields</a>. <span class="venue">IEEE TPAMI.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">markerless motion capture, joint angle error, camera geometry, training load, injury risk, multiverse analysis, augmented feedback, motor learning retention</span>.</p>
 </section>
 
 <section id="protheses" aria-labelledby="protheses-t">
-    <h2 id="protheses-t">Prothèses, robotique et interfaces cerveau-machine</h2>
-    <p class="disc">Intelligence artificielle</p>
-    <p>Commander une prothèse ou un bras robotisé par les signaux du corps est un des sujets où l'ingénierie rencontre directement la personne. Les démonstrations existent depuis des années&nbsp;; l'usage quotidien reste difficile.</p>
+  <h2 id="protheses-t">Prothèses, robotique et interfaces cerveau-machine</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Farina et ses collègues ont posé ce qu'on peut extraire du signal musculaire de surface pour commander une prothèse de membre supérieur, Hochberg et ses collègues ont montré une personne tétraplégique saisir un objet avec un bras robotisé commandé par le cerveau, Willett et ses collègues ont atteint une vitesse d'écriture inédite par décodage de l'intention d'écrire à la main. Les démonstrations sont remarquables, et le taux d'abandon des prothèses myoélectriques reste élevé. C'est cet écart-là qui mérite une thèse.</p>
 
-    <h3>Garder une commande myoélectrique stable quand l'électrode bouge et que la peau change</h3>
-    <p>Les signaux musculaires changent avec la fatigue, la sueur et la position du brassard. Une commande qui marche en laboratoire peut échouer le lendemain.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Quantifier la dérive des performances sur plusieurs jours.</li>
-      <li>Adapter le modèle en continu, sans redemander à l'utilisateur.</li>
-      <li>Évaluer avec des personnes amputées, sur des tâches du quotidien.</li>
-    </ol>
+  <h3>Prendre comme critère le nombre d'interruptions par jour, pas la précision du décodeur</h3>
+  <p>Une électrode de surface se déplace, la peau transpire, le manchon bouge, et la commande se dégrade. La réponse du domaine est le recalibrage, étudié comme un problème d'adaptation. La plainte de la personne appareillée est tout autre&nbsp;: elle ne dit pas que le décodeur est imprécis, elle dit qu'elle doit s'arrêter plusieurs fois par jour, au milieu de ce qu'elle faisait, pour refaire des gestes devant un écran.</p>
+  <p>Le verrou est que la grandeur optimisée est la précision, et que la grandeur qui décide de l'abandon est le nombre d'interruptions et leur moment. Personne ne la mesure. L'hypothèse à tester est que le budget d'interruptions acceptable se recueille auprès des personnes appareillées, qu'il est très inférieur à ce que les systèmes imposent, et que concevoir sous ce budget change la méthode retenue. Le résultat qui trancherait est un usage à domicile sur plusieurs semaines, où le budget fixé par l'utilisateur est tenu ou ne l'est pas.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Recueillir le budget d'interruptions acceptable auprès de personnes appareillées.</li>
+    <li>Concevoir le recalibrage sous cette contrainte, quitte à perdre en précision.</li>
+    <li>Mesurer à domicile, sur des semaines, et non en séances de laboratoire.</li>
+  </ol>
 
-    <h3>Rendre une sensation de toucher par stimulation, et mesurer ce qu'elle change pour la préhension</h3>
-    <p>Sans retour sensoriel, il faut regarder sa prothèse pour s'en servir. Un retour, même simple, peut changer l'usage.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Concevoir un retour par vibration ou pression.</li>
-      <li>Mesurer son effet sur la précision des gestes.</li>
-      <li>Étudier comment la personne l'apprend dans le temps.</li>
-    </ol>
+  <h3>Chercher le bénéfice du retour tactile là où il existe, c'est-à-dire quand les yeux sont pris</h3>
+  <p>Rendre une sensation de toucher par stimulation améliore la préhension dans les essais publiés. Ces essais se font en laboratoire, sur une tâche unique, l'objet sous les yeux. Or une personne appareillée regarde rarement sa main&nbsp;: elle parle, elle marche, elle surveille autre chose. C'est précisément quand le regard est occupé que le toucher devrait servir, et c'est la situation que les protocoles excluent.</p>
+  <p>Le verrou est que le protocole annule l'effet qu'il cherche, en laissant la vision compenser. L'hypothèse à tester est que le bénéfice du retour tactile apparaît surtout en double tâche, et que les études existantes le sous-estiment pour cette raison. Le résultat qui trancherait est un protocole en double tâche, mené au domicile, où le bénéfice se mesure sur la force de serrage et le nombre d'objets lâchés ou écrasés.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Construire un protocole en double tâche réaliste, avec des personnes appareillées.</li>
+    <li>Mesurer le bénéfice avec et sans occupation du regard.</li>
+    <li>Reprendre les résultats publiés à la lumière de cet effet.</li>
+  </ol>
 
-    <h3>Décoder une intention de mouvement sans réentraîner le décodeur tous les jours</h3>
-    <p>Hochberg et al., puis Willett et al., ont montré qu'on peut commander un bras ou écrire du texte à partir de signaux du cortex. Le décodage doit rester stable dans le temps.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Étudier la stabilité d'un décodeur d'un jour à l'autre.</li>
-      <li>Réduire le temps de calibration.</li>
-      <li>Travailler sur des capteurs non invasifs, moins précis mais plus accessibles.</li>
-    </ol>
+  <h3>Distinguer ce qui dérive dans le signal de ce que la personne est en train d'apprendre</h3>
+  <p>Un décodeur se dégrade de jour en jour et on le réapprend. Cette dérive est traitée comme un bruit à compenser. Une part d'elle n'en est pas un&nbsp;: c'est la personne qui apprend, qui change sa façon de contracter parce qu'elle a compris ce qui marche. Adapter le décodeur à quelqu'un qui apprend, c'est le faire courir derrière une cible qui bouge pour une bonne raison, et les deux apprentissages peuvent se contrarier jusqu'à l'instabilité.</p>
+  <p>Le verrou est que l'adaptation du décodeur et l'apprentissage de l'utilisateur forment une boucle dont personne n'a caractérisé les régimes. L'hypothèse à tester est qu'il existe un régime stable et un régime instable, séparés par une frontière qui dépend du rythme d'adaptation, et que cette frontière se calcule. Le résultat qui trancherait est un décodeur réglé pour rester du bon côté, suivi sur des mois chez les mêmes personnes, contre un décodeur adapté au rythme habituel.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Modéliser la boucle entre l'adaptation du décodeur et l'apprentissage de la personne.</li>
+    <li>Caractériser les régimes et la frontière entre eux.</li>
+    <li>Éprouver le réglage sur plusieurs mois, chez les mêmes utilisateurs.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Farina et al., 2014. <a lang="en" href="https://doi.org/10.1109/TNSRE.2014.2305111" target="_blank" rel="noopener noreferrer">The extraction of neural information from the surface EMG for the control of upper-limb prostheses: emerging avenues and challenges</a>. <span class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering.</span></li>
-      <li>Hochberg et al., 2012. <a lang="en" href="https://doi.org/10.1038/nature11076" target="_blank" rel="noopener noreferrer">Reach and grasp by people with tetraplegia using a neurally controlled robotic arm</a>. <span class="venue">Nature.</span></li>
-      <li>Willett et al., 2021. <a lang="en" href="https://doi.org/10.1038/s41586-021-03506-2" target="_blank" rel="noopener noreferrer">High-performance brain-to-text communication via handwriting</a>. <span class="venue">Nature.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">myoelectric control, prosthesis, haptic feedback, brain-computer interface, decoder stability</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Hochberg et al., 2012. <a lang="en" href="https://doi.org/10.1038/nature11076" target="_blank" rel="noopener noreferrer">Reach and grasp by people with tetraplegia using a neurally controlled robotic arm</a>. <span class="venue">Nature.</span></li>
+    <li>Farina et al., 2014. <a lang="en" href="https://doi.org/10.1109/TNSRE.2014.2305111" target="_blank" rel="noopener noreferrer">The extraction of neural information from the surface EMG for the control of upper-limb prostheses</a>. <span class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering.</span></li>
+    <li>Willett et al., 2021. <a lang="en" href="https://doi.org/10.1038/s41586-021-03506-2" target="_blank" rel="noopener noreferrer">High-performance brain-to-text communication via handwriting</a>. <span class="venue">Nature.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">myoelectric control, electrode shift, recalibration burden, prosthesis abandonment, sensory feedback, dual task, co-adaptation stability, brain-computer interface</span>.</p>
 </section>
 
 <section id="sciences" aria-labelledby="sciences-t">
-    <h2 id="sciences-t">L'IA pour les sciences et l'environnement</h2>
-    <p class="disc">Intelligence artificielle</p>
-    <p>L'apprentissage sert aussi d'outil de découverte&nbsp;: prédire la forme d'une protéine, trouver une molécule, mieux comprendre le climat. Ici, la question n'est pas seulement la précision, mais ce que le modèle apprend vraiment du phénomène.</p>
+  <h2 id="sciences-t">L'IA pour les sciences et l'environnement</h2>
+  <p class="disc">Intelligence artificielle</p>
+  <p>Jumper et ses collègues ont changé la biologie structurale avec AlphaFold, Stokes et ses collègues ont trouvé un antibiotique par criblage appris, Reichstein et ses collègues ont posé la question de ce que l'apprentissage apporte à la compréhension du système Terre, Rolnick et ses collègues ont recensé les usages possibles contre le changement climatique. Trois questions reviennent dans tous ces travaux, et aucune n'est tranchée.</p>
 
-    <h3>Contraindre un réseau de neurones par les équations du domaine, et mesurer ce qu'on y gagne</h3>
-    <p>Un modèle purement statistique peut donner des résultats impossibles physiquement. Reichstein et al. proposent de combiner les deux approches.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Imposer au modèle des contraintes physiques connues.</li>
-      <li>Comparer à un modèle classique sur une même tâche.</li>
-      <li>Vérifier ce qui se passe hors du domaine appris.</li>
-    </ol>
+  <h3>Imposer la conservation par construction, et regarder ce que donne une longue intégration</h3>
+  <p>On contraint un réseau par les équations du domaine en ajoutant une pénalité quand il s'en écarte. Le modèle ne respecte alors les lois de conservation qu'approximativement, et de combien n'est presque jamais rapporté. Sur une prévision courte cela ne se voit pas. Sur une intégration longue, en climat ou en mécanique des fluides, l'écart s'accumule et le modèle dérive vers un état qui n'a plus de sens physique.</p>
+  <p>Le verrou est qu'une contrainte molle ne donne aucune garantie sur l'horizon qui intéresse justement l'utilisateur. L'hypothèse à tester est que la conservation peut être imposée par la structure même du modèle, à un coût en précision à court terme qu'il faut chiffrer, et que le comportement en intégration longue en est qualitativement changé. Le résultat qui trancherait est une intégration très longue où le modèle à contrainte molle dérive et le modèle à contrainte structurelle ne dérive pas.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Mesurer la violation réelle des modèles à contrainte molle publiés, qui n'est pas rapportée.</li>
+    <li>Construire la contrainte structurelle et chiffrer ce qu'elle coûte à court terme.</li>
+    <li>Comparer sur des intégrations longues, jusqu'à l'horizon qui intéresse les utilisateurs.</li>
+  </ol>
 
-    <h3>Trier des molécules candidates par apprentissage, puis vérifier les meilleures en laboratoire</h3>
-    <p>Stokes et al. ont trouvé un antibiotique en criblant des millions de molécules avec un réseau de neurones. La difficulté est de valider les candidats en laboratoire.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Entraîner un modèle de criblage sur des données publiques.</li>
-      <li>Choisir quels candidats tester en priorité.</li>
-      <li>Travailler avec un laboratoire pour la validation.</li>
-    </ol>
+  <h3>Mesurer le taux de succès d'un criblage là où personne n'a encore cherché</h3>
+  <p>Un modèle de criblage se valide en vérifiant qu'il retrouve les molécules actives connues. Ces molécules connues sont le produit de campagnes passées, menées sur les familles chimiques que l'on explorait alors. Le modèle est donc récompensé pour redécouvrir ce qu'on avait déjà regardé, et son taux de succès annoncé ne dit rien de ce qu'il donnera sur une chimie nouvelle, qui est pourtant la seule raison de l'employer.</p>
+  <p>Le verrou est que la validation rétrospective est biaisée par l'histoire de la recherche elle-même. L'hypothèse à tester est que le taux de succès chute fortement sur un espace chimique délibérément éloigné des campagnes passées, et que c'est ce chiffre-là dont un laboratoire a besoin pour décider d'investir. Le résultat qui trancherait est une campagne prospective sur un espace choisi pour sa distance, avec le taux de confirmation en paillasse publié même s'il est mauvais.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Définir et mesurer la distance d'un espace chimique aux campagnes passées.</li>
+    <li>Monter la campagne prospective avec un laboratoire, et s'engager à publier le résultat.</li>
+    <li>Comparer le taux obtenu à celui qu'annonçait la validation rétrospective.</li>
+  </ol>
 
-    <h3>Mettre le gain climatique d'un usage de l'IA en face du coût de calcul qu'il demande</h3>
-    <p>Rolnick et al. recensent les usages de l'apprentissage pour le climat. Chaque usage demande de vérifier le bénéfice net, le calcul ayant lui-même un coût.</p>
-    <p class="parts-t">Les parties possibles</p>
-    <ol class="parts">
-      <li>Choisir un usage précis, par exemple la prévision d'énergie.</li>
-      <li>Relever le gain obtenu et le coût du calcul.</li>
-      <li>Travailler avec les personnes du domaine.</li>
-    </ol>
+  <h3>Faire le bilan net d'un usage de l'IA pour le climat, gain annoncé contre calcul dépensé</h3>
+  <p>Les recensements d'usages de l'apprentissage contre le changement climatique sont nombreux et utiles. Presque aucun ne présente un bilan net. Le gain est potentiel, situé dans l'avenir, et dépend de l'adoption&nbsp;; le coût de calcul est réel, immédiat et mesurable. Les deux ne sont jamais mis dans la même colonne, ce qui laisse chacun croire ce qui l'arrange.</p>
+  <p>Le verrou est l'absence de méthode de bilan acceptée, avec ses hypothèses explicites et son incertitude. L'hypothèse à tester est qu'un tel bilan est calculable pour un ensemble d'usages bien délimités, et qu'une part non négligeable d'entre eux se révèle négative ou indiscernable de zéro. Le résultat qui trancherait est ce bilan, usage par usage, avec les hypothèses posées et l'incertitude affichée, publié y compris quand il dérange.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
+  <ol class="parts">
+    <li>Établir la méthode de bilan et la faire critiquer par des spécialistes de l'analyse de cycle de vie.</li>
+    <li>L'appliquer à une dizaine d'usages documentés, du plus au moins favorable.</li>
+    <li>Publier les bilans négatifs au même titre que les positifs.</li>
+  </ol>
 
-    <h4>À lire</h4>
-    <ul class="refs">
-      <li>Jumper et al., 2021. <a lang="en" href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener noreferrer">Highly accurate protein structure prediction with AlphaFold</a>. <span class="venue">Nature.</span></li>
-      <li>Stokes et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.cell.2020.01.021" target="_blank" rel="noopener noreferrer">A deep learning approach to antibiotic discovery</a>. <span class="venue">Cell.</span></li>
-      <li>Reichstein et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41586-019-0912-1" target="_blank" rel="noopener noreferrer">Deep learning and process understanding for data-driven Earth system science</a>. <span class="venue">Nature.</span></li>
-      <li>Rolnick et al., 2022. <a lang="en" href="https://doi.org/10.1145/3485128" target="_blank" rel="noopener noreferrer">Tackling climate change with machine learning</a>. <span class="venue">ACM Computing Surveys.</span></li>
-    </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">AI for science, physics-informed machine learning, molecular property prediction, climate change AI</span>.</p>
+  <h4>À lire</h4>
+  <ul class="refs">
+    <li>Stokes et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.cell.2020.01.021" target="_blank" rel="noopener noreferrer">A deep learning approach to antibiotic discovery</a>. <span class="venue">Cell.</span></li>
+    <li>Jumper et al., 2021. <a lang="en" href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener noreferrer">Highly accurate protein structure prediction with AlphaFold</a>. <span class="venue">Nature.</span></li>
+    <li>Reichstein et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41586-019-0912-1" target="_blank" rel="noopener noreferrer">Deep learning and process understanding for data-driven Earth system science</a>. <span class="venue">Nature.</span></li>
+    <li>Rolnick et al., 2022. <a lang="en" href="https://doi.org/10.1145/3485128" target="_blank" rel="noopener noreferrer">Tackling climate change with machine learning</a>. <span class="venue">ACM Computing Surveys.</span></li>
+  </ul>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">physics-informed neural networks, hard conservation constraints, long rollouts, virtual screening, prospective validation, chemical space distance, life cycle assessment, net climate balance</span>.</p>
 </section>
 
     <section class="group" id="physique" aria-labelledby="physique-t">
