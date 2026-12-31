@@ -1130,33 +1130,36 @@ footer p+p{margin-top:8px}
 <section id="parole" aria-labelledby="parole-t">
   <h2 id="parole-t">La parole et le son</h2>
   <p class="disc">Intelligence artificielle</p>
-  <p>Transcrire, reconnaître, séparer des voix. Les modèles récents apprennent d'abord sur des heures de son sans transcription, puis s'affinent sur peu de données annotées. Les langues et les accents peu représentés restent moins bien servis.</p>
+  <p>Baevski et ses collègues ont montré avec wav2vec&nbsp;2.0 qu'on pouvait apprendre sur du son brut puis affiner avec dix minutes de transcription seulement. Radford et ses collègues ont pris l'autre chemin, celui de la supervision faible à très grande échelle. Transcrire est donc devenu facile. Ce qui ne l'est pas, c'est de savoir ce que la transcription vaut dans la pièce où on s'en sert.</p>
 
-  <h3>Chiffrer l'écart de transcription entre accents, puis le réduire avec peu de données</h3>
-  <p>Common Voice réunit des enregistrements donnés par des bénévoles dans de nombreuses langues. C'est une base de départ pour les langues que les grands modèles couvrent mal.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Vérifier si l'écart entre accents mesuré sur de la lecture prédit l'écart en parole spontanée</h3>
+  <p>Ardila et ses collègues ont constitué Common Voice avec des bénévoles qui lisent des phrases. C'est la base sur laquelle se mesurent presque tous les écarts entre langues et entre accents. Or personne ne parle comme il lit. Une consultation, un appel, une réunion, c'est de l'hésitation, de la reprise, du chevauchement et du bruit de fond, et ces phénomènes ne se répartissent pas également selon les locuteurs.</p>
+  <p>Le verrou est qu'on ignore si l'écart mesuré en lecture prédit l'écart en situation, et il y a de bonnes raisons de penser qu'il le sous-estime, puisque les deux difficultés s'ajoutent sur les mêmes personnes. L'hypothèse à tester est que les deux écarts diffèrent, et que le classement des systèmes change en passant de l'un à l'autre. Le résultat qui trancherait est un corpus parallèle, les mêmes locuteurs enregistrés en lecture et en parole spontanée, qui permette enfin de comparer autre chose que deux populations différentes.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Chiffrer l'écart de qualité entre les langues ou les accents.</li>
-    <li>Affiner un modèle existant sur peu de données.</li>
-    <li>Vérifier que le gain tient sur des locuteurs jamais entendus.</li>
+    <li>Construire le corpus parallèle, avec le consentement et le cadre qu'il demande.</li>
+    <li>Mesurer les deux écarts sur les mêmes personnes et comparer les classements.</li>
+    <li>Chercher si l'écart en lecture permet malgré tout de prédire l'autre, et à quelle précision.</li>
   </ol>
 
-  <h3>Trouver combien de minutes transcrites suffisent pour affiner un modèle de parole auto-supervisé</h3>
-  <p>wav2vec 2.0 apprend sur du son brut, puis s'affine avec peu de transcriptions. C'est la même idée que pour les signaux physiologiques.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Empêcher qu'un détecteur de pathologie vocale reconnaisse en fait les locuteurs</h3>
+  <p>Les représentations apprises sur du son servent bien au-delà de la transcription&nbsp;: détecter une dysphonie, une maladie neurodégénérative, un état de fatigue. Elles encodent aussi très fortement l'identité du locuteur, puisque c'est l'information la plus constante d'un enregistrement. Un modèle entraîné sur quelques dizaines de patients peut donc apprendre à reconnaître ces patients plutôt que leur pathologie, et le montrer par une performance excellente qui s'effondre sur de nouvelles personnes.</p>
+  <p>Le verrou est double et c'est ce qui le rend intéressant&nbsp;: c'est à la fois un problème de validité et un problème de vie privée, puisqu'une représentation qui porte l'identité est une donnée identifiante. L'hypothèse à tester est que l'identité peut être retirée de la représentation à un coût mesurable en performance, et que ce coût est faible quand la pathologie laisse une trace acoustique réelle. Le résultat qui trancherait est un détecteur dont la performance tient sur des locuteurs jamais entendus après retrait de l'identité, là où elle s'effondrait avant.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Confronter l'affinage avec dix minutes, une heure et dix heures annotées.</li>
-    <li>Tester la représentation sur une autre tâche que la transcription.</li>
-    <li>Mesurer le coût de calcul du pré-entraînement.</li>
+    <li>Mesurer combien d'identité une représentation porte, et ce que les détecteurs publiés en utilisent.</li>
+    <li>Construire le retrait d'identité et tracer la courbe entre protection et performance.</li>
+    <li>Valider sur de nouveaux locuteurs, et vérifier le gain en ré-identification.</li>
   </ol>
 
-  <h3>Savoir ce que la séparation de voix fait gagner à la transcription d'une consultation</h3>
-  <p>Dans une salle de consultation ou une réunion, plusieurs personnes parlent en même temps. Séparer les voix conditionne tout le reste.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Mesurer la séparation des voix par les phrases attribuées à la bonne personne</h3>
+  <p>Dans une consultation, deux personnes parlent et se coupent. Les méthodes de séparation se comparent sur des grandeurs de signal, qui disent à quel point la voix extraite ressemble à la voix d'origine. Ce n'est pas ce qui compte ici. Ce qui compte est de savoir qui a dit quoi, parce qu'une phrase attribuée au mauvais interlocuteur, c'est un symptôme prêté au médecin ou une consigne prêtée au patient.</p>
+  <p>Le verrou est que la grandeur optimisée et la conséquence redoutée n'ont aucun lien établi, et que deux communautés travaillent chacune de leur côté sur une moitié du problème. L'hypothèse à tester est qu'en évaluant par le taux de phrases mal attribuées, le classement des méthodes change, et que les méthodes qui gagnent ne sont pas celles qui reconstruisent le mieux le signal. Le résultat qui trancherait est cette comparaison sur des enregistrements de consultation réels, avec la référence établie par des humains.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Comparer des méthodes de séparation sur des mélanges réels.</li>
-    <li>Quantifier l'effet de la séparation sur la transcription qui suit.</li>
-    <li>Traiter le cas des voix qui se ressemblent.</li>
+    <li>Définir le taux d'attribution erronée et établir une référence humaine.</li>
+    <li>Réévaluer les méthodes publiées avec cette grandeur.</li>
+    <li>Optimiser directement l'attribution et mesurer ce qu'on y gagne.</li>
   </ol>
 
   <h4>Où trouver des données</h4>
@@ -1170,39 +1173,42 @@ footer p+p{margin-top:8px}
     <li>Baevski et al., 2020. <a lang="en" href="https://proceedings.neurips.cc/paper/2020/hash/92d1e1eb1cd6f9fba3227870bb6d7f07-Abstract.html" target="_blank" rel="noopener noreferrer">wav2vec 2.0: a framework for self-supervised learning of speech representations</a>. <span class="venue">NeurIPS 2020.</span></li>
     <li>Radford et al., 2023. <a lang="en" href="https://proceedings.mlr.press/v202/radford23a.html" target="_blank" rel="noopener noreferrer">Robust speech recognition via large-scale weak supervision</a>. <span class="venue">ICML 2023.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">speech recognition, self-supervised speech, low-resource languages, speech separation</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">speech recognition, read versus spontaneous speech, accent gap, speaker disentanglement, voice privacy, speech separation, speaker attribution, diarization</span>.</p>
 </section>
 
 <section id="vision" aria-labelledby="vision-t">
   <h2 id="vision-t">La vision par ordinateur</h2>
   <p class="disc">Intelligence artificielle</p>
-  <p>Reconnaître, détecter, suivre. Deux familles d'architectures se partagent le terrain, les réseaux à convolution et les transformeurs d'images. Mais la question la plus coûteuse n'est pas de choisir entre elles&nbsp;: c'est de savoir sur quoi le modèle s'appuie réellement dans l'image.</p>
+  <p>Reconnaître, détecter, suivre. Les architectures ne manquent pas, des réseaux résiduels de He et ses collègues aux transformeurs d'images de Dosovitskiy et ses collègues. Les trois difficultés qui restent ne viennent pas d'elles&nbsp;: elles viennent de ce que contient le jeu de données et de la façon dont les images ont été prises.</p>
 
-  <h3>Savoir si un modèle reconnaît l'objet ou le fond de l'image</h3>
-  <p>Geirhos et al. appellent cela l'apprentissage de raccourcis&nbsp;: le modèle attrape une régularité du jeu de données au lieu de la chose à reconnaître. Il brille en test et s'effondre ailleurs.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Trouver les raccourcis auxquels personne n'a pensé</h3>
+  <p>Geirhos et ses collègues ont nommé le phénomène&nbsp;: un modèle attrape une régularité du jeu de données au lieu de la chose à reconnaître, brille en test et s'effondre ailleurs. Le fond plutôt que l'objet, la règle graduée plutôt que la lésion, le format du fichier plutôt que l'hôpital d'origine. Tous les raccourcis documentés l'ont été de la même manière&nbsp;: un chercheur a soupçonné quelque chose et l'a vérifié. On ne trouve donc que les raccourcis qu'on a eu l'idée de chercher.</p>
+  <p>Le verrou est l'absence de méthode de découverte, par opposition à la vérification. L'hypothèse à tester est qu'on peut chercher automatiquement, dans l'espace des transformations qui préservent l'étiquette pour un humain, celles qui font chuter le modèle, et que cette recherche révèle des raccourcis que personne n'avait formulés. Le résultat qui trancherait est que la méthode, lâchée sans indication sur des jeux de données dont les raccourcis sont connus et publiés, les retrouve, et en exhibe au moins un qui ne l'était pas et qu'un humain confirme.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Construire un jeu de test où le raccourci ne marche plus.</li>
-    <li>Voir de combien la performance tombe.</li>
-    <li>Remonter à l'étape de collecte qui a créé le raccourci.</li>
+    <li>Définir l'espace des transformations qui préservent l'étiquette, et le valider auprès d'humains.</li>
+    <li>Construire la recherche automatique et la faire retrouver les raccourcis connus.</li>
+    <li>La lancer sur des jeux de données en service et faire confirmer les trouvailles.</li>
   </ol>
 
-  <h3>Détecter les classes rares d'un jeu d'images, en regardant classe par classe plutôt qu'en moyenne</h3>
-  <p>Les jeux de données courants contiennent surtout des objets fréquents. Les classes rares sont celles qui comptent souvent le plus.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Distinguer une classe rare dans le monde d'une classe rare par la façon de collecter</h3>
+  <p>Les jeux d'images courants, COCO compris, ont une longue traîne&nbsp;: quelques classes très fréquentes, beaucoup de classes rares. Tout le domaine traite cette traîne comme une propriété du monde et la combat par rééquilibrage et augmentation. Or une bonne part de cette rareté vient de la collecte&nbsp;: ce qui a été photographié, ce qui a été proposé à l'annotation, ce que les annotateurs ont su nommer. Une classe absente parce qu'on ne l'a jamais photographiée ne se rattrape par aucune repondération, puisqu'il n'y a rien à repondérer.</p>
+  <p>Le verrou est que les deux causes se ressemblent dans les données et appellent des remèdes opposés&nbsp;: la première demande de mieux apprendre, la seconde demande de retourner collecter. L'hypothèse à tester est qu'elles se distinguent à partir des traces de la collecte, qui existent presque toujours et que personne n'exploite. Le résultat qui trancherait est deux jeux de données dont on connaît par construction l'origine de la traîne, sur lesquels le remède adapté fonctionne et le remède inadapté échoue, comme la méthode l'annonce.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Mesurer la qualité classe par classe, pas en moyenne.</li>
-    <li>Tester le rééquilibrage et l'augmentation de données.</li>
-    <li>Décider d'un seuil d'alerte selon le coût d'un oubli.</li>
+    <li>Reconstituer les traces de collecte de jeux de données existants et les comparer.</li>
+    <li>Construire le test qui sépare les deux causes de rareté.</li>
+    <li>Vérifier que le remède recommandé est le bon, sur des cas où la vérité est connue.</li>
   </ol>
 
-  <h3>Rattraper ce qu'un détecteur perd quand la caméra et l'éclairage changent</h3>
-  <p>Un modèle appris sur un matériel ne tient pas toujours sur un autre. C'est le même problème que le changement d'hôpital pour l'imagerie médicale.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Régler la caméra plutôt que réentraîner le modèle</h3>
+  <p>Quand un détecteur perd en qualité après un changement de matériel ou d'éclairage, le réflexe du domaine est d'adapter le modèle. Des mois de travail, des données du nouveau site, une nouvelle validation. Pendant ce temps, les paramètres d'acquisition de la caméra, le temps de pose, la balance des blancs, le niveau de compression, restent au réglage d'usine, alors qu'ils sont réglables en une heure par la personne qui est sur place.</p>
+  <p>Le verrou est que personne n'optimise conjointement l'acquisition et le modèle, parce que les deux appartiennent à des métiers différents et que les publications ne portent que sur le second. L'hypothèse à tester est qu'une recherche du bon réglage de caméra récupère une part substantielle de la performance perdue, pour un effort sans commune mesure avec un réentraînement. Le résultat qui trancherait est une installation réelle où l'on compare, à temps d'ingénieur égal, ce que rapporte le réglage de la caméra et ce que rapporte l'adaptation du modèle.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Construire un jeu de test volontairement différent.</li>
-    <li>Relever la perte et chercher d'où elle vient.</li>
-    <li>Tester des méthodes d'adaptation au nouveau matériel.</li>
+    <li>Caractériser l'effet des paramètres d'acquisition sur la performance, séparément du reste.</li>
+    <li>Construire une procédure de réglage utilisable par un technicien sur place.</li>
+    <li>Comparer les deux voies à temps d'ingénieur égal, sur une installation réelle.</li>
   </ol>
 
   <h4>Où trouver des données</h4>
@@ -1217,7 +1223,7 @@ footer p+p{margin-top:8px}
     <li>Geirhos et al., 2020. <a lang="en" href="https://doi.org/10.1038/s42256-020-00257-z" target="_blank" rel="noopener noreferrer">Shortcut learning in deep neural networks</a>. <span class="venue">Nature Machine Intelligence.</span></li>
     <li>Dosovitskiy et al., 2021. <a lang="en" href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">An image is worth 16x16 words: transformers for image recognition at scale</a>. <span class="venue">ICLR 2021.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">computer vision, object detection, shortcut learning, domain shift, long-tailed recognition</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">computer vision, shortcut discovery, spurious correlation, long-tailed recognition, dataset collection bias, image signal processing, camera parameter optimisation</span>.</p>
 </section>
 
 <section id="causalite" aria-labelledby="causalite-t">
