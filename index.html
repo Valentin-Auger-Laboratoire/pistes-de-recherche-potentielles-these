@@ -986,33 +986,36 @@ footer p+p{margin-top:8px}
 <section id="peu-donnees" aria-labelledby="peu-donnees-t">
     <h2 id="peu-donnees-t">Apprendre avec peu de données annotées</h2>
     <p class="disc">Méthodes d'apprentissage</p>
-    <p>Annoter coûte cher, surtout quand il faut un expert. Plusieurs familles de méthodes cherchent à s'en passer&nbsp;: apprendre d'abord sur des données non annotées, puis s'adapter vite à une nouvelle tâche avec quelques exemples.</p>
+    <p>Annoter coûte cher dès qu'il faut un expert, et c'est souvent la seule dépense qui compte vraiment dans un projet. Trois familles de méthodes promettent de s'en passer. Elles fonctionnent toutes les trois, et aucune ne dit quand elle s'applique.</p>
 
-    <h3>Chiffrer l'apport de l'apprentissage auto-supervisé quand il reste moins de cent exemples annotés</h3>
-    <p>L'apprentissage auto-supervisé invente sa propre tâche à partir des données brutes. Le modèle apprend une représentation réutilisable pour d'autres tâches.</p>
-    <p class="parts-t">Les parties possibles</p>
+    <h3>Dire à une équipe s'il vaut mieux pré-entraîner ou annoter</h3>
+    <p>L'apprentissage auto-supervisé invente sa propre tâche sur des données brutes, puis sert de point de départ. Chen et ses collègues l'ont établi en vision, Krishnan et ses collègues en ont fait le bilan pour la santé. Les gains publiés sont des moyennes sur des jeux de référence, et la dispersion autour de cette moyenne est énorme&nbsp;: sur certains jeux le pré-entraînement double la performance, sur d'autres il ne change rien, et il arrive qu'il nuise.</p>
+    <p>Le verrou est qu'une équipe qui dispose de quatre-vingts exemples annotés et de beaucoup de données brutes doit choisir entre trois semaines de calcul et trois semaines de temps d'expert, sans aucun élément pour trancher. L'hypothèse à tester est que ce choix se prédit à partir des seules données non annotées, avant tout entraînement, et que la prédiction reste valable quand elle conseille de ne pas pré-entraîner. Le résultat qui trancherait est la comparaison entre le conseil annoncé et le gain réellement obtenu, sur des jeux tenus à l'écart et dans des domaines différents de ceux qui ont servi à construire la règle.</p>
+    <p class="parts-t">Le programme sur trois ans</p>
     <ol class="parts">
-      <li>Choisir une tâche prétexte adaptée au type de données.</li>
-      <li>Quantifier le gain quand il reste très peu d'exemples annotés.</li>
-      <li>Comprendre ce que la représentation a vraiment appris.</li>
+      <li>Rassembler des cas où le pré-entraînement aide, n'aide pas et nuit, et chercher ce qui les sépare.</li>
+      <li>Construire la règle de décision à partir des données brutes seules.</li>
+      <li>La valider en aveugle, et mesurer ce que coûte une mauvaise recommandation.</li>
     </ol>
 
-    <h3>Savoir si le méta-apprentissage sert encore quand la nouvelle tâche ressemble peu aux anciennes</h3>
-    <p>Le méta-apprentissage entraîne un modèle à apprendre vite. Il sert quand chaque nouvelle tâche n'a que quelques exemples.</p>
-    <p class="parts-t">Les parties possibles</p>
+    <h3>Définir à quelle distance une tâche devient assez nouvelle pour que le méta-apprentissage serve</h3>
+    <p>Finn et ses collègues ont posé le principe&nbsp;: entraîner un modèle à s'adapter vite plutôt qu'à bien faire une tâche. Les comparaisons qui ont suivi aboutissent à une conclusion gênante&nbsp;: quand les nouvelles tâches ressemblent aux anciennes, un simple affinage fait aussi bien pour beaucoup moins cher. L'intérêt du méta-apprentissage se trouverait donc dans les tâches éloignées. Sauf que personne ne définit ce qu'est une tâche éloignée autrement qu'en mots.</p>
+    <p>Le verrou est l'absence d'une distance entre tâches qui se calcule et qui prédise quelque chose. Sans elle, deux articles peuvent se contredire sans qu'on puisse dire lequel a raison, parce qu'ils ne parlent pas du même régime. L'hypothèse à tester est qu'une telle distance existe, se mesure sur les données disponibles, et situe le point où les deux approches se croisent. Le résultat qui trancherait est le point de croisement annoncé sur un domaine nouveau, puis vérifié, avec le coût de calcul compté des deux côtés.</p>
+    <p class="parts-t">Le programme sur trois ans</p>
     <ol class="parts">
-      <li>Confronter méta-apprentissage et simple affinage sur une même tâche.</li>
-      <li>Étudier ce qui se passe quand les nouvelles tâches ressemblent peu aux anciennes.</li>
-      <li>Mesurer le coût de calcul de chaque approche.</li>
+      <li>Construire la distance entre tâches et vérifier qu'elle ordonne les cas connus.</li>
+      <li>Établir le point de croisement et son incertitude, coût de calcul compris.</li>
+      <li>L'annoncer à l'avance sur un domaine nouveau, puis le mesurer.</li>
     </ol>
 
-    <h3>Choisir quoi faire annoter quand le coût d'annotation varie d'un exemple à l'autre</h3>
-    <p>L'apprentissage actif fait annoter en priorité les exemples les plus utiles. Avec un budget d'annotation fixé, cela peut changer beaucoup le résultat.</p>
-    <p class="parts-t">Les parties possibles</p>
+    <h3>Tenir compte du fait que les exemples les plus utiles sont aussi les plus mal annotés</h3>
+    <p>L'apprentissage actif fait annoter en priorité les exemples dont le modèle a le plus besoin, c'est-à-dire ceux sur lesquels il hésite. Les résultats obtenus en simulation se reproduisent mal avec de vrais annotateurs, et la raison est rarement dite&nbsp;: un exemple sur lequel le modèle hésite est en général un exemple difficile, donc un exemple que l'humain annote moins bien. La méthode sélectionne précisément ce qu'on étiquettera le plus mal.</p>
+    <p>Le verrou est que le critère de sélection et le bruit d'annotation sont liés, et qu'aucune méthode ne modélise ce lien. L'hypothèse à tester est qu'en estimant la fiabilité d'annotation attendue d'un exemple et en l'intégrant au critère, on change les exemples retenus, et que le gain est plus grand avec de vrais annotateurs qu'en simulation, contrairement à l'ordinaire. Le résultat qui trancherait est une campagne réelle, évaluée contre une référence établie séparément par consensus d'experts.</p>
+    <p class="parts-t">Le programme sur trois ans</p>
     <ol class="parts">
-      <li>Comparer des critères de sélection des exemples.</li>
-      <li>Tenir compte du coût réel d'annotation, qui varie selon l'exemple.</li>
-      <li>Tester avec de vrais annotateurs.</li>
+      <li>Mesurer comment la fiabilité d'annotation varie selon la difficulté de l'exemple.</li>
+      <li>Intégrer cette fiabilité au critère de sélection.</li>
+      <li>Mener la campagne réelle contre une référence par consensus.</li>
     </ol>
 
     <h4>À lire</h4>
@@ -1021,39 +1024,42 @@ footer p+p{margin-top:8px}
       <li>Finn et al., 2017. <a lang="en" href="https://proceedings.mlr.press/v70/finn17a.html" target="_blank" rel="noopener noreferrer">Model-agnostic meta-learning for fast adaptation of deep networks</a>. <span class="venue">ICML 2017.</span></li>
       <li>Krishnan et al., 2022. <a lang="en" href="https://doi.org/10.1038/s41551-022-00914-1" target="_blank" rel="noopener noreferrer">Self-supervised learning in medicine and healthcare</a>. <span class="venue">Nature Biomedical Engineering.</span></li>
     </ul>
-    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">self-supervised learning, contrastive learning, meta-learning, few-shot learning, active learning</span>.</p>
+    <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">self-supervised learning, transfer decision, meta-learning, task similarity, few-shot learning, active learning, label noise</span>.</p>
 </section>
 
 <section id="graphes" aria-labelledby="graphes-t">
   <h2 id="graphes-t">L'apprentissage sur les graphes</h2>
   <p class="disc">Intelligence artificielle</p>
-  <p>Beaucoup de données ne sont pas des tableaux mais des réseaux&nbsp;: un parcours de soin, des interactions entre médicaments, un réseau social, une infrastructure. Les réseaux de neurones sur graphes apprennent directement sur cette structure.</p>
+  <p>Beaucoup de données ne sont pas des tableaux mais des réseaux&nbsp;: un parcours de soin, des interactions entre médicaments, une infrastructure. Kipf et Welling, puis Veličković et ses collègues, ont donné les deux architectures qui servent encore de référence. Les difficultés qui restent ne viennent pas des modèles, elles viennent de ce que les graphes réels ne ressemblent pas aux graphes de référence.</p>
 
-  <h3>Prédire un effet indésirable de deux médicaments à partir d'un graphe d'interactions</h3>
-  <p>Zitnik et al. ont prédit des effets indésirables de combinaisons de médicaments en traitant chaque effet comme un type de lien. Le même principe sert partout où il faut deviner une relation absente.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Séparer un effet indésirable réel de l'habitude de le déclarer</h3>
+  <p>Zitnik et ses collègues ont prédit les effets indésirables de combinaisons de médicaments en traitant chaque effet comme un type de lien dans un graphe. Les modèles de ce genre s'évaluent contre des bases de pharmacovigilance construites à partir de déclarations spontanées. Or ces déclarations dépendent de ce qui est prescrit, de qui prescrit et de qui déclare. Une combinaison rarement prescrite produit peu de déclarations, quels que soient ses effets réels.</p>
+  <p>Le verrou est qu'un modèle entraîné là-dessus peut prédire excellemment le comportement de déclaration en croyant prédire la pharmacologie, et que rien dans l'évaluation habituelle ne permet de distinguer les deux. L'hypothèse à tester est qu'en traitant le volume de prescription comme un facteur de confusion et en n'évaluant que sur des paires d'exposition comparable, on sépare le signal réel du signal de déclaration. Le résultat qui trancherait est une liste de prédictions qui survivent à cette correction et qui se confirment dans une source de pharmacovigilance indépendante de celle de l'entraînement.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Construire le graphe à partir de bases ouvertes.</li>
-    <li>Comparer la prédiction de liens à une méthode qui ignore la structure.</li>
-    <li>Vérifier les prédictions les plus sûres auprès d'une source indépendante.</li>
+    <li>Reconstituer les volumes de prescription et mesurer leur effet sur les déclarations.</li>
+    <li>Construire l'évaluation à exposition comparable et refaire les comparaisons publiées.</li>
+    <li>Soumettre les prédictions survivantes à une source indépendante.</li>
   </ol>
 
-  <h3>Voir ce que la structure du graphe apporte à mesure qu'on retire les étiquettes</h3>
-  <p>C'est le cas d'usage d'origine des réseaux de neurones sur graphes&nbsp;: quelques nœuds annotés, et la structure du réseau fait le reste.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Éprouver les modèles sur des graphes incomplets comme ils le sont vraiment</h3>
+  <p>La robustesse des réseaux de neurones sur graphes s'étudie presque toujours en retirant des arêtes au hasard. Dans un parcours de soin, rien ne manque au hasard&nbsp;: les soins reçus dans un autre établissement, dans le privé ou à l'étranger sont absents du graphe, et leur absence est corrélée à ce qu'on cherche à prédire, puisque ce sont souvent les patients les plus mobiles ou les mieux suivis. Le trou n'est pas du bruit, c'est un biais.</p>
+  <p>Le verrou est que le classement des méthodes établi sous suppression aléatoire n'a aucune raison de tenir sous suppression structurée, et personne ne l'a vérifié. L'hypothèse à tester est que ce classement s'inverse, et qu'une méthode qui modélise explicitement le mécanisme d'absence l'emporte. Le résultat qui trancherait est un graphe de parcours réel pour lequel on connaît, sur un sous-ensemble, ce qui manquait, et sur lequel le classement se mesure au lieu de se supposer.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Relever le gain apporté par la structure, étiquette par étiquette retirée.</li>
-    <li>Confronter convolution et attention sur le même graphe.</li>
-    <li>Regarder ce qui se passe quand le graphe est bruité ou incomplet.</li>
+    <li>Caractériser le mécanisme d'absence sur un sous-ensemble où la vérité est connue.</li>
+    <li>Refaire les comparaisons publiées sous suppression structurée.</li>
+    <li>Construire une méthode qui modélise l'absence, et mesurer ce qu'elle gagne.</li>
   </ol>
 
-  <h3>Vérifier si un modèle sur graphe utilise la structure ou recopie son voisinage</h3>
-  <p>Un modèle sur graphe peut juste recopier le voisinage. Savoir ce qu'il utilise vraiment change la confiance qu'on lui accorde.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Échantillonner un très grand graphe sans faire disparaître les cas rares</h3>
+  <p>Un graphe à l'échelle d'un pays ne tient pas en mémoire, et l'on travaille donc sur des échantillons. Les méthodes d'échantillonnage se jugent à ce qu'elles préservent en moyenne. Ce critère est exactement le mauvais pour une question de santé publique&nbsp;: une maladie rare, un parcours atypique, une population peu nombreuse peuvent disparaître entièrement de l'échantillon sans que la performance moyenne bouge d'un point.</p>
+  <p>Le verrou est l'absence de garantie portant sur les sous-groupes plutôt que sur la moyenne. L'hypothèse à tester est qu'on peut construire un échantillonnage qui garantit, avec une erreur annoncée, la représentation des sous-groupes déclarés à l'avance, pour un coût de mémoire comparable. Le résultat qui trancherait est la comparaison, sur un grand graphe, entre le résultat obtenu sur l'échantillon et le résultat obtenu sur le graphe entier, sous-groupe par sous-groupe et non en moyenne.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Retirer des arêtes et mesurer ce que la prédiction perd.</li>
-    <li>Comparer plusieurs méthodes d'explication sur un même cas.</li>
-    <li>Faire relire les explications par quelqu'un du domaine.</li>
+    <li>Mesurer ce que les méthodes d'échantillonnage actuelles perdent sur les sous-groupes rares.</li>
+    <li>Construire l'échantillonnage à garantie par sous-groupe et établir son coût.</li>
+    <li>Vérifier la garantie contre un calcul exact sur le graphe entier.</li>
   </ol>
 
   <h4>Où trouver des données</h4>
@@ -1068,39 +1074,42 @@ footer p+p{margin-top:8px}
     <li>Zitnik et al., 2018. <a lang="en" href="https://doi.org/10.1093/bioinformatics/bty294" target="_blank" rel="noopener noreferrer">Modeling polypharmacy side effects with graph convolutional networks</a>. <span class="venue">Bioinformatics.</span></li>
     <li>Hu et al., 2020. <a lang="en" href="https://proceedings.neurips.cc/paper/2020/hash/fb60d411a5c5b72b2e7d3527cfc84fd0-Abstract.html" target="_blank" rel="noopener noreferrer">Open Graph Benchmark: datasets for machine learning on graphs</a>. <span class="venue">NeurIPS 2020.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">graph neural networks, link prediction, node classification, graph representation learning</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">graph neural networks, link prediction, reporting bias, confounding, missing not at random, graph sampling, subgroup guarantees</span>.</p>
 </section>
 
 <section id="series" aria-labelledby="series-t">
   <h2 id="series-t">Les séries temporelles et la prévision</h2>
   <p class="disc">Intelligence artificielle et statistique</p>
-  <p>Prévoir une consommation, une affluence aux urgences, une panne. Les méthodes statistiques tiennent très bien sur ce terrain, et les réseaux de neurones ne gagnent pas toujours. La compétition M4 a comparé 61 méthodes sur 100&nbsp;000 séries.</p>
+  <p>Prévoir une consommation, une affluence aux urgences, une panne. La compétition M4 de Makridakis et ses collègues a confronté 61 méthodes sur 100&nbsp;000 séries, et son enseignement principal a surpris&nbsp;: les méthodes purement statistiques et les combinaisons ont tenu tête aux réseaux de neurones. C'est un domaine où l'on mesure beaucoup, et où ce qu'on mesure n'est pas toujours ce qui compte.</p>
 
-  <h3>Trouver à partir de combien de séries un réseau de neurones dépasse une méthode statistique</h3>
-  <p>La question n'est pas de savoir qui gagne en général, mais à partir de quelle quantité de séries et de quelle régularité l'apprentissage devient utile.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Classer les méthodes avec le coût réel de l'erreur, qui n'est jamais symétrique</h3>
+  <p>Toutes les comparaisons publiées, M4 comprise, reposent sur des erreurs symétriques&nbsp;: se tromper de dix lits en trop et de dix lits en moins compte pareil. Aucun service n'est dans cette situation. Sous-estimer l'affluence aux urgences coûte des patients sur des brancards, la surestimer coûte des heures de personnel. Le rapport entre les deux est souvent de cinq ou dix pour un, et il dépend du service.</p>
+  <p>Le verrou est que le vainqueur d'une comparaison dépend du critère, et que le critère employé n'est celui d'aucun utilisateur réel. Rien ne garantit que la méthode qui gagne sur une erreur symétrique gagne encore sous le coût asymétrique du service concerné. L'hypothèse à tester est que le classement change, et que le sens du changement se prédit à partir du rapport d'asymétrie seul. Le résultat qui trancherait est une comparaison refaite sur des données hospitalières réelles, avec un coût recueilli auprès de ceux qui arment le service, confrontée au classement publié.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Fixer un protocole d'évaluation identique pour toutes les méthodes.</li>
-    <li>Faire varier le nombre de séries et leur longueur.</li>
-    <li>Compter aussi le temps de calcul et le travail de réglage.</li>
+    <li>Recueillir le coût asymétrique réel auprès des services, et le formaliser.</li>
+    <li>Refaire les comparaisons de référence sous ce coût et mesurer les inversions.</li>
+    <li>Établir la règle qui prédit l'inversion à partir de l'asymétrie, et l'éprouver ailleurs.</li>
   </ol>
 
-  <h3>Vérifier qu'une prévision tient les intervalles de confiance qu'elle annonce</h3>
-  <p>Une prévision sans incertitude ne sert pas à décider. DeepAR produit une distribution plutôt qu'un seul chiffre.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Obtenir des intervalles qui tiennent les jours où la prévision sert</h3>
+  <p>Salinas et ses collègues ont popularisé la prévision probabiliste, qui rend une distribution plutôt qu'un chiffre. Ces intervalles se valident en moyenne sur toute la période. Or celui qui décide n'a pas besoin qu'ils tiennent en moyenne, il a besoin qu'ils tiennent les jours difficiles&nbsp;: une canicule, un week-end férié, un épisode épidémique. Ce sont précisément les jours où ils cèdent, puisque ce sont les jours rares.</p>
+  <p>Le verrou a été démontré&nbsp;: Barber et ses collègues ont établi qu'une couverture conditionnelle exacte est impossible sans hypothèse sur la distribution. La question n'est donc pas de l'obtenir, mais de choisir quelle garantie affaiblie est à la fois atteignable et utile. L'hypothèse à tester est que la bonne formulation est une couverture garantie sur des groupes déclarés à l'avance par l'utilisateur lui-même, et non sur des groupes définis par le statisticien. Le résultat qui trancherait est un jeu de groupes choisis par un cadre de santé, sur lesquels la garantie tient en données nouvelles là où les méthodes marginales échouent.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Vérifier si les intervalles annoncés sont tenus.</li>
-    <li>Comparer plusieurs façons de produire l'incertitude.</li>
-    <li>Regarder ce que l'incertitude change pour celui qui décide.</li>
+    <li>Faire définir les groupes difficiles par ceux qui utilisent la prévision.</li>
+    <li>Construire la garantie par groupe et établir ce qu'elle coûte en largeur d'intervalle.</li>
+    <li>La vérifier sur une année nouvelle, groupe par groupe.</li>
   </ol>
 
-  <h3>Détecter la dérive d'un capteur assez tôt pour qu'elle serve, sans alerter pour rien</h3>
-  <p>Un capteur qui dérive, un changement d'habitude, un début d'incident. La détection de rupture et la détection d'anomalie se rejoignent ici.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Garantir un délai de détection, et pas un délai moyen</h3>
+  <p>Détecter la dérive d'un capteur, le début d'un incident, un changement d'habitude. Les méthodes de détection de rupture se comparent sur deux nombres rapportés séparément&nbsp;: un délai moyen de détection et un taux de fausses alertes. Pour qui exploite un parc d'appareils, le délai moyen ne veut rien dire. Une dérive détectée en trois jours en moyenne mais parfois en quarante est inutilisable, parce que c'est sur les quarante jours que se joue le dommage.</p>
+  <p>Le verrou est que la queue de la distribution du délai n'est ni rapportée ni maîtrisée, alors que c'est elle qui détermine la décision d'équiper ou non. L'hypothèse à tester est qu'on peut énoncer une garantie de la forme «&nbsp;détecté en moins de tant de jours avec telle probabilité&nbsp;», et la tenir pour un taux de fausses alertes fixé. Le résultat qui trancherait est cette garantie annoncée avant déploiement, puis vérifiée sur un parc réel, y compris sur les dérives les plus lentes.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Distinguer une vraie rupture d'un simple bruit.</li>
-    <li>Mesurer le délai entre la rupture et sa détection.</li>
-    <li>Régler le nombre de fausses alertes acceptable.</li>
+    <li>Caractériser la distribution complète du délai de détection, et pas sa moyenne.</li>
+    <li>Construire la garantie sur la queue, à taux de fausses alertes fixé.</li>
+    <li>L'éprouver sur un parc d'appareils en service, sur une durée suffisante.</li>
   </ol>
 
   <h4>Où trouver des données</h4>
@@ -1112,9 +1121,10 @@ footer p+p{margin-top:8px}
   <ul class="refs">
     <li>Makridakis et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.ijforecast.2019.04.014" target="_blank" rel="noopener noreferrer">The M4 competition: 100,000 time series and 61 forecasting methods</a>. <span class="venue">International Journal of Forecasting.</span></li>
     <li>Salinas et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.ijforecast.2019.07.001" target="_blank" rel="noopener noreferrer">DeepAR: probabilistic forecasting with autoregressive recurrent networks</a>. <span class="venue">International Journal of Forecasting.</span></li>
+    <li>Barber et al., 2021. <a lang="en" href="https://doi.org/10.1093/imaiai/iaaa017" target="_blank" rel="noopener noreferrer">The limits of distribution-free conditional predictive inference</a>. <span class="venue">Information and Inference.</span></li>
     <li>Godahewa et al., 2021. <a lang="en" href="https://arxiv.org/abs/2105.06643" target="_blank" rel="noopener noreferrer">Monash time series forecasting archive</a>. <span class="venue">NeurIPS 2021, Datasets and Benchmarks.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">time series forecasting, probabilistic forecasting, change point detection, anomaly detection</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">time series forecasting, asymmetric loss, probabilistic forecasting, conditional coverage, group-conditional validity, change point detection, detection delay</span>.</p>
 </section>
 
 <section id="parole" aria-labelledby="parole-t">
@@ -2519,6 +2529,7 @@ footer p+p{margin-top:8px}
     <footer>
       <p>Page personnelle de Valentin Auger. Ces pistes sont des idées, pas des sujets officiels.</p>
       <p>Les articles sont en anglais. Les liens mènent à la page de l'éditeur ou à une version en accès libre.</p>
+      <p>Cette page fait partie des travaux que je présente au jalon du 22&nbsp;janvier 2027 de mon PIP.</p>
     </footer>
   </main>
 </div>
