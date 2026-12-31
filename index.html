@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pistes de recherche potentielles pour une thèse, Valentin Auger</title>
-<meta name="description" content="Mes idées de sujets de recherche en intelligence artificielle et dans les domaines où elle s'applique : 46 domaines, 139 pistes avec les parties possibles de chaque travail et des articles publiés pour commencer à lire.">
+<meta name="description" content="Mes idées de sujets de recherche en intelligence artificielle et dans les domaines où elle s'applique : 46 domaines, 139 pistes, chacune avec son verrou scientifique, le résultat qui trancherait, un programme sur trois ans et des articles publiés pour commencer à lire.">
 <meta name="author" content="Valentin Auger">
 <link rel="canonical" href="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/">
 <meta name="theme-color" content="#ffffff">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Valentin Auger">
 <meta property="og:title" content="Pistes de recherche potentielles pour une thèse">
-<meta property="og:description" content="Mes idées de sujets de recherche : 46 domaines, 139 pistes avec leurs parties possibles, et des articles publiés pour commencer.">
+<meta property="og:description" content="Mes idées de sujets de recherche : 46 domaines, 139 pistes, chacune avec son verrou scientifique, le résultat qui trancherait et un programme sur trois ans.">
 <meta property="og:url" content="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/">
 <meta property="og:image" content="https://valentin-auger-laboratoire.github.io/pistes-de-recherche-potentielles-these/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -227,9 +227,9 @@ footer p+p{margin-top:8px}
       <div class="note">
         <p>Ce sont des idées personnelles, pas des offres de thèse. Je m'en sers pour choisir des projets à mener en dehors des cours, et je les partage pour qu'on puisse en discuter.</p>
         <p>Le fil qui les relie n'est pas un domaine, c'est la façon de poser le problème&nbsp;: prendre un outil qui demande aujourd'hui un spécialiste, et le rendre praticable par la personne qui a besoin de la réponse.</p>
-        <p>Pour chaque piste, je note les parties possibles du travail et des articles publiés pour commencer à lire. Les parties les plus récentes vont plus loin&nbsp;: le verrou scientifique, le programme sur trois ans, et le résultat qui trancherait.</p>
+        <p>Chaque piste est traitée de la même façon&nbsp;: où en est l'état de l'art et où il échoue, le verrou scientifique, l'hypothèse à tester, le résultat qui trancherait, et un programme sur trois ans. Avec, à la fin de chaque domaine, des articles publiés pour commencer à lire.</p>
       </div>
-      <p class="counts">46 domaines en huit parties, 139 pistes, 151 références et ressources.</p>
+      <p class="counts">46 domaines en huit parties, 139 pistes, 143 références et ressources.</p>
     </header>
 
     <details class="msum">
@@ -2239,33 +2239,36 @@ footer p+p{margin-top:8px}
 <section id="processus" aria-labelledby="processus-t">
   <h2 id="processus-t">Les processus d'une organisation</h2>
   <p class="disc">Génie des procédés d'affaires</p>
-  <p>Une entreprise, une administration, un hôpital croient savoir comment leurs dossiers circulent. Les journaux de leurs logiciels racontent souvent autre chose. L'exploration de processus reconstruit le chemin réellement suivi à partir de ces traces.</p>
+  <p>Une entreprise, une administration, un hôpital croient savoir comment leurs dossiers circulent. Les journaux de leurs logiciels racontent souvent autre chose, et van der Aalst a fait de leur reconstruction une discipline. Elle décrit très bien. Elle ne dit presque rien de ce qu'il faut changer, et elle ne voit que ce qui a été saisi.</p>
 
-  <h3>Reconstruire le chemin réel d'un dossier à partir des journaux d'un logiciel</h3>
-  <p>Chaque étape laisse une trace horodatée. En les recollant, on obtient le processus tel qu'il se déroule, et pas celui qui est écrit dans la procédure.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Borner le travail qui ne laisse aucune trace dans le logiciel</h3>
+  <p>Un journal ne contient que ce que le logiciel a enregistré. L'appel téléphonique qui débloque un dossier, la note sur un papier, la question posée dans le couloir n'y figurent pas. Or c'est souvent là que se passe le travail réel, et surtout là que se perd le temps. Le processus reconstruit est donc exact et incomplet, et son incomplétude n'est jamais chiffrée.</p>
+  <p>Le verrou est qu'on prend une trace de système d'information pour une trace d'activité humaine. L'hypothèse à tester est que le travail invisible peut être borné en confrontant les horodatages du journal à la présence réellement observée, et qu'il représente une part dominante du temps inexpliqué. Le résultat qui trancherait est une campagne d'observation menée en parallèle du journal, sur un service, pendant plusieurs semaines.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Récupérer et nettoyer un journal d'événements réel.</li>
-    <li>En tirer le modèle de processus observé.</li>
-    <li>Le confronter à la procédure officielle et lister les écarts.</li>
+    <li>Observer un service en parallèle de son journal, avec son accord.</li>
+    <li>Chiffrer la part du travail qui ne laisse pas de trace.</li>
+    <li>Proposer une façon de porter cette incertitude dans le modèle reconstruit.</li>
   </ol>
 
-  <h3>Trouver où un dossier attend</h3>
-  <p>Les délais ne viennent presque jamais du travail lui-même, mais des attentes entre les étapes. Les mesurer donne la liste des points à traiter.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Passer du constat d'un goulot à l'effet prévu d'une action, puis vérifier</h3>
+  <p>L'exploration de processus montre où les dossiers s'accumulent. Un responsable, lui, doit choisir entre ajouter quelqu'un, réordonner deux étapes, supprimer une validation, et certaines de ces actions sont interdites par le règlement. Le passage du constat à l'action est laissé à l'intuition, souvent d'un consultant, et personne ne vérifie après coup si l'effet annoncé s'est produit.</p>
+  <p>Le verrou est que la discipline est descriptive et qu'il n'existe presque rien de prescriptif qui soit falsifiable. L'hypothèse à tester est que les actions réellement possibles peuvent être énumérées avec le service, leur effet simulé sur le modèle reconstruit, et un domaine de validité énoncé. Le résultat qui trancherait est l'effet prévu confronté à l'effet observé, après que le changement a été fait pour de bon.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Mesurer le temps passé à chaque transition.</li>
-    <li>Chercher ce qui distingue les dossiers rapides des dossiers lents.</li>
-    <li>Proposer un changement et mesurer son effet.</li>
+    <li>Énumérer avec un service les actions réellement possibles, et celles qui ne le sont pas.</li>
+    <li>Simuler leur effet et annoncer une prévision avant le changement.</li>
+    <li>Mesurer après le changement et publier l'écart, même défavorable.</li>
   </ol>
 
-  <h3>Vérifier la conformité d'un processus sans lire tous les dossiers</h3>
-  <p>Une règle peut être écrite comme une contrainte sur l'ordre des étapes. On peut alors vérifier tous les dossiers d'un coup.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Distinguer l'écart justifié de l'écart qui ne l'est pas</h3>
+  <p>Vérifier la conformité d'un processus consiste à repérer les dossiers qui s'écartent du chemin prévu. Dans un hôpital, l'immense majorité de ces écarts sont justifiés&nbsp;: le patient s'est dégradé, l'examen était indisponible, le praticien avait une raison. L'auditeur reçoit des milliers d'alertes, en vérifie quelques-unes, et abandonne l'outil.</p>
+  <p>Le verrou est que l'écart au modèle et la non-conformité ne sont pas la même chose, et que rien ne les sépare. L'hypothèse à tester est que le contexte enregistré ailleurs, gravité, disponibilité des plateaux, charge du service, sépare les deux, et qu'on peut garantir à l'auditeur un taux de détection des vraies non-conformités en ne lui donnant qu'une fraction des dossiers. Le résultat qui trancherait est ce nombre de dossiers à lire, à détection garantie égale.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Traduire quelques règles en contraintes vérifiables.</li>
-    <li>Chiffrer le taux de dossiers non conformes.</li>
-    <li>Distinguer l'écart réel de l'erreur de trace.</li>
+    <li>Faire qualifier par des praticiens un échantillon d'écarts en justifiés ou non.</li>
+    <li>Construire la séparation et la garantie de détection.</li>
+    <li>Mesurer le nombre de dossiers à lire, contre la pratique actuelle.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -2273,119 +2276,133 @@ footer p+p{margin-top:8px}
     <li>van der Aalst et al., 2012. <a lang="en" href="https://doi.org/10.1007/978-3-642-28108-2_19" target="_blank" rel="noopener noreferrer">Process mining manifesto</a>. <span class="venue">Business Process Management Workshops.</span></li>
     <li>van der Aalst, 2016. <a lang="en" href="https://doi.org/10.1007/978-3-662-49851-4" target="_blank" rel="noopener noreferrer">Process mining: data science in action</a>. <span class="venue">Springer.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">process mining, event logs, conformance checking, process discovery, bottleneck analysis</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">process mining, event log completeness, invisible work, prescriptive process monitoring, conformance checking, justified deviations, audit sampling</span>.</p>
 </section>
 
 <section id="documents" aria-labelledby="documents-t">
   <h2 id="documents-t">Les documents et les formulaires</h2>
   <p class="disc">Traitement du document</p>
-  <p>Factures, bulletins, formulaires scannés, courriers&nbsp;: une grande part du travail de bureau consiste à recopier des informations d'un papier vers un écran. Lire un document, c'est lire son texte mais aussi sa mise en page, qui porte une partie du sens.</p>
+  <p>Factures, bulletins, formulaires scannés, courriers&nbsp;: une grande part du travail de bureau consiste à recopier des informations d'un papier vers un écran. Jaume et ses collègues ont donné avec FUNSD un jeu de formulaires scannés bruités, Xu et ses collègues ont montré avec LayoutLM qu'il fallait apprendre le texte et la mise en page ensemble. Les résultats sont bons sur les jeux de référence. Les trois obstacles qui restent sont ailleurs.</p>
 
-  <h3>Extraire les champs d'un formulaire scanné de travers</h3>
-  <p>Les jeux de référence comme FUNSD sont faits de documents réellement bruités. La position d'un mot sur la page y compte autant que le mot lui-même.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Mesurer ce que valent ces modèles sur des documents vraiment dégradés</h3>
+  <p>Les jeux de référence contiennent des numérisations correctes de formulaires anglophones. Ce qu'une administration ou un hôpital reçoit, c'est une télécopie, la photocopie d'une photocopie, un tampon posé en travers du texte, une mention manuscrite dans la marge, une agrafe scannée. L'hypothèse implicite de ces modèles, une mise en page régulière qu'on peut apprendre, s'effondre là.</p>
+  <p>Le verrou est que l'échec n'est pas celui qu'on croit&nbsp;: ce n'est pas la reconnaissance des caractères qui lâche d'abord, c'est le modèle de mise en page. L'hypothèse à tester est que la performance sur les jeux de référence ne prédit pas la performance sur documents dégradés, et que la cause dominante est la mise en page et non le texte. Le résultat qui trancherait est un jeu de documents réellement dégradés, annoté, avec la décomposition de l'erreur entre ses causes.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Mesurer l'erreur champ par champ, pas en moyenne.</li>
-    <li>Confronter un modèle qui lit la mise en page et un modèle qui lit le texte seul.</li>
-    <li>Quantifier l'effet d'un scan de mauvaise qualité.</li>
+    <li>Constituer un corpus de documents dégradés représentatif de ce qui arrive vraiment.</li>
+    <li>Décomposer l'erreur entre caractères, mise en page et annotations manuscrites.</li>
+    <li>Traiter la cause dominante.</li>
   </ol>
 
-  <h3>Savoir quand le document doit repasser par un humain</h3>
-  <p>Une extraction automatique à 95&nbsp;% laisse une erreur sur vingt. Dire lesquelles vérifier vaut mieux que de tout vérifier.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Fixer un seuil par champ, selon ce que coûte une erreur sur ce champ</h3>
+  <p>Un système d'extraction doit savoir quand rendre la main. Il rend un score de confiance pour le document entier, et on fixe un seuil. Or les champs n'ont pas la même conséquence&nbsp;: un chiffre faux dans un numéro de compte n'a rien à voir avec une date de naissance mal lue, qui n'a rien à voir avec une case cochée. Un seuil unique est donc trop strict pour la plupart des champs et trop laxiste pour quelques-uns.</p>
+  <p>Le verrou est double&nbsp;: les scores ne sont pas étalonnés, et ils sont agrégés à la mauvaise granularité. L'hypothèse à tester est qu'en garantissant un taux d'erreur par champ, fixé selon la conséquence, la charge de relecture tombe fortement à risque constant sur les champs critiques. Le résultat qui trancherait est cette charge mesurée en documents relus, sur un service qui traite réellement ces pièces.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Produire un indice de confiance par champ.</li>
-    <li>Fixer le seuil selon le coût d'une erreur.</li>
-    <li>Mesurer le travail humain réellement économisé.</li>
+    <li>Recueillir la conséquence d'une erreur champ par champ, avec les services concernés.</li>
+    <li>Étalonner par champ et garantir le taux d'erreur.</li>
+    <li>Mesurer la charge de relecture réelle, avant et après.</li>
   </ol>
 
-  <h3>Traiter une famille de documents jamais vue, sans réentraîner</h3>
-  <p>Chaque fournisseur a sa mise en page. Un système qui demande des centaines d'exemples par modèle de facture ne tient pas.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Apprendre une famille de documents à partir du formulaire vierge et de sa notice</h3>
+  <p>Pour un type de document jamais vu, on donne au modèle quelques exemples annotés. Dans la réalité, personne ne dispose de ces exemples annotés le jour où le formulaire change&nbsp;: on dispose du formulaire vierge, et de la notice qui explique ce que chaque case attend. C'est une information bien plus riche, disponible immédiatement, et gratuite.</p>
+  <p>Le verrou est que la supervision supposée par les méthodes n'est pas celle qui existe au moment où l'on en a besoin. L'hypothèse à tester est que le formulaire vierge et sa notice valent mieux que quelques exemples annotés, à effort humain égal, parce qu'ils décrivent l'intention et non un échantillon. Le résultat qui trancherait est la comparaison des deux supervisions à effort humain strictement égal, sur des familles de formulaires nouvelles.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Tester sur des mises en page absentes de l'entraînement.</li>
-    <li>Mesurer combien d'exemples suffisent pour un nouveau modèle.</li>
-    <li>Comparer avec des règles écrites à la main.</li>
+    <li>Formaliser ce qu'apportent un formulaire vierge et une notice.</li>
+    <li>Construire la méthode qui s'en sert, et la comparer aux exemples annotés.</li>
+    <li>Éprouver sur des formulaires réellement nouveaux, le jour de leur parution.</li>
   </ol>
+
+  <h4>Où trouver des données</h4>
+  <ul class="refs">
+    <li><a lang="en" href="https://guillaumejaume.github.io/FUNSD/" target="_blank" rel="noopener noreferrer">FUNSD</a>, formulaires scannés bruités avec leurs champs annotés.</li>
+  </ul>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Jaume et al., 2019. <a lang="en" href="https://doi.org/10.1109/ICDARW.2019.10029" target="_blank" rel="noopener noreferrer">FUNSD: a dataset for form understanding in noisy scanned documents</a>. <span class="venue">ICDAR Workshops 2019.</span></li>
     <li>Xu et al., 2020. <a lang="en" href="https://doi.org/10.1145/3394486.3403172" target="_blank" rel="noopener noreferrer">LayoutLM: pre-training of text and layout for document image understanding</a>. <span class="venue">KDD 2020.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">document understanding, key information extraction, OCR, layout analysis, zero-shot document parsing</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">document understanding, degraded scans, layout models, per-field calibration, selective prediction, human review load, schema-driven extraction</span>.</p>
 </section>
 
 <section id="fraude" aria-labelledby="fraude-t">
   <h2 id="fraude-t">La fraude et le risque</h2>
   <p class="disc">Analyse du risque</p>
-  <p>Détecter une fraude, c'est chercher quelques cas parmi des millions, avec des fraudeurs qui changent de méthode dès qu'on les repère. Les vérifications humaines sont lentes, donc les étiquettes arrivent en retard. C'est un terrain d'apprentissage très déséquilibré, et mouvant.</p>
+  <p>Chercher quelques cas parmi des millions, avec des fraudeurs qui changent de méthode dès qu'on les repère. Baesens et ses collègues ont rassemblé les techniques, Dal Pozzolo et ses collègues ont posé les conditions réalistes de la détection sur carte bancaire&nbsp;: déséquilibre extrême, étiquettes tardives, dérive. Trois difficultés subsistent, et elles ont ceci de commun que le détecteur fabrique lui-même les données sur lesquelles il sera jugé.</p>
 
-  <h3>Évaluer un détecteur quand les étiquettes arrivent des semaines plus tard</h3>
-  <p>Dal Pozzolo et al. montrent que l'évaluation habituelle ne tient pas compte de ce délai. Un modèle qui semble excellent en laboratoire peut décevoir en production.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Corriger le fait qu'une transaction bloquée ne donne jamais son étiquette</h3>
+  <p>On évalue un détecteur avec les étiquettes qui finissent par arriver. Mais une transaction bloquée ne produit aucune étiquette&nbsp;: on ne saura jamais si elle était frauduleuse, puisqu'on l'a empêchée d'aboutir. Les données sur lesquelles on mesure sont donc censurées par l'action du détecteur lui-même, et la performance affichée est conditionnée à cette action.</p>
+  <p>Le verrou est que la sélection est faite par la décision qu'on cherche à évaluer, ce qui rend l'estimation circulaire. L'hypothèse à tester est que la censure se corrige en laissant délibérément passer un petit échantillon tiré au hasard, et que les estimations non corrigées sont systématiquement optimistes, d'une quantité chiffrable. Le résultat qui trancherait est cette correction appliquée à un système en service, avec l'écart entre performance corrigée et performance affichée.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Reproduire un protocole d'évaluation qui respecte l'ordre du temps.</li>
-    <li>Mesurer l'écart avec une évaluation naïve.</li>
-    <li>Proposer une façon d'apprendre malgré le retard.</li>
+    <li>Négocier un échantillon laissé passer, avec le cadre et le plafond de perte que cela suppose.</li>
+    <li>Construire l'estimation corrigée et chiffrer l'optimisme des estimations courantes.</li>
+    <li>En faire une procédure que les contrôleurs puissent exiger.</li>
   </ol>
 
-  <h3>Suivre un détecteur dont la cible se déplace</h3>
-  <p>Les méthodes de fraude évoluent. Un modèle figé se dégrade sans prévenir.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Tenir compte de ce que le détecteur provoque lui-même la dérive</h3>
+  <p>La cible se déplace, et l'on traite ce déplacement comme une dérive à détecter et à compenser. Mais cette dérive n'est pas extérieure&nbsp;: elle est la réponse des fraudeurs à ce qui est bloqué. Plus le détecteur est agressif, plus il apprend aux fraudeurs ce qui ne passe plus, et plus vite ils changent de méthode. L'agressivité achète de la détection immédiate et paie en adaptation adverse.</p>
+  <p>Le verrou est que la vitesse de dérive, traitée comme une donnée du problème, est en partie une conséquence de la politique choisie. L'hypothèse à tester est qu'il existe un niveau d'agressivité optimal sur le long terme, inférieur à la pratique actuelle qui maximise le court terme. Le résultat qui trancherait est la mesure de cet arbitrage sur une durée longue, où l'on compare des politiques d'agressivité différentes sur des flux comparables.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Détecter la dérive sans attendre les étiquettes.</li>
-    <li>Décider quand réentraîner.</li>
-    <li>Chiffrer le coût du réentraînement contre le coût de la dérive.</li>
+    <li>Mettre en évidence le lien entre agressivité et vitesse d'adaptation, sur des historiques.</li>
+    <li>Modéliser l'arbitrage et en déduire un niveau optimal.</li>
+    <li>L'éprouver sur une longue période, contre la politique habituelle.</li>
   </ol>
 
-  <h3>Fixer le seuil d'alerte selon ce qu'une erreur coûte</h3>
-  <p>Bloquer une transaction honnête et laisser passer une fraude n'ont pas le même prix. Le seuil doit venir de là, pas d'une métrique abstraite.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Piloter le seuil par la capacité d'enquête réellement disponible</h3>
+  <p>Le seuil d'alerte est fixé une fois, au niveau du système. La capacité d'enquête, elle, varie&nbsp;: les équipes ne sont pas les mêmes selon les jours, il y a les congés, les pics d'activité, les lundis. Un seuil juste en moyenne noie l'équipe certains jours et la laisse sans rien d'autres jours, et dans les deux cas de la fraude passe.</p>
+  <p>Le verrou est qu'une grandeur fixe commande une ressource variable. L'hypothèse à tester est qu'un seuil piloté par la capacité disponible du jour attrape davantage de fraude à effectif total identique, simplement parce qu'il cesse de gaspiller les jours creux et de saturer les jours pleins. Le résultat qui trancherait est la comparaison sur plusieurs mois, à effectif constant, entre seuil fixe et seuil piloté.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Chiffrer le coût de chaque type d'erreur.</li>
-    <li>Choisir le seuil qui minimise le coût total.</li>
-    <li>Regarder sur qui tombent les blocages à tort.</li>
+    <li>Mesurer la capacité d'enquête réelle, jour par jour, dans un service.</li>
+    <li>Construire le pilotage du seuil par la capacité.</li>
+    <li>Comparer sur plusieurs mois, à effectif constant.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
-    <li>Baesens et al., 2015. <a lang="en" href="https://eprints.soton.ac.uk/425730/" target="_blank" rel="noopener noreferrer">Fraud analytics using descriptive, predictive and social network techniques</a>. <span class="venue">Wiley.</span></li>
-    <li>Dal Pozzolo et al., 2018. <a lang="en" href="https://re.public.polimi.it/handle/11311/1044896" target="_blank" rel="noopener noreferrer">Credit card fraud detection: a realistic modeling and a novel learning strategy</a>. <span class="venue">IEEE Transactions on Neural Networks and Learning Systems.</span></li>
+    <li>Baesens et al., 2015. <a lang="en" href="https://doi.org/10.1002/9781119146841" target="_blank" rel="noopener noreferrer">Fraud analytics using descriptive, predictive and social network techniques</a>. <span class="venue">Wiley.</span></li>
+    <li>Dal Pozzolo et al., 2018. <a lang="en" href="https://doi.org/10.1109/TNNLS.2017.2736643" target="_blank" rel="noopener noreferrer">Credit card fraud detection: a realistic modeling and a novel learning strategy</a>. <span class="venue">IEEE Transactions on Neural Networks and Learning Systems.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">fraud detection, class imbalance, concept drift, verification latency, cost-sensitive learning</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">selective labels, censored feedback, counterfactual evaluation, adversarial concept drift, feedback loops, capacity-aware thresholds, alert triage</span>.</p>
 </section>
 
 <section id="education" aria-labelledby="education-t">
   <h2 id="education-t">L'apprentissage humain</h2>
   <p class="disc">Sciences de l'éducation</p>
-  <p>Un tuteur humain reste la meilleure aide connue pour apprendre. VanLehn a montré que les tuteurs informatiques qui suivent l'élève étape par étape s'en approchent, là où les systèmes qui ne corrigent que la réponse finale font beaucoup moins bien.</p>
+  <p>Un tuteur humain reste la meilleure aide connue pour apprendre. VanLehn a montré que les tuteurs informatiques qui suivent l'élève étape par étape s'en approchent, là où ceux qui ne corrigent que la réponse finale font beaucoup moins bien. Holmes et Tuomi ont fait le point sur l'état réel des usages. C'est un domaine où les promesses sont fortes et où la méthode d'évaluation décide de tout.</p>
 
-  <h3>Établir ce qu'un tuteur automatique apporte, avec un vrai groupe témoin</h3>
-  <p>La plupart des annonces comparent le produit à rien du tout. Comparer à un bon enseignement classique change les conclusions.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Comparer à temps de travail égal, et voir ce qui reste de l'effet</h3>
+  <p>La plupart des études comparent un tuteur automatique à l'absence de tuteur, ou à un dispositif qui occupe moins l'élève. L'effet mesuré contient alors le simple fait d'avoir travaillé plus longtemps, ce qui n'apprend rien sur le tuteur. C'est un défaut connu et rarement corrigé, parce que l'égalisation du temps est coûteuse à organiser.</p>
+  <p>Le verrou est que la comparaison publiée confond l'effet du dispositif et l'effet du temps passé. L'hypothèse à tester est qu'à temps de travail strictement égal une grande part de l'effet annoncé disparaît, et que ce qui reste est la contribution propre du tuteur, qui est la seule grandeur intéressante. Le résultat qui trancherait est un essai à temps égalisé, avec le temps réellement mesuré et non déclaré.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Construire un protocole avec groupe témoin.</li>
-    <li>Mesurer l'apprentissage à distance de la séance, pas seulement juste après.</li>
-    <li>Publier aussi les résultats négatifs.</li>
+    <li>Monter l'essai avec égalisation et mesure du temps réellement passé.</li>
+    <li>Mesurer ce qui subsiste de l'effet.</li>
+    <li>Reprendre les effets publiés à la lumière de ce facteur.</li>
   </ol>
 
-  <h3>Suivre un élève étape par étape plutôt que corriger sa réponse finale</h3>
-  <p>C'est ce qui sépare les systèmes efficaces des autres. Encore faut-il découper l'exercice en étapes qui ont un sens.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Faire émerger le modèle des étapes des copies elles-mêmes</h3>
+  <p>Suivre un élève étape par étape suppose de savoir quelle étape est fausse, donc de disposer d'un modèle du domaine&nbsp;: les décompositions valides, les erreurs typiques, ce qui suit quoi. Écrire ce modèle demande des mois à un expert, et c'est pour cette seule raison que ces tuteurs existent en algèbre élémentaire et presque nulle part ailleurs. Les disciplines sans expert disponible restent sans tuteur.</p>
+  <p>Le verrou est économique autant que scientifique&nbsp;: la méthode qui marche est celle qu'on ne peut pas déployer. L'hypothèse à tester est que ce modèle peut être induit à partir des productions d'élèves déjà accumulées, plutôt qu'écrit par un expert, et qu'il atteint une qualité comparable. Le résultat qui trancherait est un modèle induit confronté à un modèle rédigé par un expert dans un domaine où les deux existent, puis appliqué à un domaine qui n'en a aucun.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Découper une matière en étapes avec un enseignant.</li>
-    <li>Détecter automatiquement l'étape où l'élève bloque.</li>
-    <li>Comparer l'aide à l'étape et l'aide à la fin.</li>
+    <li>Rassembler des productions d'élèves en quantité, dans un domaine déjà modélisé.</li>
+    <li>Induire le modèle et le confronter à celui de l'expert, étape par étape.</li>
+    <li>L'appliquer à un domaine sans modèle, et le faire juger par des enseignants.</li>
   </ol>
 
-  <h3>Lire les traces d'un élève sans leur faire dire plus qu'elles ne disent</h3>
-  <p>Un temps de réponse long peut vouloir dire qu'on réfléchit, ou qu'on a quitté la pièce. Les traces se lisent mal.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Délimiter ce qu'une trace d'élève peut réellement établir</h3>
+  <p>À partir des clics, des temps de réponse et des allers-retours, on infère l'engagement, la motivation, la compréhension, parfois la détresse. Une pause longue se lit comme une réflexion, ou comme un élève sorti de la pièce, ou comme une connexion qui a lâché, et rien dans la trace ne permet de choisir. On attribue pourtant des états mentaux à des séries de clics, et des décisions suivent.</p>
+  <p>Le verrou est qu'aucune limite n'a été posée entre ce qu'une trace peut établir et ce qu'elle ne peut pas, alors que la question se tranche empiriquement. L'hypothèse à tester est que cette limite se délimite, et qu'une part notable des inférences publiées tombe au-delà. Le résultat qui trancherait est une étude de validation où les traces sont appariées à l'observation directe de ce que l'élève faisait vraiment pendant ce temps-là.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Confronter les traces à ce que l'élève dit avoir fait.</li>
-    <li>Mesurer ce qu'un indicateur prédit réellement.</li>
-    <li>Poser les limites de ce qu'on peut déduire des traces.</li>
+    <li>Apparier traces et observation directe, avec le consentement des élèves et des familles.</li>
+    <li>Établir ce que la trace permet d'affirmer, et avec quelle incertitude.</li>
+    <li>Reprendre les inférences publiées et dire lesquelles ne tiennent pas.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -2393,7 +2410,7 @@ footer p+p{margin-top:8px}
     <li>VanLehn, 2011. <a lang="en" href="https://doi.org/10.1080/00461520.2011.611369" target="_blank" rel="noopener noreferrer">The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems</a>. <span class="venue">Educational Psychologist.</span></li>
     <li>Holmes et Tuomi, 2022. <a lang="en" href="https://doi.org/10.1111/ejed.12533" target="_blank" rel="noopener noreferrer">State of the art and practice in AI in education</a>. <span class="venue">European Journal of Education.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">intelligent tutoring systems, learning analytics, knowledge tracing, randomized controlled trial in education</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">intelligent tutoring systems, step-level tutoring, time on task, matched control, student model induction, learning analytics, construct validity</span>.</p>
 </section>
 
     <section class="group" id="cadre" aria-labelledby="cadre-t">
@@ -2416,82 +2433,88 @@ footer p+p{margin-top:8px}
 <section id="donnees" aria-labelledby="donnees-t">
   <h2 id="donnees-t">La qualité des données et l'annotation</h2>
   <p class="disc">Méthodes et données</p>
-  <p>Northcutt et al. ont trouvé des étiquettes fausses dans les jeux de test les plus utilisés, environ 3&nbsp;% en moyenne. Travailler sur les données plutôt que sur le modèle change souvent plus le résultat.</p>
+  <p>Northcutt et ses collègues ont trouvé des étiquettes fausses dans les jeux de test les plus employés, environ 3&nbsp;% en moyenne, assez pour déstabiliser les classements. Sambasivan et ses collègues ont décrit comment les problèmes de données se propagent en cascade dans les projets à enjeu. Gebru et ses collègues ont proposé de documenter chaque jeu. Tout le monde approuve, presque personne n'agit, et pour des raisons qui se traitent.</p>
 
-  <h3>Détecter les étiquettes fausses d'un jeu de test, les faire vérifier, et voir si le classement change</h3>
-  <p>Des méthodes repèrent automatiquement les exemples probablement mal étiquetés. Il reste à les faire vérifier par un humain.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Dire à une équipe si nettoyer son jeu changerait sa conclusion</h3>
+  <p>Savoir qu'il existe environ 3&nbsp;% d'erreurs en moyenne ne dit rien à une équipe sur son propre jeu. Ce qu'elle a besoin de savoir est précis&nbsp;: est-ce que nettoyer changerait le classement de mes modèles, ou est-ce que l'écart entre eux est assez large pour que le bruit n'y change rien. Sans cette réponse, le nettoyage est un coût sans contrepartie annoncée, et il n'est pas fait.</p>
+  <p>Le verrou est que la question posée par la recherche est globale et que la décision à prendre est locale. L'hypothèse à tester est qu'un petit échantillon audité suffit à estimer si le classement est menacé, donc à décider s'il faut nettoyer. Le résultat qui trancherait est cette règle de décision, validée sur des jeux où le nettoyage complet a été fait et où l'on connaît la réponse.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Appliquer une détection automatique sur un jeu de données existant.</li>
-    <li>Faire vérifier les cas détectés et mesurer le taux de vrais problèmes.</li>
-    <li>Voir ce que la correction change sur le classement des modèles.</li>
+    <li>Formaliser le lien entre taux d'erreur, écart entre modèles et stabilité du classement.</li>
+    <li>Construire la règle fondée sur un petit audit et établir sa fiabilité.</li>
+    <li>La valider sur des jeux entièrement nettoyés, où la réponse est connue.</li>
   </ol>
 
-  <h3>Décider quoi faire du désaccord entre experts, plutôt que de le moyenner</h3>
-  <p>Quand deux experts ne sont pas d'accord, il n'y a pas de vérité unique. Le mesurer vaut mieux que l'ignorer.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Prédire le désaccord entre experts au lieu de le moyenner</h3>
+  <p>Quand plusieurs experts annotent le même cas et ne sont pas d'accord, on prend la majorité et on jette le reste. C'est perdre une information qui a souvent plus de valeur que l'étiquette elle-même&nbsp;: en médecine, un cas sur lequel trois radiologues divergent est un cas qui appelle un examen complémentaire. Le désaccord n'est pas du bruit, c'est un signal clinique.</p>
+  <p>Le verrou est qu'on force une vérité unique là où l'ambiguïté est une propriété du cas. L'hypothèse à tester est qu'un modèle entraîné à prédire le désaccord, et pas seulement la majorité, est plus utile en pratique, parce qu'il signale les cas qui méritent un second avis. Le résultat qui trancherait est une évaluation non pas sur la justesse mais sur la décision clinique prise, avec et sans cette information.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Faire annoter les mêmes exemples par plusieurs personnes.</li>
-    <li>Calculer l'accord et repérer les cas qui divisent.</li>
-    <li>Décider quoi faire des désaccords plutôt que de les moyenner.</li>
+    <li>Récupérer des annotations individuelles non agrégées, ce qui est rare et demande des accords.</li>
+    <li>Apprendre à prédire le désaccord et le valider contre l'ambiguïté réelle des cas.</li>
+    <li>Mesurer l'effet sur la décision, et non sur un indicateur.</li>
   </ol>
 
-  <h3>Documenter après coup un jeu de données publié, et dire ce qui n'est plus documentable</h3>
-  <p>Gebru et al. proposent une fiche qui décrit l'origine, le contenu, la collecte et les usages prévus d'un jeu de données. C'est un travail utile et rarement fait.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Documenter après coup les jeux que tout le monde utilise, et dire ce qui est perdu</h3>
+  <p>Documenter un jeu de données est recommandé pour les jeux nouveaux. Les jeux qui comptent sont anciens, massivement employés, et sans documentation&nbsp;: on ignore qui a annoté, selon quelles consignes, avec quels critères d'exclusion. Les personnes qui le sauraient ont changé de laboratoire, et une partie de l'information n'existe plus nulle part.</p>
+  <p>Le verrou est qu'il n'existe aucune méthode de documentation rétrospective, ni aucune façon d'énoncer ce qui ne pourra jamais être su. L'hypothèse à tester est qu'une part importante se reconstitue à partir des traces, articles, dépôts, messages, métadonnées de fichiers, et que ce qui résiste constitue en soi un résultat&nbsp;: la liste de ce qu'on ne saura jamais des jeux sur lesquels tout repose. Le résultat qui trancherait est une série de fiches rétrospectives pour des jeux majeurs, avec une rubrique explicite de ce qui est définitivement perdu.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Écrire la fiche d'un jeu de données déjà publié.</li>
-    <li>Relever ce qu'il est impossible de documenter après coup.</li>
-    <li>Proposer ce qu'il faudrait noter dès la collecte.</li>
+    <li>Établir une méthode de reconstitution à partir des traces disponibles.</li>
+    <li>L'appliquer à plusieurs jeux majeurs, en retrouvant les personnes quand c'est possible.</li>
+    <li>Publier les fiches, y compris la rubrique de ce qui est perdu.</li>
   </ol>
 
-  <h4>Où regarder</h4>
+  <h4>Où trouver des données</h4>
   <ul class="refs">
     <li><a lang="en" href="https://labelerrors.com/" target="_blank" rel="noopener noreferrer">Label Errors</a>, les erreurs d'étiquetage trouvées dans dix jeux de données courants.</li>
   </ul>
 
   <h4>À lire</h4>
   <ul class="refs">
-    <li>Sambasivan et al., 2021. <a lang="en" href="https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/" target="_blank" rel="noopener noreferrer">Everyone wants to do the model work, not the data work: data cascades in high-stakes AI</a>. <span class="venue">CHI 2021.</span></li>
+    <li>Sambasivan et al., 2021. <a lang="en" href="https://doi.org/10.1145/3411764.3445518" target="_blank" rel="noopener noreferrer">Everyone wants to do the model work, not the data work: data cascades in high-stakes AI</a>. <span class="venue">CHI 2021.</span></li>
     <li>Northcutt et al., 2021. <a lang="en" href="https://arxiv.org/abs/2103.14749" target="_blank" rel="noopener noreferrer">Pervasive label errors in test sets destabilize machine learning benchmarks</a>. <span class="venue">NeurIPS 2021, Datasets and Benchmarks.</span></li>
     <li>Gebru et al., 2021. <a lang="en" href="https://doi.org/10.1145/3458723" target="_blank" rel="noopener noreferrer">Datasheets for datasets</a>. <span class="venue">Communications of the ACM.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">data-centric AI, label noise, inter-annotator agreement, datasheets for datasets</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">label noise, benchmark stability, annotator disagreement, inter-rater reliability, aleatoric ambiguity, datasheets, retrospective documentation</span>.</p>
 </section>
 
 <section id="evaluation" aria-labelledby="evaluation-t">
   <h2 id="evaluation-t">L'évaluation et la reproductibilité</h2>
   <p class="disc">Méthodes et données</p>
-  <p>Un résultat qu'on ne sait pas refaire ne vaut pas grand-chose. NeurIPS a mis en place dès 2019 une politique de code, un défi de reproduction et une liste de contrôle. Il reste beaucoup à faire sur la façon de mesurer.</p>
+  <p>Un résultat qu'on ne sait pas refaire ne vaut pas grand-chose. Pineau et ses collègues ont décrit ce qui a été mis en place pour y remédier&nbsp;: politique de code, défi de reproduction, liste de contrôle. Liang et ses collègues ont montré avec une évaluation à plusieurs axes qu'un modèle n'est jamais meilleur en tout. Les dispositifs existent. Ce qui manque, c'est de savoir ce qu'ils attrapent.</p>
 
-  <h3>Reproduire une expérience publiée à partir de son article, de son code et de ses données</h3>
-  <p>Reprendre un article, son code et ses données, et vérifier qu'on retrouve ses chiffres. C'est un travail de recherche à part entière.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Dire pourquoi une reproduction échoue, et pas seulement qu'elle échoue</h3>
+  <p>Les tentatives de reproduction rapportent un succès ou un échec. Elles ne disent presque jamais ce qui a manqué&nbsp;: une version de bibliothèque, un prétraitement non décrit, une graine, un réglage trouvé à la main et non publié, un jeu de données qui a changé entre-temps. Faute de cette analyse, on allonge les listes de contrôle au jugé, et elles deviennent si longues que plus personne ne les remplit sérieusement.</p>
+  <p>Le verrou est qu'on traite le symptôme sans connaître la distribution des causes. L'hypothèse à tester est que les échecs se regroupent en un petit nombre de causes dominantes, et qu'une exigence courte et ciblée en éviterait l'essentiel, bien plus efficacement qu'une liste exhaustive. Le résultat qui trancherait est cette distribution, établie sur un grand nombre de tentatives de reproduction documentées cause par cause.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir un article dont le code est public.</li>
-    <li>Noter tout ce qui manque pour refaire l'expérience.</li>
-    <li>Publier l'écart trouvé, qu'il soit petit ou grand.</li>
+    <li>Mener et documenter des reproductions en consignant la cause exacte de chaque échec.</li>
+    <li>Établir la distribution des causes.</li>
+    <li>Proposer une exigence courte et la mettre à l'épreuve dans une conférence.</li>
   </ol>
 
-  <h3>Savoir si l'écart annoncé entre deux méthodes survit au changement de graine aléatoire</h3>
-  <p>Un seul entraînement ne dit rien. La graine aléatoire, l'ordre des données et le réglage des paramètres changent parfois le classement.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Refaire les comparaisons à budget de réglage égal pour les deux méthodes</h3>
+  <p>Un article annonce un écart entre sa méthode et une référence. La méthode proposée a été réglée pendant des semaines, la référence a été reprise avec ses réglages par défaut. La variance due à la graine aléatoire est parfois donnée pour la méthode proposée, presque jamais pour la référence. L'écart annoncé contient donc une bonne part d'effort inégal.</p>
+  <p>Le verrou est que le protocole favorise structurellement la nouveauté, sans mauvaise foi de personne&nbsp;: régler la référence aussi longtemps n'intéresse pas l'auteur et n'est demandé par personne. L'hypothèse à tester est qu'à budget de réglage strictement égal et avec la variance rapportée des deux côtés, une part importante des écarts publiés disparaît. Le résultat qui trancherait est cette reprise, sur un ensemble de résultats représentatifs d'un domaine.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Répéter l'entraînement avec plusieurs graines.</li>
-    <li>Donner un intervalle plutôt qu'un chiffre unique.</li>
-    <li>Vérifier si l'écart entre deux méthodes survit à cette variation.</li>
+    <li>Définir ce qu'est un budget de réglage égal et mesurable.</li>
+    <li>Reprendre un ensemble de comparaisons publiées sous ce budget.</li>
+    <li>Publier la part des écarts qui survit, et celle qui ne survit pas.</li>
   </ol>
 
-  <h3>Construire une évaluation à plusieurs axes pour un usage donné, et montrer les compromis</h3>
-  <p>HELM évalue des modèles de langage sur l'exactitude mais aussi la calibration, la robustesse, l'équité et le coût. Le même principe vaut ailleurs.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Faire pondérer les axes d'évaluation par celui qui va déployer</h3>
+  <p>Une évaluation à plusieurs axes montre les compromis&nbsp;: justesse, robustesse, équité, coût, latence. C'est honnête et c'est inutilisable tel quel, parce qu'au moment de choisir il faut bien trancher. En pratique, le responsable retombe sur un seul chiffre, et toute la richesse de l'évaluation est perdue au dernier mètre.</p>
+  <p>Le verrou est qu'il manque la pondération, et qu'elle n'appartient pas au chercheur&nbsp;: elle dépend de l'usage, du public et du risque accepté par l'organisation qui déploie. L'hypothèse à tester est qu'elle se recueille auprès de cette organisation, de façon reproductible, et qu'elle rend l'évaluation à plusieurs axes effectivement décisionnelle. Le résultat qui trancherait est deux organisations aux pondérations différentes qui, à partir de la même évaluation, choisissent des systèmes différents et peuvent toutes deux justifier leur choix.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir les axes qui comptent pour un usage donné.</li>
-    <li>Construire le protocole et l'appliquer à plusieurs modèles.</li>
-    <li>Montrer les compromis plutôt qu'un classement unique.</li>
+    <li>Construire le recueil de pondération et vérifier qu'il est reproductible.</li>
+    <li>L'appliquer à plusieurs organisations sur la même évaluation.</li>
+    <li>Vérifier que les choix obtenus tiennent après coup, à l'usage.</li>
   </ol>
 
-  <h4>Où regarder</h4>
+  <h4>Les outils</h4>
   <ul class="refs">
     <li><a lang="en" href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener noreferrer">HELM</a>, évaluation de modèles de langage sur plusieurs axes, avec les réponses brutes publiées.</li>
   </ul>
@@ -2499,95 +2522,101 @@ footer p+p{margin-top:8px}
   <h4>À lire</h4>
   <ul class="refs">
     <li>Pineau et al., 2021. <a lang="en" href="https://jmlr.org/papers/v22/20-303.html" target="_blank" rel="noopener noreferrer">Improving reproducibility in machine learning research</a>. <span class="venue">Journal of Machine Learning Research.</span></li>
-    <li>Liang et al., 2023. <a lang="en" href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener noreferrer">Holistic evaluation of language models</a>. <span class="venue">Transactions on Machine Learning Research.</span></li>
+    <li>Liang et al., 2023. <a lang="en" href="https://openreview.net/forum?id=iO4LZibEqW" target="_blank" rel="noopener noreferrer">Holistic evaluation of language models</a>. <span class="venue">Transactions on Machine Learning Research.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">reproducibility, replication, benchmark design, holistic evaluation, random seed variance</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">reproducibility, failure taxonomy, equal tuning budget, baseline tuning, seed variance, multi-axis evaluation, preference weighting</span>.</p>
 </section>
 
 <section id="droit" aria-labelledby="droit-t">
   <h2 id="droit-t">Le droit et la régulation de l'IA</h2>
   <p class="disc">Droit et conformité</p>
-  <p>Le règlement européen sur l'intelligence artificielle est entré en vigueur le 1er août 2024, avec une application échelonnée. Le RGPD s'applique déjà depuis 2018. Pour un système de santé, les deux comptent, et la CNIL a publié ses recommandations.</p>
+  <p>Le règlement européen sur l'intelligence artificielle est entré en vigueur le 1er&nbsp;août 2024, avec une application échelonnée. Le RGPD s'applique depuis 2018. Pour un système de santé, les deux comptent, et ils ne disent pas la même chose. Ce n'est pas un domaine de juristes seulement&nbsp;: les trois questions qui suivent se tranchent avec du code et des mesures.</p>
 
-  <h3>Traduire les obligations du règlement européen en vérifications applicables à un système précis</h3>
-  <p>Le texte classe les systèmes par niveau de risque et impose des obligations à chaque niveau. Les traduire en vérifications concrètes est un travail en soi.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Délimiter la part des obligations qui se vérifie mécaniquement</h3>
+  <p>Le règlement est écrit en termes de résultats à atteindre&nbsp;: qualité des données, robustesse, surveillance humaine, documentation. Le système, lui, est écrit en code. Entre les deux, rien. La conformité s'atteste donc par un texte rédigé par l'équipe elle-même, que personne ne peut confronter au système réel sans refaire tout le travail à la main.</p>
+  <p>Le verrou est l'absence de correspondance entre des obligations de résultat et des objets vérifiables. L'hypothèse à tester est qu'une part de ces obligations se vérifie mécaniquement sur des artefacts que l'équipe produit déjà, fiches de données, journaux d'exécution, rapports de test, et que cette part se délimite précisément. Le résultat qui trancherait est cette délimitation, suivie d'un audit automatique conduit sur un système réel et confronté à l'audit manuel d'un juriste.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Lire le texte officiel et relever les obligations qui visent un cas précis.</li>
-    <li>Écrire la liste de contrôle correspondante.</li>
-    <li>L'appliquer à un système existant et voir ce qui manque.</li>
+    <li>Établir avec des juristes la correspondance entre obligations et artefacts techniques.</li>
+    <li>Délimiter ce qui se vérifie mécaniquement et ce qui demandera toujours un jugement.</li>
+    <li>Confronter l'audit automatique à l'audit manuel sur un système réel.</li>
   </ol>
 
-  <h3>Décider quelle base légale couvre un entraînement sur des données collectées pour autre chose</h3>
-  <p>C'est le cas le plus fréquent et le plus discuté&nbsp;: des données recueillies pour le soin, la gestion ou la facturation, puis réutilisées pour entraîner un modèle. La CNIL a publié des fiches pratiques sur ce point précis.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Faire que deux délégués à la protection des données arrivent à la même conclusion</h3>
+  <p>Des données recueillies pour soigner servent ensuite à entraîner un modèle. Est-ce un usage compatible avec la finalité initiale&nbsp;? La réponse demande un jugement, et il n'existe pas de méthode établie pour le rendre. Dans les faits, deux délégués à la protection des données examinant le même dossier concluent parfois différemment, et un projet attend un an pour cette raison.</p>
+  <p>Le verrou est la variabilité d'une décision qui devrait être reproductible, et personne ne l'a mesurée. L'hypothèse à tester est que les éléments déterminants peuvent être explicités au point que des praticiens différents convergent, et que la convergence se mesure comme on mesure un accord entre annotateurs. Le résultat qui trancherait est l'accord mesuré sur les mêmes dossiers, avant puis après l'emploi de la méthode.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Reprendre un cas réel de réutilisation de données.</li>
-    <li>Établir la base légale et la compatibilité des finalités.</li>
-    <li>Écrire ce qu'il aurait fallu prévoir dès la collecte.</li>
+    <li>Mesurer l'accord actuel en soumettant les mêmes dossiers à plusieurs praticiens.</li>
+    <li>Expliciter les déterminants et en faire une méthode utilisable.</li>
+    <li>Mesurer à nouveau l'accord, et publier le résultat même s'il n'a pas bougé.</li>
   </ol>
 
-  <h3>Chiffrer l'écart entre une obligation écrite et ce que le code met réellement en œuvre</h3>
-  <p>Une obligation écrite ne devient réelle que si le code la met en œuvre. L'écart entre les deux est mesurable.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Détecter que le système a cessé de faire ce que sa documentation annonce</h3>
+  <p>Une documentation de conformité décrit le système au jour où elle est écrite. Le système, lui, est mis à jour&nbsp;: un modèle réentraîné, un seuil déplacé, une dépendance changée. Rien ne vérifie que la description reste vraie, et l'écart grandit sans que personne ne s'en aperçoive, jusqu'à un contrôle ou un incident.</p>
+  <p>Le verrou est que la conformité est traitée comme un état atteint une fois, alors que c'est une propriété qui se dégrade. L'hypothèse à tester est que cette dérive se détecte à partir du seul comportement observable du système, sans accès au code, donc par un tiers qui n'est pas celui qui l'a construit. Le résultat qui trancherait est la détection appliquée à des versions successives d'un système où l'on sait a posteriori quand la description a cessé d'être exacte.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir quelques obligations vérifiables techniquement.</li>
-    <li>Chercher dans un système ce qui les met en œuvre.</li>
-    <li>Proposer ce qu'il faudrait ajouter.</li>
+    <li>Constituer des suites de versions où la dérive de documentation est connue.</li>
+    <li>Construire la détection à partir du comportement seul.</li>
+    <li>L'éprouver en situation de tiers, sans accès au code ni à l'équipe.</li>
   </ol>
 
-  <h4>Les textes et les guides</h4>
+  <h4>Les textes</h4>
   <ul class="refs">
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689</a>, le règlement européen sur l'intelligence artificielle, texte officiel sur EUR-Lex.</li>
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Règlement (UE) 2016/679</a>, le règlement général sur la protection des données.</li>
+    <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=OJ:L_202401689" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689</a>, le règlement européen sur l'intelligence artificielle, texte intégral en français.</li>
+    <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener noreferrer">Règlement (UE) 2016/679</a>, le RGPD, texte intégral en français.</li>
     <li><a href="https://www.cnil.fr/fr/les-fiches-pratiques-ia" target="_blank" rel="noopener noreferrer">Les fiches pratiques IA de la CNIL</a>, l'application du RGPD au développement des systèmes d'IA.</li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">AI Act, GDPR compliance, high-risk AI systems, data protection by design, algorithmic accountability</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">AI Act, compliance by design, machine-checkable obligations, secondary use, purpose compatibility, inter-rater agreement, documentation drift, third-party audit</span>.</p>
 </section>
 
 <section id="accessibilite" aria-labelledby="accessibilite-t">
   <h2 id="accessibilite-t">L'accessibilité numérique</h2>
   <p class="disc">Conception et accessibilité</p>
-  <p>Une interface mal conçue exclut. Les règles existent, elles sont publiques et testables&nbsp;: les WCAG du W3C, et en France le référentiel général d'amélioration de l'accessibilité. L'IA peut aider, à condition de ne pas remplacer le travail de conception.</p>
+  <p>Une interface mal conçue exclut. Les règles existent, publiques et testables&nbsp;: les WCAG du W3C, et en France le référentiel général d'amélioration de l'accessibilité. Gurari et ses collègues ont constitué avec VizWiz un jeu de questions posées par des personnes aveugles sur leurs propres photographies, qui a l'immense mérite de venir des usages réels. Les trois questions qui suivent partent de là.</p>
 
-  <h3>Auditer une interface réelle avec le référentiel français, et voir ce que la correction change</h3>
-  <p>Le référentiel français décline les règles en critères et en tests. Un audit complet se mène de façon méthodique.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Vérifier que corriger un critère change quelque chose pour quelqu'un</h3>
+  <p>Un audit d'accessibilité rend un taux de conformité, critère par critère. Ce que personne ne mesure, c'est si corriger un critère donné change quoi que ce soit pour une personne qui utilise réellement le site avec un lecteur d'écran ou une commande oculaire. Certains critères sont décisifs, d'autres sont formels, et rien ne les distingue dans le référentiel, qui les présente sur le même plan.</p>
+  <p>Le verrou est que la conformité et l'utilisabilité réelle sont supposées aller ensemble sans que le lien ait été établi. L'hypothèse à tester est que ce lien est faible et très inégal selon les critères, et qu'un ordre de priorité fondé sur l'effet mesuré peut être établi. Le résultat qui trancherait est une série de tests d'usage avant et après correction, critère par critère, avec des personnes concernées.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Mener l'audit d'une interface réelle, critère par critère.</li>
-    <li>Classer les défauts par gêne réelle pour l'utilisateur.</li>
-    <li>Corriger et refaire l'audit.</li>
+    <li>Monter les tests d'usage avec des personnes en situation de handicap, rémunérées pour leur temps.</li>
+    <li>Mesurer l'effet de chaque correction sur la réussite de tâches réelles.</li>
+    <li>Établir l'ordre de priorité et le proposer aux organismes qui tiennent les référentiels.</li>
   </ol>
 
-  <h3>Apprendre à un modèle à dire qu'il ne sait pas répondre sur une photo floue prise par une personne aveugle</h3>
-  <p>VizWiz réunit des photos prises par des personnes aveugles et leurs questions. Les images sont floues, mal cadrées, et les modèles courants y échouent souvent.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Apprendre à dire «&nbsp;je ne peux pas savoir, approchez l'appareil&nbsp;»</h3>
+  <p>Une personne aveugle photographie une boîte de médicament et demande ce que c'est. La photo est floue, le cadrage coupe l'étiquette. Les jeux d'évaluation pénalisent l'abstention&nbsp;: un modèle qui ne répond pas perd des points, donc on l'entraîne à toujours répondre. Pour cette utilisatrice, une réponse fausse donnée avec assurance sur un médicament est infiniment pire qu'un aveu d'ignorance assorti d'un conseil de reprise.</p>
+  <p>Le verrou est que le critère d'évaluation récompense exactement le comportement dangereux. L'hypothèse à tester est que le bon objectif comprend un refus utile, c'est-à-dire accompagné de ce qu'il faut faire pour obtenir la réponse, et que les utilisatrices le préfèrent nettement. Le résultat qui trancherait est une étude de préférence et de réussite de tâche avec des personnes aveugles, sur des cas où la photographie est insuffisante.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Quantifier l'écart entre des photos de jeu de données et des photos réelles.</li>
-    <li>Apprendre au modèle à dire qu'il ne sait pas répondre.</li>
-    <li>Tester l'aide auprès des personnes concernées.</li>
+    <li>Caractériser, avec les personnes concernées, ce qu'est un refus utile.</li>
+    <li>Construire le critère d'évaluation qui le récompense, et entraîner dessus.</li>
+    <li>Mesurer la préférence et la réussite de tâche en conditions réelles.</li>
   </ol>
 
-  <h3>Cerner la part des critères d'accessibilité qu'un contrôle automatique rate vraiment</h3>
-  <p>Une partie des critères se vérifie par un programme, une autre demande un œil humain. Savoir où passe la frontière est utile.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Établir sérieusement ce qu'un contrôle automatique ne voit pas</h3>
+  <p>On répète qu'un outil automatique ne détecte qu'une fraction des critères d'accessibilité, et un chiffre circule sans qu'on sache d'où il vient ni à quel référentiel il se rapporte. Les organismes qui doivent se mettre en conformité s'appuient pourtant sur cette fraction pour décider combien d'audit manuel commander, c'est-à-dire pour décider de leur budget.</p>
+  <p>Le verrou est qu'une décision budgétaire courante repose sur un ordre de grandeur dont l'origine est inconnue. L'hypothèse à tester est que cette part se mesure rigoureusement, critère par critère, sur un échantillon représentatif de sites français, en prenant l'audit manuel comme référence. Le résultat qui trancherait est ce chiffre, établi pour le référentiel français, avec sa variabilité selon le type de site.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Confronter un contrôle automatique et un audit manuel sur les mêmes pages.</li>
-    <li>Noter ce que l'automatique rate.</li>
-    <li>Proposer un ordre de contrôle qui mêle les deux.</li>
+    <li>Constituer un échantillon représentatif de sites et les faire auditer manuellement.</li>
+    <li>Comparer critère par critère avec ce que les outils automatiques détectent.</li>
+    <li>Publier le chiffre et sa variabilité, et le tenir à jour.</li>
   </ol>
 
-  <h4>Les règles</h4>
+  <h4>Les référentiels</h4>
   <ul class="refs">
-    <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer">Le référentiel général d'amélioration de l'accessibilité</a>, les critères et les tests applicables en France.</li>
-    <li><a lang="en" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines 2.2</a>, recommandation du W3C.</li>
+    <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer">RGAA</a>, le référentiel général d'amélioration de l'accessibilité, avec sa méthode de test.</li>
+    <li><a lang="en" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">WCAG</a>, les règles du W3C pour l'accessibilité des contenus web.</li>
   </ul>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Gurari et al., 2018. <a lang="en" href="https://doi.org/10.1109/CVPR.2018.00380" target="_blank" rel="noopener noreferrer">VizWiz grand challenge: answering visual questions from blind people</a>. <span class="venue">CVPR 2018.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">web accessibility, WCAG, assistive technology, visual question answering, accessibility audit</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">web accessibility, WCAG, RGAA, conformance versus usability, visual question answering, answerability, abstention, automated accessibility testing coverage</span>.</p>
 </section>
 
     <footer>
