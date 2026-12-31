@@ -1875,33 +1875,36 @@ footer p+p{margin-top:8px}
 <section id="energie" aria-labelledby="energie-t">
   <h2 id="energie-t">L'énergie et les réseaux</h2>
   <p class="disc">Génie électrique</p>
-  <p>Un réseau électrique doit équilibrer production et consommation à chaque instant. Le solaire et l'éolien rendent la production moins prévisible, et les véhicules électriques déplacent la demande. Prévoir devient une condition de fonctionnement, pas un confort.</p>
+  <p>Un réseau électrique équilibre production et consommation à chaque instant. Hong et Fan ont fait le point sur la prévision probabiliste de charge, Donti et Kolter sur ce que l'apprentissage apporte aux systèmes énergétiques durables. Les méthodes sont solides. Ce qui les met en défaut, ce sont trois choses qui n'ont rien d'algorithmique&nbsp;: les usages changent, les occupants ont leur mot à dire, et les capteurs sont là où l'histoire les a mis.</p>
 
-  <h3>Prévoir la consommation d'un bâtiment avec un intervalle, pas un chiffre</h3>
-  <p>Hong et Fan rappellent que la prévision probabiliste est devenue la norme dans ce domaine. Celui qui pilote a besoin de connaître le pire cas, pas la moyenne.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Garder la réponse aux extrêmes quand les usages ont structurellement changé</h3>
+  <p>Un modèle de consommation de bâtiment apprend sur des années d'historique. Le télétravail, l'électrification du chauffage et la climatisation ont changé non pas le niveau mais la relation elle-même entre la météo et la consommation. Réapprendre sur les seules données récentes perd l'historique des épisodes extrêmes, canicules et vagues de froid, qui sont rares par définition et qui sont précisément les moments où la prévision décide de la tenue du réseau.</p>
+  <p>Le verrou est ce dilemme&nbsp;: les données qui portent la relation actuelle sont trop courtes pour contenir un extrême, et celles qui contiennent des extrêmes décrivent un bâtiment qui n'existe plus. L'hypothèse à tester est qu'on peut séparer la rupture d'usage de la réponse physique à la température, la première s'estimant sur peu de données et la seconde se transportant depuis l'historique. Le résultat qui trancherait est la performance sur un épisode extrême survenu après une rupture d'usage, contre un modèle réappris et un modèle non réappris.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Récupérer des relevés de consommation et la météo associée.</li>
-    <li>Produire des intervalles et vérifier qu'ils sont tenus.</li>
-    <li>Voir ce que l'intervalle change pour la décision de pilotage.</li>
+    <li>Repérer les ruptures d'usage dans des historiques de bâtiments réels.</li>
+    <li>Construire la séparation entre rupture d'usage et réponse physique.</li>
+    <li>Évaluer sur des épisodes extrêmes postérieurs aux ruptures.</li>
   </ol>
 
-  <h3>Décaler une consommation sans que l'occupant le remarque</h3>
-  <p>Chauffe-eau, recharge de véhicule, ventilation&nbsp;: une partie de la consommation peut attendre. Reste à savoir laquelle, et jusqu'à quand.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Prendre comme critère le nombre de gens qui quittent le dispositif</h3>
+  <p>Effacer ou décaler une consommation se mesure en kilowattheures déplacés. Ce que vit l'occupant ne se mesure pas&nbsp;: une douche tiède, un logement à deux degrés de moins au mauvais moment, un lave-linge qui n'a pas tourné. C'est pourtant cela qui décide de la suite, car un dispositif que les gens quittent ne déplace plus rien du tout l'hiver suivant.</p>
+  <p>Le verrou est que la grandeur optimisée est instantanée et que la grandeur qui compte est le maintien dans le temps. L'hypothèse à tester est que le coût d'inconfort se mesure, que l'effacement réellement soutenable sous contrainte de confort est bien inférieur à ce qui est annoncé, et qu'il est durable là où l'autre ne l'est pas. Le résultat qui trancherait est un essai sur une saison entière de chauffe, avec pour critère principal le taux de sortie du dispositif et non les kilowattheures du premier mois.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Repérer les usages décalables à partir des relevés.</li>
-    <li>Décaler sous contrainte de confort.</li>
-    <li>Mesurer le gain réel et la gêne ressentie.</li>
+    <li>Construire une mesure d'inconfort validée auprès des occupants eux-mêmes.</li>
+    <li>Concevoir l'effacement sous contrainte de confort.</li>
+    <li>Comparer sur une saison, avec le taux de sortie comme critère principal.</li>
   </ol>
 
-  <h3>Repérer une anomalie sur un réseau électrique à partir de quelques points de mesure</h3>
-  <p>Instrumenter tout un réseau coûte cher. Il faut souvent conclure à partir de quelques points de mesure.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Choisir où poser les capteurs en même temps qu'on construit le détecteur</h3>
+  <p>Détecter une anomalie sur un réseau de distribution avec quelques points de mesure est un problème bien posé, et les méthodes supposent toutes que les capteurs sont là où ils sont. Or leur emplacement résulte de l'histoire du réseau, pas d'un choix. Le vrai levier, pour un gestionnaire qui peut installer dix capteurs et pas mille, est de savoir où les mettre, et cette question n'est jamais traitée avec le détecteur.</p>
+  <p>Le verrou est que deux décisions couplées sont prises séparément, l'une par un bureau d'études il y a vingt ans, l'autre par un chercheur aujourd'hui. L'hypothèse à tester est que l'optimisation conjointe de l'emplacement et du détecteur l'emporte assez nettement sur l'optimisation du seul détecteur pour justifier de déplacer des capteurs. Le résultat qui trancherait est cette comparaison sur un réseau de distribution réel, avec le coût d'installation mis en face du gain de détection.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir où placer les capteurs.</li>
-    <li>Détecter et localiser une anomalie.</li>
-    <li>Chiffrer le délai de détection et le taux de fausses alertes.</li>
+    <li>Formuler le placement et la détection comme un seul problème.</li>
+    <li>Le résoudre sur des réseaux réels de taille croissante.</li>
+    <li>Chiffrer le gain contre le coût d'installation, et dire quand cela ne vaut pas la peine.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -1909,7 +1912,7 @@ footer p+p{margin-top:8px}
     <li>Hong et Fan, 2016. <a lang="en" href="https://doi.org/10.1016/j.ijforecast.2015.11.011" target="_blank" rel="noopener noreferrer">Probabilistic electric load forecasting: a tutorial review</a>. <span class="venue">International Journal of Forecasting.</span></li>
     <li>Donti et Kolter, 2021. <a lang="en" href="https://doi.org/10.1146/annurev-environ-020220-061831" target="_blank" rel="noopener noreferrer">Machine learning for sustainable energy systems</a>. <span class="venue">Annual Review of Environment and Resources.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">load forecasting, demand response, smart grid, renewable integration, anomaly detection in power systems</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">load forecasting, structural break, extreme weather response, demand response, thermal comfort, opt-out rate, sensor placement, distribution grid</span>.</p>
 </section>
 
 <section id="datacenter" aria-labelledby="datacenter-t">
@@ -1960,72 +1963,78 @@ footer p+p{margin-top:8px}
 <section id="ville" aria-labelledby="ville-t">
   <h2 id="ville-t">La ville et la mobilité</h2>
   <p class="disc">Transports</p>
-  <p>Feux, bus, vélos en libre-service, trafic&nbsp;: une ville produit des données de déplacement en continu. Les décisions qu'on en tire touchent tout le monde, y compris ceux qui ne sont pas dans les données.</p>
+  <p>Feux, bus, vélos en libre-service, trafic&nbsp;: une ville produit des données de déplacement en continu, et Veres et Moussa ont recensé ce que l'apprentissage en fait. Les décisions qu'on en tire touchent tout le monde, y compris ceux qui ne figurent dans aucune de ces données. C'est de là que viennent les trois difficultés qui suivent.</p>
 
-  <h3>Prévoir le trafic d'un carrefour assez tôt pour agir dessus</h3>
-  <p>Une prévision à cinq minutes ne sert à rien si le feu met dix minutes à réagir. L'horizon utile se déduit du système, pas du modèle.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Fixer l'horizon de prévision d'après le délai d'action, et non l'inverse</h3>
+  <p>La prévision de trafic se compare à cinq, quinze ou trente minutes, des horizons choisis par commodité. Le seul horizon qui vaille est celui que dicte la boucle d'action&nbsp;: le temps qu'il faut pour qu'un plan de feux change et produise son effet, pour qu'un bus soit détourné, pour qu'un message d'information atteigne les conducteurs. Prévoir plus court que ce délai ne sert strictement à rien, et une bonne part des résultats publiés est dans ce cas.</p>
+  <p>Le verrou est que l'horizon d'évaluation est choisi par le chercheur alors qu'il est imposé par l'exploitant. L'hypothèse à tester est qu'en relevant les délais d'action réels, on constate que les horizons publiés sont trop courts, et que le classement des méthodes change à l'horizon utile. Le résultat qui trancherait est le relevé des délais d'action sur plusieurs réseaux, suivi de la réévaluation des méthodes à ces horizons-là.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Déterminer l'horizon utile avec l'exploitant.</li>
-    <li>Prévoir à cet horizon et mesurer l'erreur.</li>
-    <li>Simuler l'effet de la prévision sur l'attente réelle.</li>
+    <li>Relever les délais d'action réels auprès d'exploitants de réseaux.</li>
+    <li>Réévaluer les méthodes publiées aux horizons correspondants.</li>
+    <li>Travailler les horizons où elles échouent, qui sont ceux qui servent.</li>
   </ol>
 
-  <h3>Savoir qui profite d'une réorganisation des transports, et qui la subit</h3>
-  <p>Un gain moyen peut cacher une perte pour un quartier. La moyenne est ici le mauvais indicateur.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Borner ce que valent les gens absents des données</h3>
+  <p>Une réorganisation des transports s'évalue en minutes gagnées, sommées sur la population. Cette somme traite une minute gagnée par un automobiliste et une minute perdue par quelqu'un qui n'a pas de voiture comme deux quantités interchangeables. Et les données qui la nourrissent, traces téléphoniques et validations de titres, laissent systématiquement dehors les mêmes personnes&nbsp;: celles sans téléphone récent, sans abonnement, sans titre validé. Elles ne pèsent rien dans le calcul, et ce sont souvent celles qui dépendent le plus du réseau.</p>
+  <p>Le verrou est qu'une absence systématique dans les données devient une absence dans la décision, sans que personne l'ait voulu. L'hypothèse à tester est que cette population peut être bornée en croisant les données de mobilité et le recensement, et que certaines décisions s'inversent une fois la borne prise en compte. Le résultat qui trancherait est une réorganisation réelle réévaluée avec cette borne, et le constat qu'elle aurait ou non été décidée autrement.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Choisir des indicateurs par quartier et par public.</li>
-    <li>Mesurer avant et après un changement réel.</li>
-    <li>Montrer les écarts plutôt que la moyenne.</li>
+    <li>Croiser mobilité et recensement pour borner qui manque, et où.</li>
+    <li>Reprendre des décisions passées avec cette borne.</li>
+    <li>Proposer aux collectivités une évaluation qui porte la borne avec elle.</li>
   </ol>
 
-  <h3>Rééquilibrer une flotte de vélos ou de trottinettes la nuit</h3>
-  <p>C'est un problème de tournées avec une demande incertaine. Les deux moitiés du problème, prévoir et optimiser, se traitent souvent séparément à tort.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Sortir la boucle où les stations mal servies cessent d'exister</h3>
+  <p>Rééquilibrer une flotte de vélos la nuit consiste à les placer là où la demande du lendemain est prévue. Cette demande est apprise sur l'historique. Or une station qui n'a jamais de vélo n'enregistre jamais de location, donc paraît sans demande, donc ne reçoit pas de vélo. La boucle se referme sur elle-même et se présente comme un optimum, alors qu'elle n'a fait que graver une inégalité de service.</p>
+  <p>Le verrou est que la demande observée dépend de la décision passée, ce que l'optimisation ignore en la traitant comme une donnée du monde. L'hypothèse à tester est qu'une exploration délibérée, à coût chiffré, révèle une demande latente dans des quartiers tenus pour inactifs, et que l'optimum actuel est seulement local. Le résultat qui trancherait est une expérience contrôlée sur une flotte réelle, où des stations réputées sans demande sont approvisionnées pendant des semaines.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Prévoir la demande par station.</li>
-    <li>Construire les tournées de rééquilibrage.</li>
-    <li>Confronter le traitement séparé et le traitement conjoint.</li>
+    <li>Mettre en évidence la boucle sur des historiques de flottes existantes.</li>
+    <li>Concevoir l'exploration sous budget, et la faire accepter par l'exploitant.</li>
+    <li>Mesurer la demande latente révélée, quartier par quartier.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Veres et Moussa, 2020. <a lang="en" href="https://doi.org/10.1109/TITS.2019.2929020" target="_blank" rel="noopener noreferrer">Deep learning for intelligent transportation systems: a survey of emerging trends</a>. <span class="venue">IEEE Transactions on Intelligent Transportation Systems.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">traffic forecasting, intelligent transportation systems, bike-sharing rebalancing, transport equity</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">traffic forecasting, actuation delay, transport equity, coverage bias, digital exclusion, bike sharing rebalancing, feedback loops, latent demand</span>.</p>
 </section>
 
 <section id="agriculture" aria-labelledby="agriculture-t">
   <h2 id="agriculture-t">L'agriculture et l'alimentation</h2>
   <p class="disc">Agronomie</p>
-  <p>Reconnaître une maladie sur une feuille, estimer un rendement, décider d'une irrigation. Mohanty et al. ont obtenu plus de 99&nbsp;% sur des photos prises en conditions contrôlées, et environ 31&nbsp;% sur des photos trouvées ailleurs. Cet écart est le vrai sujet.</p>
+  <p>Mohanty et ses collègues ont obtenu plus de 99&nbsp;% de reconnaissance de maladies sur des photographies prises en conditions contrôlées, et environ 31&nbsp;% sur des images prises ailleurs. Cet écart est connu de tout le domaine, Kamilaris et Prenafeta-Boldú l'ont rappelé dans leur revue, et il n'a jamais été décomposé. On répète qu'il faut des données de terrain sans savoir ce qui, dans le terrain, fait tomber le chiffre.</p>
 
-  <h3>Reconnaître une maladie sur une photo prise au champ, pas en laboratoire</h3>
-  <p>Fond encombré, lumière changeante, feuille abîmée pour d'autres raisons. Le passage du laboratoire au champ fait perdre l'essentiel de la performance annoncée.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Décomposer l'écart entre le laboratoire et le champ, au lieu de le constater</h3>
+  <p>On attribue l'écart au fond, à la lumière, à l'angle. Une hypothèse plus dérangeante n'a jamais été testée&nbsp;: en conditions contrôlées, une feuille porte une maladie et une seule, parce qu'elle a été choisie pour cela. Au champ, une feuille porte souvent deux atteintes, plus une carence et un dégât mécanique. Le modèle n'échoue pas à voir, il échoue à ne devoir répondre qu'une chose.</p>
+  <p>Le verrou est que le problème est posé comme un choix unique alors que la réalité est multiple, et qu'aucun jeu de données de terrain ne permet plusieurs étiquettes par feuille. L'hypothèse à tester est que la co-occurrence explique la part dominante de l'écart, devant toutes les causes visuelles. Le résultat qui trancherait est un jeu de données de terrain annoté par des agronomes avec étiquettes multiples, permettant d'attribuer l'écart à chaque cause séparément.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Constituer un jeu de photos prises au champ.</li>
-    <li>Quantifier la chute de performance, et chercher d'où elle vient.</li>
-    <li>Tester des méthodes d'adaptation aux conditions réelles.</li>
+    <li>Constituer le jeu de terrain à étiquettes multiples, avec des agronomes.</li>
+    <li>Attribuer l'écart à chaque cause&nbsp;: co-occurrence, fond, lumière, stade.</li>
+    <li>Traiter la cause dominante, et seulement elle.</li>
   </ol>
 
-  <h3>Décider une irrigation à partir de capteurs et de la météo</h3>
-  <p>Arroser trop coûte de l'eau, arroser trop peu coûte la récolte. La décision se prend sous incertitude.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Recommander une irrigation dans le calendrier de tour d'eau qui existe vraiment</h3>
+  <p>Les modèles d'irrigation optimisent l'apport d'eau au jour le jour, en supposant qu'on peut arroser quand on veut. Dans beaucoup d'exploitations, l'eau n'est disponible que certains jours, par tour fixé à l'avance entre les ayants droit, et cela ne se négocie pas. Une recommandation qui suppose l'eau disponible en continu est inapplicable, et elle est ignorée.</p>
+  <p>Le verrou est que la contrainte réelle d'accès à l'eau n'est pas dans le modèle, alors qu'elle structure toute la décision. L'hypothèse à tester est qu'en posant le calendrier de tour comme contrainte dure, la recommandation devient applicable, et qu'elle économise davantage d'eau en pratique que l'optimum sans contrainte n'en a jamais économisé, puisque celui-ci n'était pas suivi. Le résultat qui trancherait est une campagne sur des exploitations sous tour d'eau, avec l'eau réellement consommée et le rendement obtenu.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Relier capteurs de sol et prévisions météo.</li>
-    <li>Comparer la règle apprise à la pratique habituelle.</li>
-    <li>Mesurer l'eau économisée et l'effet sur le rendement.</li>
+    <li>Relever les règles de tour d'eau et les contraintes réelles d'exploitation.</li>
+    <li>Formuler la décision sous ces contraintes dures.</li>
+    <li>Comparer sur une campagne, en eau consommée et en rendement.</li>
   </ol>
 
-  <h3>Estimer un rendement assez tôt pour qu'il serve</h3>
-  <p>Une estimation à la récolte n'aide personne. Plus on remonte dans la saison, plus elle est incertaine et plus elle est utile.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Tracer la courbe de ce que vaut une estimation de rendement selon sa date</h3>
+  <p>Les modèles d'estimation de rendement se rapportent par leur qualité d'ajustement, évaluée en fin de saison. À ce moment-là, l'information n'a plus aucune valeur&nbsp;: la récolte est là. Toute la valeur est dans la précocité, et personne ne publie la courbe qui relie la date d'estimation à la précision atteinte.</p>
+  <p>Le verrou est que la grandeur publiée et la grandeur utile ne sont pas sur le même axe&nbsp;: l'une est une précision, l'autre est une précision à une date. L'hypothèse à tester est que cette courbe présente un coude, et que ce coude se situe avant ou après les dates où se prennent les décisions, vente à terme, embauche de saisonniers, réservation de stockage. Le résultat qui trancherait est la courbe établie culture par culture et région par région, avec les dates de décision portées dessus.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Croiser images satellites et relevés de terrain.</li>
-    <li>Relever l'erreur selon la date de l'estimation.</li>
-    <li>Dire à partir de quelle date l'estimation devient exploitable.</li>
+    <li>Recueillir les dates auxquelles les décisions se prennent réellement.</li>
+    <li>Établir la courbe précision contre date, par culture et par région.</li>
+    <li>Travailler la précocité là où le coude tombe trop tard.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -2033,122 +2042,131 @@ footer p+p{margin-top:8px}
     <li>Mohanty et al., 2016. <a lang="en" href="https://doi.org/10.3389/fpls.2016.01419" target="_blank" rel="noopener noreferrer">Using deep learning for image-based plant disease detection</a>. <span class="venue">Frontiers in Plant Science.</span></li>
     <li>Kamilaris et Prenafeta-Boldú, 2018. <a lang="en" href="https://doi.org/10.1016/j.compag.2018.02.016" target="_blank" rel="noopener noreferrer">Deep learning in agriculture: a survey</a>. <span class="venue">Computers and Electronics in Agriculture.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">precision agriculture, plant disease detection, yield prediction, remote sensing, irrigation scheduling</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">plant disease detection, field conditions, multi-label, co-occurring symptoms, irrigation scheduling, water turn constraint, yield forecasting, lead time</span>.</p>
 </section>
 
 <section id="industrie" aria-labelledby="industrie-t">
   <h2 id="industrie-t">L'industrie et la maintenance</h2>
   <p class="disc">Génie mécanique</p>
-  <p>Une machine qui tombe en panne arrête une ligne entière. Les vibrations, le bruit et la température changent souvent avant la panne. Le problème est qu'on dispose de milliers d'heures de fonctionnement normal et de très peu de pannes.</p>
+  <p>Une machine qui tombe arrête une ligne entière, et ses vibrations changent souvent avant la panne. Lei et ses collègues ont dressé la feuille de route du diagnostic par apprentissage. Le domaine dispose de jeux de référence bien établis, ce qui est une chance, et c'est aussi d'où viennent ses trois angles morts&nbsp;: ces jeux sont faits de défauts provoqués et de dégradations simulées, pas de pannes qui sont arrivées.</p>
 
-  <h3>Diagnostiquer une panne de roulement à partir de vibrations, sur une machine jamais vue</h3>
-  <p>Les modèles marchent bien sur la machine qui a servi à les entraîner. Changer de machine, de vitesse ou de charge fait souvent tout perdre.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Mesurer ce que vaut un diagnostic appris sur défauts provoqués face à une panne qui a poussé</h3>
+  <p>Les jeux de référence du diagnostic de roulements sont obtenus en usinant un défaut&nbsp;: une rainure, un éclat, de dimension connue, sur un banc d'essai. Une panne réelle ne ressemble pas à cela&nbsp;: elle naît d'une microfissure, progresse pendant des mois, s'accompagne d'une pollution du lubrifiant et d'un échauffement. Les signatures vibratoires des deux n'ont aucune raison d'être les mêmes, et personne n'a chiffré l'écart.</p>
+  <p>Le verrou est que tout le domaine s'étalonne sur une forme de défaut qui n'est pas celle qu'on cherche à détecter, et qu'il manque des données de pannes naturelles, difficiles à obtenir puisqu'il faut laisser casser. L'hypothèse à tester est que le transfert des défauts provoqués vers les pannes naturelles est mauvais, et qu'il explique l'écart entre les performances publiées et ce que constatent les industriels. Le résultat qui trancherait est un corpus de pannes naturelles documentées, et la mesure du transfert.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Entraîner sur une machine et tester sur une autre.</li>
-    <li>Mesurer la perte et tester le transfert de connaissances.</li>
-    <li>Vérifier ce que le modèle utilise dans le signal.</li>
+    <li>Monter avec des industriels le recueil de pannes naturelles jusqu'à la casse.</li>
+    <li>Mesurer le transfert depuis les jeux à défauts provoqués.</li>
+    <li>Corriger l'écart, ou établir qu'il faut apprendre autrement.</li>
   </ol>
 
-  <h3>Estimer la durée de vie restante d'un équipement, et l'incertitude qui va avec</h3>
-  <p>Les données de dégradation de la NASA servent de référence depuis 2008. Une estimation sans incertitude ne permet pas de planifier une intervention.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Vérifier qu'un classement obtenu sur une simulation vaut sur des machines réelles</h3>
+  <p>L'estimation de durée de vie restante se compare depuis des années sur un jeu de dégradation de moteurs d'avion qui est une simulation. Tout un champ règle ses méthodes et publie ses progrès sur une dégradation produite par un modèle, avec ses hypothèses et ses régularités propres. Rien ne garantit qu'une méthode qui gagne là gagne sur des machines qui s'usent vraiment.</p>
+  <p>Le verrou est que le classement de référence du domaine est établi sur des données qui ne sont pas des mesures. L'hypothèse à tester est que le classement obtenu sur la simulation ne prédit pas le classement sur des données réelles de fonctionnement jusqu'à la panne, et que l'écart est assez grand pour avoir orienté le domaine. Le résultat qui trancherait est la comparaison des deux classements, partout où des données réelles existent.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Reproduire une estimation sur un jeu de référence.</li>
-    <li>Produire un intervalle et vérifier qu'il est tenu.</li>
-    <li>Traduire l'estimation en date d'intervention.</li>
+    <li>Rassembler les jeux réels de fonctionnement jusqu'à la panne, qui sont rares et dispersés.</li>
+    <li>Reproduire les comparaisons publiées sur ces jeux.</li>
+    <li>Confronter les deux classements et en tirer ce qu'il faut pour un jeu de référence honnête.</li>
   </ol>
 
-  <h3>Apprendre à détecter une panne qu'on n'a jamais observée</h3>
-  <p>Les pannes sont rares par construction. Apprendre uniquement le fonctionnement normal est parfois la seule option.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Estimer une performance de détection quand la seule vérité est un cahier de maintenance</h3>
+  <p>Détecter une panne jamais observée s'évalue en injectant des anomalies artificielles, ce qui est circulaire&nbsp;: on retrouve ce qu'on a mis. Dans une usine, la seule vérité disponible est le cahier de maintenance, écrit après coup, parfois le lendemain, par des gens pressés, avec des libellés qui varient d'une équipe à l'autre et des interventions non consignées.</p>
+  <p>Le verrou est qu'on ne sait pas évaluer une détection quand la vérité de référence est elle-même bruitée et biaisée dans un sens connu, la sous-déclaration. L'hypothèse à tester est que ce bruit se modélise à partir des pratiques de saisie, et qu'on peut alors estimer la vraie performance avec un intervalle, au lieu de renoncer ou de faire semblant. Le résultat qui trancherait est cette estimation, validée sur une période où une vérité soignée a été établie à la main en parallèle.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Modéliser le fonctionnement normal.</li>
-    <li>Évaluer la détection d'anomalies jamais vues.</li>
-    <li>Régler le seuil avec l'équipe de maintenance.</li>
+    <li>Caractériser comment un cahier de maintenance est réellement rempli, en atelier.</li>
+    <li>Construire l'estimation de performance sous vérité bruitée.</li>
+    <li>La valider contre une période de vérité soignée.</li>
   </ol>
 
   <h4>Où trouver des données</h4>
   <ul class="refs">
-    <li><a lang="en" href="https://ntrs.nasa.gov/citations/20090029214" target="_blank" rel="noopener noreferrer">Damage propagation modeling for aircraft engine run-to-failure simulation</a>, l'article qui accompagne le jeu de données de dégradation de la NASA.</li>
+    <li>Saxena et al., 2008. <a lang="en" href="https://doi.org/10.1109/PHM.2008.4711414" target="_blank" rel="noopener noreferrer">Damage propagation modeling for aircraft engine run-to-failure simulation</a>, l'article qui accompagne le jeu de dégradation de la NASA. <span class="venue">IEEE PHM 2008.</span></li>
   </ul>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Lei et al., 2020. <a lang="en" href="https://doi.org/10.1016/j.ymssp.2019.106587" target="_blank" rel="noopener noreferrer">Applications of machine learning to machine fault diagnosis: a review and roadmap</a>. <span class="venue">Mechanical Systems and Signal Processing.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">predictive maintenance, fault diagnosis, remaining useful life, domain adaptation, vibration analysis</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">bearing fault diagnosis, seeded versus natural faults, remaining useful life, run-to-failure data, benchmark validity, noisy ground truth, maintenance logs</span>.</p>
 </section>
 
 <section id="logistique" aria-labelledby="logistique-t">
   <h2 id="logistique-t">La logistique et les stocks</h2>
   <p class="disc">Recherche opérationnelle</p>
-  <p>Commander trop, c'est immobiliser de l'argent. Commander trop peu, c'est la rupture. Entre les deux, une chaîne d'approvisionnement enchaîne des décisions qui s'influencent, sous une demande qu'on ne connaît pas.</p>
+  <p>Commander trop immobilise de l'argent, commander trop peu provoque la rupture. Rolf et ses collègues ont recensé ce que l'apprentissage par renforcement apporte aux chaînes d'approvisionnement. La théorie de l'arbitrage est vieille et bien comprise. Ce qui manque est en amont et en aval d'elle&nbsp;: on ne sait pas chiffrer ce que coûte une rupture, on sépare la prévision de la décision, et on simule des défaillances qui n'arrivent jamais comme ça.</p>
 
-  <h3>Décider une commande sous demande incertaine, en comptant le coût des deux erreurs</h3>
-  <p>Le coût d'un stock dormant et celui d'une rupture ne sont pas symétriques. La décision doit partir de là.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Déduire le coût d'une rupture des décisions déjà prises, puisque personne ne sait le dire</h3>
+  <p>Dans une pharmacie hospitalière, une rupture ne coûte pas de l'argent&nbsp;: elle coûte une intervention reportée, un protocole dégradé, une recherche en urgence dans un autre établissement. Demander à un pharmacien de chiffrer cela en euros ne donne rien, et c'est pour cette raison que l'optimisation de stock, pourtant élémentaire, n'est pas appliquée là où elle servirait le plus.</p>
+  <p>Le verrou est que la méthode réclame un nombre que l'organisation est incapable d'énoncer, mais qu'elle applique pourtant tous les jours dans ses arbitrages. L'hypothèse à tester est que ce coût peut être déduit des commandes passées, par préférence révélée, et que le coût ainsi déduit diffère nettement de celui qu'on obtient en le demandant. Le résultat qui trancherait est la comparaison des deux, et surtout le fait que la politique issue du coût déduit soit acceptée par le service là où l'autre était refusée.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Chiffrer les deux coûts avec le terrain.</li>
-    <li>Comparer une règle classique et une politique apprise.</li>
-    <li>Évaluer sur plusieurs scénarios de demande.</li>
+    <li>Reconstituer les arbitrages passés à partir des historiques de commande.</li>
+    <li>En déduire les coûts implicites et les confronter aux coûts déclarés.</li>
+    <li>Soumettre les deux politiques au service et mesurer laquelle est suivie.</li>
   </ol>
 
-  <h3>Relier la prévision et la décision au lieu de les traiter l'une après l'autre</h3>
-  <p>Une prévision optimisée pour son erreur n'est pas forcément celle qui donne la meilleure décision. Les deux étapes gagnent à être pensées ensemble.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Relier prévision et décision quand le problème est en nombres entiers</h3>
+  <p>On prévoit la demande, puis on optimise d'après la prévision. Une erreur de prévision qui ne change pas la décision est sans importance, et une petite erreur qui bascule une commande coûte cher&nbsp;: c'est pourquoi on cherche à apprendre la prévision en vue de la décision. Les méthodes existantes exigent que l'optimisation soit dérivable, ce qui exclut les variables entières, c'est-à-dire presque tous les problèmes réels de logistique, où l'on commande des palettes et pas des fractions.</p>
+  <p>Le verrou est que la famille de méthodes la plus prometteuse ne s'applique pas à la forme que prennent les vrais problèmes. L'hypothèse à tester est qu'un substitut utilisable existe pour le cas entier, avec une borne énonçable sur la perte par rapport au couplage idéal. Le résultat qui trancherait est cette borne, puis la comparaison sur des problèmes entiers réels contre l'approche en deux temps.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Mesurer le coût final des deux approches.</li>
-    <li>Identifier les cas où l'écart est grand.</li>
-    <li>Expliquer pourquoi.</li>
+    <li>Construire le substitut pour le cas entier et établir sa borne.</li>
+    <li>Le comparer à l'approche en deux temps sur des problèmes réels.</li>
+    <li>Dire dans quels cas le couplage n'apporte rien, ce qui est aussi utile.</li>
   </ol>
 
-  <h3>Tenir quand un maillon de la chaîne lâche</h3>
-  <p>Un fournisseur qui s'arrête, une route coupée. La robustesse se prépare avant, pas pendant.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Simuler des défaillances corrélées, puisque c'est ainsi qu'elles arrivent</h3>
+  <p>La résilience d'une chaîne s'étudie en coupant des maillons au hasard. Les ruptures réelles ne sont jamais indépendantes&nbsp;: un port bloqué, une grève, une inondation, une faillite de groupe touchent d'un coup des fournisseurs que l'on croyait distincts parce qu'ils ont des noms différents. Toute la perte est dans cette corrélation, et c'est exactement ce que le tirage au hasard efface.</p>
+  <p>Le verrou est que la structure de corrélation n'est pas connue des donneurs d'ordres, qui ignorent souvent où sont les usines de leurs fournisseurs de second rang. L'hypothèse à tester est que cette structure s'estime à partir de la géographie et des liens capitalistiques, informations publiques, et que les classements de résilience changent une fois la corrélation prise en compte. Le résultat qui trancherait est le reclassement de chaînes réelles sous défaillances corrélées, confronté aux ruptures effectivement survenues ces dernières années.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Simuler des ruptures sur un réseau réel.</li>
-    <li>Quantifier le temps de retour à la normale.</li>
-    <li>Confronter le coût de la marge de sécurité au coût de la rupture.</li>
+    <li>Estimer la corrélation à partir de la géographie et des liens entre sociétés.</li>
+    <li>Refaire l'analyse de résilience sous défaillances corrélées.</li>
+    <li>Confronter aux ruptures réellement observées, qui servent d'épreuve.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Rolf et al., 2023. <a lang="en" href="https://doi.org/10.1080/00207543.2022.2140221" target="_blank" rel="noopener noreferrer">A review on reinforcement learning algorithms and applications in supply chain management</a>. <span class="venue">International Journal of Production Research.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">inventory control, supply chain management, newsvendor problem, decision-focused learning, resilience</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">newsvendor, stockout cost, revealed preference, inverse optimization, decision-focused learning, integer programming, supply chain resilience, correlated disruptions</span>.</p>
 </section>
 
 <section id="espace" aria-labelledby="espace-t">
   <h2 id="espace-t">L'espace et la physique</h2>
   <p class="disc">Astronomie et physique</p>
-  <p>Un relevé astronomique photographie des milliards d'objets, un accélérateur produit des millions de collisions par seconde. Personne ne peut tout regarder. Ces domaines ont adopté l'apprentissage tôt, et ils ont une exigence rare sur l'incertitude des résultats.</p>
+  <p>Un relevé astronomique photographie des milliards d'objets, un accélérateur produit des millions de collisions par seconde. Baldi et ses collègues ont montré tôt ce que l'apprentissage profond apportait à la recherche de particules, Huertas-Company et Lanusse ont fait le point sur son usage dans les relevés de galaxies. Ces domaines ont une exigence rare, celle de propager l'incertitude jusqu'au résultat final. C'est justement là que les choses se gâtent.</p>
 
-  <h3>Classer des galaxies en donnant une incertitude utilisable par l'astronome</h3>
-  <p>Une classification sans barre d'erreur ne se publie pas en astronomie. C'est une contrainte que beaucoup d'autres domaines devraient emprunter.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Porter le défaut d'étalonnage d'un classifieur jusqu'au paramètre cosmologique</h3>
+  <p>Un réseau rend une probabilité, et l'astronome s'en sert pour construire un échantillon dont il tire un paramètre cosmologique. Si cette probabilité est mal étalonnée, l'échantillon est biaisé, et le biais se propage jusqu'au paramètre final. Les travaux rapportent l'étalonnage du classifieur, parfois, et jamais ce qu'il devient après propagation, alors que c'est la seule chose qui compte pour la conclusion scientifique.</p>
+  <p>Le verrou est que la chaîne est coupée en deux&nbsp;: les méthodes évaluent leur maillon, les astronomes publient le résultat final, et personne ne relie les deux bouts. L'hypothèse à tester est que le biais propagé dépasse les barres d'erreur annoncées sur le paramètre, donc qu'il est actuellement avalé sans être vu. Le résultat qui trancherait est ce calcul de propagation mené de bout en bout sur une chaîne de relevé réelle.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Reprendre un relevé public et une tâche de classification.</li>
-    <li>Produire une incertitude et vérifier qu'elle est bien calibrée.</li>
-    <li>Comparer au désaccord entre astronomes.</li>
+    <li>Reconstituer une chaîne complète, du classifieur au paramètre publié.</li>
+    <li>Propager le défaut d'étalonnage et le comparer aux barres d'erreur.</li>
+    <li>Proposer une exigence d'étalonnage exprimée en termes du paramètre final.</li>
   </ol>
 
-  <h3>Chercher le rare dans des volumes énormes</h3>
-  <p>En physique des particules, le signal cherché est noyé dans le bruit de fond. Baldi et al. ont montré ce que l'apprentissage profond y apportait.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Chercher l'inattendu sans avoir à le simuler d'abord</h3>
+  <p>On cherche le rare en entraînant un détecteur sur des simulations de l'objet recherché. On ne trouve donc que ce qu'on a su simuler, c'est-à-dire ce qu'on imaginait déjà. L'objet vraiment inattendu, celui qui changerait quelque chose, est invisible par construction&nbsp;: aucune simulation ne lui correspond, puisque personne n'y a pensé.</p>
+  <p>Le verrou est que la méthode de recherche présuppose la réponse, et que les archives contiennent peut-être depuis des années des objets que ce dispositif ne peut pas voir. L'hypothèse à tester est qu'une recherche d'anomalie sans modèle de cible trouve des objets que la recherche ciblée manque, au prix d'une pureté dégradée qui se chiffre. Le résultat qui trancherait est l'exécution des deux recherches côte à côte sur des données d'archive, suivie de l'observation de contrôle des candidats.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Reprendre un jeu de données public de collisions.</li>
-    <li>Mesurer le gain par rapport aux variables construites à la main.</li>
-    <li>Regarder ce que le modèle utilise.</li>
+    <li>Construire la recherche d'anomalie sans modèle de cible et la valider sur des objets connus cachés.</li>
+    <li>La lancer sur des archives et comparer aux recherches ciblées.</li>
+    <li>Obtenir du temps d'observation pour les candidats et conclure.</li>
   </ol>
 
-  <h3>Trier un flux d'alertes en temps réel avant que le phénomène disparaisse</h3>
-  <p>Un relevé moderne envoie des millions d'alertes par nuit. Un phénomène bref doit être repéré et transmis à un télescope de suivi dans l'heure, sinon il est perdu pour toujours.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Trier les alertes d'après ce qu'on apprendra, pas d'après la classe prédite</h3>
+  <p>Un relevé moderne émet des centaines de milliers d'alertes par nuit, et des systèmes de tri les classent en temps réel. Ils s'évaluent en justesse de classification. Or la ressource rare n'est pas la classification, elle est le temps de télescope&nbsp;: il y a quelques dizaines d'observations de suivi possibles dans la nuit, et la question est lesquelles. Une classe bien prédite dont le suivi n'apprendra rien ne vaut pas une classe incertaine qui tranchera une question ouverte.</p>
+  <p>Le verrou est que le critère optimisé ignore la rareté réelle, qui est le temps d'instrument. L'hypothèse à tester est qu'en optimisant la valeur scientifique attendue du suivi, et non la justesse, les alertes promues ne sont plus les mêmes et la nuit rapporte davantage. Le résultat qui trancherait est la comparaison de deux nuits d'allocation, jugée sur ce qui a été effectivement appris et non sur la justesse du tri.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Chiffrer le temps disponible entre l'alerte et l'observation de suivi.</li>
-    <li>Trier les alertes sous cette contrainte de temps.</li>
-    <li>Compter les occasions manquées, et pas seulement les erreurs de tri.</li>
+    <li>Formuler avec des astronomes ce que vaut une observation de suivi.</li>
+    <li>Construire le tri qui maximise la valeur attendue sous contrainte de temps.</li>
+    <li>Le comparer en conditions réelles, sur des nuits d'observation.</li>
   </ol>
 
   <h4>À lire</h4>
@@ -2156,46 +2174,49 @@ footer p+p{margin-top:8px}
     <li>Baldi et al., 2014. <a lang="en" href="https://doi.org/10.1038/ncomms5308" target="_blank" rel="noopener noreferrer">Searching for exotic particles in high-energy physics with deep learning</a>. <span class="venue">Nature Communications.</span></li>
     <li>Huertas-Company et Lanusse, 2023. <a lang="en" href="https://doi.org/10.1017/pasa.2022.55" target="_blank" rel="noopener noreferrer">The Dawes Review 10: the impact of deep learning for the analysis of galaxy surveys</a>. <span class="venue">Publications of the Astronomical Society of Australia.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">astronomical surveys, galaxy morphology, time-domain astronomy, alert brokers, high-energy physics, uncertainty calibration</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">calibration, error propagation, cosmological parameters, anomaly detection, model-independent search, alert brokers, follow-up scheduling, expected information gain</span>.</p>
 </section>
 
 <section id="protection" aria-labelledby="protection-t">
   <h2 id="protection-t">La protection des personnes au quotidien</h2>
   <p class="disc">Capteurs et assistance</p>
-  <p>Détecter une chute chez une personne âgée, repérer un départ de feu, alerter quand quelqu'un ne va pas bien. Ces systèmes se jugent sur deux choses&nbsp;: ce qu'ils ratent, et le nombre de fois où ils dérangent pour rien.</p>
+  <p>Détecter une chute chez une personne âgée, repérer un départ de feu, alerter quand quelqu'un ne va pas bien. Wang et ses collègues ont recensé les systèmes de détection de chute. Ces dispositifs se jugent sur ce qu'ils ratent et sur le nombre de fois où ils dérangent pour rien. Les trois difficultés qui suivent viennent toutes du même endroit&nbsp;: ils sont conçus et évalués loin des personnes chez qui ils seront installés.</p>
 
-  <h3>Détecter une chute sans déclencher l'alerte dix fois par jour</h3>
-  <p>La revue de Wang et al. montre que les fausses alertes sont le point faible des systèmes à capteur unique. Une alerte qui crie au loup finit débranchée.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Évaluer sur de vraies chutes, pas sur des chutes jouées par des étudiants</h3>
+  <p>Les jeux de données de détection de chute sont presque tous constitués de chutes simulées, exécutées par de jeunes volontaires qui se laissent tomber sur un matelas. Une chute réelle chez une personne âgée ne ressemble pas à cela&nbsp;: c'est souvent un glissement lent le long d'un mur, un affaissement sur un fauteuil, une perte d'équilibre rattrapée à moitié. L'accélération n'a ni la même amplitude ni la même durée.</p>
+  <p>Le verrou est que la performance publiée est obtenue sur un phénomène qui n'est pas celui qu'on veut détecter, et que les seules données valables demandent des années d'enregistrement en établissement, avec tout ce que cela suppose d'autorisations. L'hypothèse à tester est que la performance sur chutes simulées ne prédit pas la performance sur chutes réelles, et que l'écart est assez grand pour expliquer les déceptions en service. Le résultat qui trancherait est un corpus de chutes réelles documentées et la comparaison des deux performances.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Relever le taux de fausses alertes sur des journées réelles, pas sur des chutes simulées.</li>
-    <li>Tester la fusion de plusieurs capteurs.</li>
-    <li>Fixer le seuil avec la personne et ses proches.</li>
+    <li>Monter le recueil en établissement, avec le cadre éthique et le consentement qu'il demande.</li>
+    <li>Comparer les performances sur chutes simulées et sur chutes réelles.</li>
+    <li>Réapprendre sur le réel et mesurer ce qu'on y gagne.</li>
   </ol>
 
-  <h3>Surveiller sans filmer</h3>
-  <p>Une caméra dans un logement pose un problème évident. Des capteurs de présence, de son ou de vibration donnent moins d'information, et c'est parfois un avantage.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Demander aux personnes concernées ce qu'elles trouvent intrusif</h3>
+  <p>Pour éviter la caméra, on propose le radar, le tapis de pression, le capteur de son. Ces solutions sont présentées comme respectueuses de la vie privée parce qu'elles n'enregistrent pas d'image identifiable. C'est un critère technique, choisi par des ingénieurs. Personne n'a demandé aux résidents ce qu'eux trouvent intrusif, et rien ne dit que leur classement soit le même&nbsp;: un micro dans une chambre peut être vécu comme bien pire qu'un capteur qui ne voit que des silhouettes.</p>
+  <p>Le verrou est que l'intrusivité est définie par l'identifiabilité technique et vécue tout autrement, si bien qu'on conçoit des systèmes que les gens refusent pour des raisons qu'on n'a pas vues. L'hypothèse à tester est que le classement vécu diffère nettement du classement technique, et qu'il se recueille sérieusement auprès des résidents et de leurs proches. Le résultat qui trancherait est ce recueil, et le constat qu'il réordonne les choix de conception.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Comparer ce que détectent des capteurs sans image et une caméra.</li>
-    <li>Noter ce qu'on perd en détection.</li>
-    <li>Demander aux personnes concernées ce qu'elles acceptent.</li>
+    <li>Recueillir l'intrusivité vécue auprès de résidents, de proches et de soignants.</li>
+    <li>La confronter au classement par identifiabilité technique.</li>
+    <li>Concevoir d'après le classement vécu et mesurer le taux d'acceptation.</li>
   </ol>
 
-  <h3>Tenir dans la durée chez la même personne</h3>
-  <p>Les habitudes changent, le logement change, la personne vieillit. Un système réglé une fois se dégrade.</p>
-  <p class="parts-t">Les parties possibles</p>
+  <h3>Empêcher le détecteur d'apprendre la dégradation qu'il devrait signaler</h3>
+  <p>Un système installé chez quelqu'un s'adapte peu à peu à cette personne, pour réduire les fausses alertes. C'est voulu. Mais la démarche d'une personne âgée change avec le temps, et elle change dans le sens de la fragilité&nbsp;: les pas raccourcissent, l'équilibre se dégrade, les presque-chutes se multiplient. Un détecteur qui s'adapte apprend cette dégradation comme la nouvelle normale, et cesse de la signaler au moment précis où elle devient le signal le plus utile.</p>
+  <p>Le verrou est que l'adaptation et la détection vont dans des sens opposés quand la dérive est justement ce qu'on surveille. L'hypothèse à tester est que les systèmes adaptatifs effacent progressivement le signal de fragilisation, et qu'on peut séparer l'adaptation légitime, le changement de logement ou de chaussures, de la dérive clinique, qui doit remonter. Le résultat qui trancherait est un suivi longitudinal sur une année où l'on compare ce que le détecteur signale à ce que les soignants constatent.</p>
+  <p class="parts-t">Le programme sur trois ans</p>
   <ol class="parts">
-    <li>Suivre les performances sur plusieurs mois.</li>
-    <li>Détecter quand le réglage n'est plus bon.</li>
-    <li>Réajuster sans tout réinstaller.</li>
+    <li>Suivre des personnes sur une année, avec l'évaluation clinique en parallèle.</li>
+    <li>Montrer l'effacement du signal par l'adaptation, s'il a lieu.</li>
+    <li>Séparer adaptation légitime et dérive clinique, et faire remonter la seconde.</li>
   </ol>
 
   <h4>À lire</h4>
   <ul class="refs">
     <li>Wang et al., 2020. <a lang="en" href="https://doi.org/10.3389/frobt.2020.00071" target="_blank" rel="noopener noreferrer">Elderly fall detection systems: a literature survey</a>. <span class="venue">Frontiers in Robotics and AI.</span></li>
   </ul>
-  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">fall detection, ambient assisted living, privacy-preserving sensing, false alarm rate, sensor fusion</span>.</p>
+  <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">fall detection, simulated versus real falls, false alarm rate, perceived intrusiveness, privacy by design, concept drift, frailty, longitudinal monitoring</span>.</p>
 </section>
 
     <section class="group" id="organisations" aria-labelledby="organisations-t">
