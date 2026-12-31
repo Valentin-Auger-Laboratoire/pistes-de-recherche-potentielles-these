@@ -807,33 +807,36 @@ footer p+p{margin-top:8px}
 <section id="federe" aria-labelledby="federe-t">
         <h2 id="federe-t">Apprendre sans partager les données</h2>
         <p class="disc">Intelligence artificielle et cybersécurité</p>
-        <p>Les données de santé sont sensibles et restent dans chaque hôpital. L'apprentissage fédéré entraîne un modèle commun sans faire sortir les données. Mais le modèle lui-même peut laisser fuir des informations sur les patients.</p>
+        <p>Les données de santé ne sortent pas de l'hôpital. L'apprentissage fédéré contourne l'obstacle en faisant circuler le modèle au lieu des données. La méthode existe depuis McMahan et ses collègues, elle a été appliquée à la médecine par Sheller et ses collègues, et le problème n'est plus de la faire marcher. Il est de savoir qui y gagne et ce qu'elle laisse échapper.</p>
 
-        <h3>Faire converger un apprentissage fédéré quand chaque hôpital a une population différente</h3>
-        <p>Chaque hôpital a ses patients, ses machines et ses habitudes. Ces différences gênent l'apprentissage fédéré.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Dire à un hôpital, avant qu'il s'engage, s'il a intérêt à rejoindre la fédération</h3>
+        <p>Les travaux sur les données non identiquement distribuées se comparent presque tous sur des bases publiques découpées artificiellement entre faux hôpitaux. Les vrais établissements ne diffèrent pas seulement par la proportion de cas&nbsp;: ils diffèrent par les machines, par les habitudes de codage et par le recrutement des patients. Et il existe un fait que les moyennes publiées masquent&nbsp;: dans une fédération, certains participants obtiennent un modèle moins bon que celui qu'ils auraient entraîné seuls. Le résultat global s'améliore, le leur se dégrade.</p>
+        <p>Le verrou est qu'aucun hôpital ne peut savoir à l'avance de quel côté il se trouve, et qu'il doit pourtant décider avant de signer. L'hypothèse à tester est que cette prédiction se fait à partir de statistiques que chaque site calcule chez lui et peut publier sans risque, sans qu'aucune donnée ne circule. Le résultat qui trancherait est une fédération où la prédiction est annoncée avant l'entraînement puis vérifiée après, y compris dans les cas où elle conseille de ne pas participer.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Simuler plusieurs hôpitaux à partir de bases publiques.</li>
-          <li>Adapter la façon de combiner les modèles aux différences entre sites.</li>
-          <li>Tester avec un outil libre comme <a href="https://github.com/flwrlabs/flower" target="_blank" rel="noopener noreferrer">Flower</a>.</li>
+          <li>Caractériser ce qui sépare réellement deux hôpitaux, au-delà de la distribution des étiquettes.</li>
+          <li>Construire le prédicteur de gain individuel à partir de statistiques publiables.</li>
+          <li>Le valider sur une fédération réelle, et mesurer ce qu'il coûte de se tromper.</li>
         </ol>
 
-        <h3>Savoir ce qu'une attaque par inférence d'appartenance retrouve d'un modèle entraîné sur des dossiers</h3>
-        <p>Certaines attaques permettent de savoir si une personne faisait partie des données d'entraînement. En santé, cela peut révéler une maladie.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Traduire le paramètre de confidentialité en quelque chose qu'un juriste peut lire</h3>
+        <p>Shokri et ses collègues ont montré qu'on peut déterminer si une personne figurait dans les données d'entraînement d'un modèle. En santé, cela revient à révéler une maladie. La confidentialité différentielle est la défense de référence, et son réglage tient dans un paramètre, epsilon, qui fixe le compromis entre protection et précision.</p>
+        <p>Le verrou est que ce paramètre n'a aucun sens pour les personnes qui doivent décider. Un délégué à la protection des données, un comité d'éthique, un directeur d'hôpital ne peuvent pas arbitrer entre epsilon égal à trois et epsilon égal à huit, et choisissent donc par défaut, c'est-à-dire mal. L'hypothèse à tester est qu'on peut convertir ce paramètre en une grandeur lisible&nbsp;: la probabilité qu'un attaquant disposant de ressources décrites retrouve l'appartenance d'un patient. Le résultat qui trancherait est la confrontation, sur plusieurs valeurs d'epsilon, entre le taux de réussite annoncé par la conversion et le taux obtenu par l'attaque réellement menée.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Reproduire ces attaques sur des modèles médicaux.</li>
-          <li>Tester des défenses comme la confidentialité différentielle.</li>
-          <li>Voir ce que la protection coûte en précision.</li>
+          <li>Décrire des attaquants réalistes et reproductibles, et mesurer leur réussite.</li>
+          <li>Établir la conversion entre le paramètre et la probabilité de ré-identification.</li>
+          <li>La mettre à l'épreuve sur une décision réelle d'autorisation de partage.</li>
         </ol>
 
-        <h3>Vérifier que des dossiers de santé synthétiques restent utiles sans recopier de vrais patients</h3>
-        <p>Des données artificielles pourraient remplacer les données d'origine pour certaines recherches. Il faut vérifier qu'elles restent utiles et qu'elles ne recopient pas des patients.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Tracer la frontière entre des données synthétiques utiles et des données qui recopient</h3>
+        <p>Des dossiers artificiels permettraient de travailler sans toucher aux vrais. Deux communautés s'en occupent sans se parler&nbsp;: l'une mesure l'utilité, c'est-à-dire ce qu'un modèle entraîné sur du synthétique vaut sur du réel, l'autre mesure la mémorisation, c'est-à-dire ce que le générateur a recopié. Les deux chiffres ne sont presque jamais publiés ensemble, et ils varient dans le même sens.</p>
+        <p>Le verrou est l'absence de courbe reliant les deux, et donc l'impossibilité de dire pour quel usage le synthétique suffit. L'hypothèse à tester est que cette frontière existe, qu'elle dépend de la tâche, et qu'elle sépare nettement deux usages&nbsp;: mettre au point une méthode, ce que le synthétique permet, et fonder une affirmation clinique, ce qu'il ne permettra jamais. Le résultat qui trancherait est la mesure de cette frontière sur plusieurs tâches, et une règle annoncée à l'avance qui tienne sur une tâche nouvelle.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Générer des données synthétiques à partir d'une base publique.</li>
-          <li>Juger leur utilité pour entraîner un modèle.</li>
-          <li>Mesurer le risque de retrouver des patients de la base d'origine.</li>
+          <li>Mesurer utilité et mémorisation sur les mêmes générateurs et les mêmes données.</li>
+          <li>Établir la frontière et la règle qui s'en déduit.</li>
+          <li>Éprouver la règle sur une tâche tenue à l'écart.</li>
         </ol>
 
         <h4>En France</h4>
@@ -847,39 +850,42 @@ footer p+p{margin-top:8px}
           <li>Kaissis et al., 2020. <a lang="en" href="https://doi.org/10.1038/s42256-020-0186-1" target="_blank" rel="noopener noreferrer">Secure, privacy-preserving and federated machine learning in medical imaging</a>. <span class="venue">Nature Machine Intelligence.</span></li>
           <li>Shokri et al., 2017. <a lang="en" href="https://arxiv.org/abs/1610.05820" target="_blank" rel="noopener noreferrer">Membership inference attacks against machine learning models</a>. <span class="venue">IEEE Symposium on Security and Privacy.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">federated learning, non-IID data, membership inference, differential privacy, synthetic health data</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">federated learning, non-IID data, incentive to participate, membership inference, differential privacy accounting, synthetic health data, memorization</span>.</p>
 </section>
 
 <section id="equite" aria-labelledby="equite-t">
         <h2 id="equite-t">Une IA juste et explicable</h2>
         <p class="disc">Intelligence artificielle</p>
-        <p>Un modèle peut désavantager certains patients sans que personne ne s'en rende compte. Obermeyer et al. ont montré qu'un algorithme utilisé aux États-Unis sous-estimait les besoins de soins d'une partie des patients, parce qu'il prenait les dépenses de santé passées comme mesure du besoin de soins. Les soignants ont aussi besoin de comprendre les décisions d'un modèle pour les vérifier.</p>
+        <p>Obermeyer et ses collègues ont disséqué un algorithme commercial qui oriente l'accès aux programmes de suivi renforcé aux États-Unis. À score égal, les patients noirs étaient nettement plus malades que les patients blancs. Corriger cet écart ferait passer leur part parmi les patients orientés vers ces programmes de 17,7 à 46,5&nbsp;%. Et le détail qui compte le plus est ailleurs&nbsp;: le modèle ne se trompait pas. Il prédisait correctement ce qu'on lui demandait de prédire, la dépense de santé à venir. C'est le choix de cette variable qui était faux, parce qu'on dépense moins pour des patients qui ont moins accès aux soins.</p>
 
-        <h3>Corriger le biais d'un score de risque clinique sans dégrader les autres patients</h3>
-        <p>Un biais peut venir des données, des étiquettes ou du modèle. Il faut savoir le mesurer avant de le corriger.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Auditer la variable qu'un modèle prédit, et pas seulement ses performances</h3>
+        <p>Toute la littérature sur l'équité algorithmique s'est construite en aval&nbsp;: mesurer des écarts entre groupes sur les sorties d'un modèle, puis les corriger. Le cas d'Obermeyer échappe entièrement à cette grille, puisque le modèle était bien calibré sur sa cible. Le biais était entré au moment où quelqu'un a décidé que la dépense tiendrait lieu de besoin de soins, une substitution qui se fait en réunion, qui ne laisse aucune trace dans le code, et que personne n'audite.</p>
+        <p>Le verrou est l'absence de méthode pour éprouver cette substitution avant de construire le modèle. L'hypothèse à tester est qu'une variable de substitution se teste&nbsp;: en confrontant la cible facile à mesurer à une mesure directe du besoin, obtenue sur un échantillon restreint, on détecte l'écart entre groupes avant tout déploiement. Le résultat qui trancherait est un cas où le test, appliqué en aveugle à plusieurs scores cliniques en service, repère celui dont on sait par ailleurs qu'il est biaisé, sans le savoir à l'avance.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Choisir des mesures d'équité adaptées à une tâche médicale.</li>
-          <li>Trouver l'origine du biais.</li>
-          <li>Le corriger, en vérifiant que la qualité ne baisse pas pour les autres patients.</li>
+          <li>Recenser les substitutions faites en pratique dans les scores de risque français, et les documenter.</li>
+          <li>Construire le test de substitution et la taille d'échantillon qu'il demande.</li>
+          <li>L'appliquer en aveugle à des scores en service et vérifier qu'il trouve ce qu'il doit trouver.</li>
         </ol>
 
-        <h3>Savoir si une explication après coup vaut un modèle lisible dès le départ, pour une décision clinique</h3>
-        <p>Les méthodes d'explication actuelles sont critiquées, car elles peuvent rassurer à tort. Une autre voie consiste à construire des modèles lisibles dès le départ.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Mesurer si une explication aide un soignant à repérer une erreur du modèle</h3>
+        <p>Rudin soutient qu'on ferait mieux de construire des modèles lisibles dès le départ que d'expliquer après coup des modèles opaques. Ghassemi et ses collègues vont plus loin pour la santé et parlent de faux espoir. L'argument est le même des deux côtés&nbsp;: une explication qui rassure sans permettre de détecter une erreur est pire que pas d'explication, puisqu'elle transfère la confiance sans transférer la vérification.</p>
+        <p>Le verrou est que le débat se tient entre chercheurs, sur des critères de chercheurs, alors que la question est expérimentale. L'hypothèse à tester est qu'une explication a de la valeur si et seulement si elle augmente le taux de détection des erreurs du modèle par le soignant, et que cela se mesure. Le résultat qui trancherait est un protocole où des médecins reçoivent des cas dont une partie contient une erreur connue du modèle&nbsp;: on compare le taux de détection avec explication après coup, avec modèle lisible, et sans rien. Si l'explication ne bat pas l'absence d'explication, la question est réglée.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Comparer, sur une même tâche, un modèle lisible et un modèle expliqué après coup.</li>
-          <li>Tester les explications avec des médecins.</li>
-          <li>Vérifier si elles aident à repérer les erreurs du modèle.</li>
+          <li>Construire un jeu de cas où l'erreur du modèle est connue et vérifiable.</li>
+          <li>Mener la comparaison à trois branches avec des cliniciens.</li>
+          <li>Voir si le résultat dépend de la spécialité et de l'expérience du soignant.</li>
         </ol>
 
-        <h3>Observer ce qu'un outil d'IA change sur la décision du soignant, une fois en service</h3>
-        <p>Un bon score en laboratoire ne garantit pas un bénéfice pour les patients. Des règles comme CONSORT-AI encadrent la façon de rendre compte des essais cliniques d'outils d'IA.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Surveiller un outil en service quand ce sont les pratiques, et non les patients, qui changent</h3>
+        <p>Liu et ses collègues ont étendu les règles de compte rendu des essais cliniques aux outils d'intelligence artificielle, ce qui règle la question de l'entrée en service. La sortie reste ouverte&nbsp;: un outil correct au premier jour se dégrade, et pas seulement parce que la population évolue. Il se dégrade aussi parce que l'outil change les pratiques qui produisent ses propres données d'entrée, une boucle que les méthodes de détection de dérive ne modélisent pas.</p>
+        <p>Le verrou est de distinguer une dérive subie d'une dérive provoquée par l'outil lui-même, car la conduite à tenir n'est pas la même&nbsp;: la première demande un réentraînement, la seconde peut demander un retrait. L'hypothèse à tester est que les deux se séparent à partir des traces d'usage déjà enregistrées par l'hôpital, sans instrumentation supplémentaire. Le résultat qui trancherait est un cas réel où la méthode annonce la nature de la dérive, et où l'intervention qu'elle recommande produit l'effet prévu.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Concevoir une étude d'évaluation à l'hôpital.</li>
-          <li>Suivre les performances dans le temps, quand les données changent.</li>
-          <li>Chiffrer l'effet sur les décisions des soignants.</li>
+          <li>Suivre un outil en service et enregistrer les décisions des soignants autour de lui.</li>
+          <li>Séparer dérive subie et dérive provoquée, et en faire une alerte.</li>
+          <li>Mettre l'alerte à l'épreuve, et accepter qu'elle puisse recommander un retrait.</li>
         </ol>
 
         <h4>À lire</h4>
@@ -889,48 +895,52 @@ footer p+p{margin-top:8px}
           <li>Ghassemi et al., 2021. <a lang="en" href="https://doi.org/10.1016/S2589-7500(21)00208-9" target="_blank" rel="noopener noreferrer">The false hope of current approaches to explainable artificial intelligence in health care</a>. <span class="venue">The Lancet Digital Health.</span></li>
           <li>Liu et al., 2020. <a lang="en" href="https://doi.org/10.1038/s41591-020-1034-x" target="_blank" rel="noopener noreferrer">Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension</a>. <span class="venue">Nature Medicine.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">algorithmic fairness, interpretable machine learning, explainable AI in healthcare, dataset shift, clinical evaluation of AI</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">algorithmic fairness, label choice bias, proxy outcome, interpretable machine learning, performative prediction, dataset shift, post-deployment monitoring</span>.</p>
 </section>
 
 <section id="cyber" aria-labelledby="cyber-t">
         <h2 id="cyber-t">La cybersécurité des hôpitaux et des dispositifs médicaux</h2>
         <p class="disc">Cybersécurité</p>
-        <p>Les hôpitaux sont des cibles des rançongiciels. En 2017, l'attaque WannaCry a touché le système de santé anglais. Les dispositifs médicaux connectés et les outils d'IA peuvent aussi être attaqués.</p>
+        <p>Un hôpital n'est pas une entreprise comme une autre du point de vue de la sécurité, parce que la mesure de protection y rencontre une contrainte que les autres n'ont pas&nbsp;: elle ne doit jamais empêcher un soin. Ghafur et ses collègues ont étudié après coup ce que l'attaque WannaCry a coûté au système de santé anglais en 2017. Les quatre pistes qui suivent portent toutes sur ce conflit entre protéger et soigner.</p>
 
-        <h3>Détecter une intrusion sur un réseau hospitalier sans noyer l'équipe sous les fausses alertes</h3>
-        <p>Un hôpital mélange postes de travail, appareils médicaux et protocoles propres à la santé comme HL7 ou DICOM. Un outil de détection doit comprendre ces échanges sans gêner les soins.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Évaluer un détecteur d'intrusion avec le coût d'une fausse alerte pour le patient</h3>
+        <p>La détection d'intrusion se mesure partout avec les mêmes grandeurs&nbsp;: taux de détection et taux de fausses alertes, pondérés au mieux par le temps d'un analyste. Dans un hôpital, ce coût n'est pas le bon. Une fausse alerte qui isole un automate de biologie ou une console d'imagerie retarde des examens, et une fausse alerte sur un réseau de bloc opératoire peut interrompre une intervention. Les protocoles propres à la santé, HL7 et DICOM, transportent par ailleurs un trafic qu'aucun détecteur généraliste ne comprend.</p>
+        <p>Le verrou est qu'aucune évaluation publiée ne pondère les erreurs par leur conséquence clinique, si bien que les détecteurs sont réglés sur un point de fonctionnement qui n'est pas celui qu'un hôpital choisirait. L'hypothèse à tester est qu'en pondérant par la criticité du service touché, le point de fonctionnement se déplace et que le classement des méthodes change. Le résultat qui trancherait est une évaluation sur un réseau hospitalier où l'on compte les interruptions de soins provoquées par les alertes, et pas seulement leur nombre.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Décrire le trafic normal d'un réseau hospitalier.</li>
-          <li>Détecter les comportements anormaux sans bloquer les soins.</li>
-          <li>Tester sur un réseau hospitalier simulé.</li>
+          <li>Décrire le trafic normal et établir une échelle de criticité clinique par équipement.</li>
+          <li>Reprendre les détecteurs publiés et les réévaluer avec ce coût.</li>
+          <li>Mesurer sur un réseau réel ou simulé les interruptions évitées et provoquées.</li>
         </ol>
 
-        <h3>Authentifier un dispositif médical implantable sans vider sa pile ni bloquer l'urgence</h3>
-        <p>Dès 2008, Halperin et al. ont montré qu'on pouvait attaquer un défibrillateur implantable par radio. Ces appareils ont peu d'énergie et de calcul pour se protéger.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Protéger un implant sans fermer la porte au médecin urgentiste</h3>
+        <p>Halperin et ses collègues ont montré dès 2008 qu'un défibrillateur implantable pouvait être attaqué par radio. Le problème est resté, parce qu'il contient une contradiction&nbsp;: un implant doit refuser l'accès à un inconnu, et l'accorder immédiatement à un soignant qu'il ne connaît pas, dans un service d'urgence, sans que le patient puisse rien faire. Toute solution par identifiant partagé échoue sur le second point, toute solution par accès libre échoue sur le premier, et l'appareil dispose d'une pile qu'on ne remplace qu'en opérant.</p>
+        <p>Le verrou est qu'on cherche à résoudre les deux exigences sur le même canal radio, alors qu'elles n'ont pas les mêmes conditions physiques. L'hypothèse à tester est qu'un canal de proximité immédiate, qui exige un contact ou une distance de quelques centimètres et ne consomme rien tant qu'il n'est pas sollicité, peut porter la voie d'urgence pendant que la radio porte l'usage courant. Le résultat qui trancherait est un prototype où l'on mesure ensemble les trois grandeurs qui comptent&nbsp;: l'énergie consommée, le délai d'accès en urgence, et la résistance à un attaquant à distance.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Analyser les failles d'une famille d'appareils.</li>
-          <li>Proposer une protection légère, adaptée à leur énergie.</li>
-          <li>Vérifier qu'elle ne gêne pas les soins en urgence.</li>
+          <li>Établir le modèle d'attaque et le budget d'énergie réels d'une famille d'appareils.</li>
+          <li>Construire la voie d'urgence et la voie courante, et les éprouver séparément.</li>
+          <li>Mesurer les trois grandeurs ensemble, avec des urgentistes sur le protocole d'accès.</li>
         </ol>
 
-        <h3>Organiser la continuité des soins pendant une attaque par rançongiciel, et la mettre à l'épreuve</h3>
-        <p>Quand les systèmes informatiques tombent, l'hôpital doit continuer à fonctionner. Il faut prévoir comment, avant l'attaque.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Prévoir quel service tombera le premier, et le vérifier en exercice</h3>
+        <p>Chaque établissement écrit des procédures de mode dégradé. Presque aucune n'est éprouvée dans les conditions d'une attaque, où tout le système d'information tombe en même temps et pour plusieurs jours. Les retours d'expérience montrent que ce qui cède en premier n'est presque jamais ce qu'on avait prévu&nbsp;: ce n'est pas le dossier patient, c'est la biologie, le brancardage, la commande de sang ou l'identitovigilance, parce que ces fonctions dépendent les unes des autres par des chemins que personne n'a cartographiés.</p>
+        <p>Le verrou est que ces dépendances existent dans l'inventaire technique de l'hôpital mais n'en ont jamais été extraites. L'hypothèse à tester est qu'on peut en déduire l'ordre de défaillance et le délai avant rupture de chaque fonction clinique, à partir de données que l'établissement possède déjà. Le résultat qui trancherait est un exercice de crise où la première fonction à céder est celle que le modèle avait désignée, dans un établissement qui n'a pas servi à le construire.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Étudier les effets d'attaques passées sur les soins.</li>
-          <li>Concevoir des modes dégradés pour les services critiques.</li>
-          <li>Les tester lors d'exercices de crise.</li>
+          <li>Reconstituer les chaînes de dépendance à partir des inventaires et des retours d'attaques passées.</li>
+          <li>En déduire un ordre de défaillance et un délai avant rupture, avec leur incertitude.</li>
+          <li>Confronter la prévision à un exercice de crise réel.</li>
         </ol>
 
-        <h3>Éprouver un modèle d'aide au diagnostic face à des données d'entraînement empoisonnées</h3>
-        <p>De petites modifications d'une image, invisibles à l'œil, peuvent changer la réponse d'un modèle. Finlayson et al. proposent de tester cette résistance avant d'autoriser un outil.</p>
-        <p class="parts-t">Les parties possibles</p>
+        <h3>Définir un contrôle de robustesse qu'une autorité pourrait réellement exiger</h3>
+        <p>Finlayson et ses collègues ont montré qu'une modification invisible d'une image médicale change la réponse d'un modèle, et ils ont surtout déplacé la question&nbsp;: l'attaquant le plus probable n'est pas un adversaire qui veut nuire à un patient, c'est un acteur économique qui veut faire basculer un remboursement. Cela change tout, car cet attaquant a accès au système, agit à grande échelle et cherche à ne pas être détecté plutôt qu'à causer un dommage visible.</p>
+        <p>Le verrou est que la robustesse se mesure aujourd'hui contre des perturbations de laboratoire que personne n'emploierait, si bien qu'aucun chiffre publié n'est opposable au moment d'autoriser un dispositif. L'hypothèse à tester est qu'un modèle de menace économique conduit à un contrôle réalisable, reproductible et assez court pour entrer dans une procédure de certification. Le résultat qui trancherait est ce contrôle, appliqué à des outils réellement en service, qui sépare ceux qui résistent de ceux qui ne résistent pas et dont deux laboratoires indépendants tirent le même verdict.</p>
+        <p class="parts-t">Le programme sur trois ans</p>
         <ol class="parts">
-          <li>Tester la robustesse de modèles médicaux face à ces attaques.</li>
-          <li>Proposer des défenses.</li>
-          <li>Définir comment contrôler cette robustesse avant la mise en service.</li>
+          <li>Formaliser le modèle de menace économique et ce qu'il autorise à l'attaquant.</li>
+          <li>Construire le contrôle et le rendre reproductible entre équipes.</li>
+          <li>L'appliquer à des dispositifs en service et vérifier la concordance entre laboratoires.</li>
         </ol>
 
         <h4>Ressources</h4>
@@ -946,7 +956,7 @@ footer p+p{margin-top:8px}
           <li>Ghafur et al., 2019. <a lang="en" href="https://doi.org/10.1038/s41746-019-0161-6" target="_blank" rel="noopener noreferrer">A retrospective impact analysis of the WannaCry cyberattack on the NHS</a>. <span class="venue">npj Digital Medicine.</span></li>
           <li>Finlayson et al., 2019. <a lang="en" href="https://doi.org/10.1126/science.aaw4399" target="_blank" rel="noopener noreferrer">Adversarial attacks on medical machine learning</a>. <span class="venue">Science.</span></li>
         </ul>
-        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">hospital network intrusion detection, medical device security, ransomware in healthcare, adversarial attacks on medical AI</span>.</p>
+        <p class="kw">Mots-clés pour chercher&nbsp;: <span lang="en">hospital network intrusion detection, clinical criticality, implantable device security, emergency access, ransomware continuity planning, adversarial attacks on medical AI, conformity assessment</span>.</p>
 </section>
 
     <section class="group" id="methodes" aria-labelledby="methodes-t">
